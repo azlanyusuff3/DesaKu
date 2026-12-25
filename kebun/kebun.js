@@ -10,7 +10,7 @@ let S, siap = false, lukisArt = {}, spr = {}, ikon = {};
 /* ---------- simpanan ---------- */
 function baru() {
   const o = {}; for (const k in ORANG) o[k] = { p: 0, bual: 0, hadiah: 0, cerita: 0, topik: 0, dah: [], tarikh: {}, ceritaHari: 0 };
-  return { v: 1, hari: 1, m: 360, duit: 60, tng: 40, benih: { bayam: 8 }, hasil: {}, pilih: 'bayam', rumah: 0, batas: Array.from({ length: BATAS.w * BATAS.h }, () => ({ s: 0, j: null, u: 0, w: 0 })), o, hujan: false, esok: false, minta: null, makan: 0, ingat: {}, ingatHari: {}, rekod: {}, x: 4.4, y: 5.2, kenduri: 0, bunyi: true, jumlah: 0, watak: 'lelaki' };
+  return { v: 1, hari: 1, m: 360, duit: 60, tng: 40, benih: { bayam: 8 }, hasil: {}, pilih: 'bayam', rumah: 0, batas: Array.from({ length: BATAS.w * BATAS.h }, () => ({ s: 0, j: null, u: 0, w: 0 })), o, hujan: false, esok: false, minta: null, makan: 0, ingat: {}, ingatHari: {}, rekod: {}, x: 4.4, y: 5.2, kenduri: 0, bunyi: true, jumlah: 0, watak: 'lelaki', kutip: null, dimasak: 0, kesan: null };
 }
 function simpan() { if (!siap) return; S.x = kau.x; S.y = kau.y; try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {} }
 function muat() { try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && s.v === 1 && s.batas.length === BATAS.w * BATAS.h) { const b = baru(), t = Object.assign({}, b, s); for (const k in b.o) t.o[k] = Object.assign(b.o[k], s.o[k]); if (!s.ingatHari) for (const k in t.o) t.o[k].dah = []; /* dialog ditulis semula: semua topik boleh keluar */ return t; } } catch (e) {} return null; }
@@ -18,7 +18,8 @@ const tngMax = () => 40 + S.rumah * 15, hati = k => Math.min(5, Math.floor(S.o[k
 const pasarHari = () => S.hari % 7 === 0, pasarBuka = () => pasarHari() && S.m >= 1020;
 const musim = () => Math.floor((S.hari - 1) / 14) % 2 ? 'Musim hujan' : 'Kemarau';
 const harga = (j, ps) => Math.round(item(j).jual * (hati('aina') >= 3 ? 1.1 : 1) * (ps ? 1.5 : 1));
-const punya = () => [...Object.keys(TANAM), ...Object.keys(IKAN)].filter(j => S.hasil[j] > 0);
+const punya = () => [...Object.keys(TANAM), ...Object.keys(HUTAN), ...Object.keys(IKAN), ...Object.keys(MASAK)].filter(j => S.hasil[j] > 0);
+const tahu = j => !MASAK[j].guru || hati(MASAK[j].guru) >= MASAK[j].h, ada1 = k => S.kesan === k;
 const masak = p => p.j && p.u >= TANAM[p.j].hari;
 const posBatas = i => [BATAS.x + i % BATAS.w + .5, BATAS.y + Math.floor(i / BATAS.w) + .5];
 
@@ -57,33 +58,42 @@ function perluBuat(p) { if (masak(p)) return 'tuai'; if (p.j) return p.w ? null 
 function mulaBuat(i) {
   const p = S.batas[i], k = perluBuat(p); if (!k) return false;
   if (k === 'xbenih') { toast('Pilih benih kat bawah, atau beli kat kedai runcit'); return false; }
-  const perlu = { cangkul: 2, siram: 1, tuai: 0, tanam: 0 }[k];
+  const perlu = { cangkul: 2, siram: 1, tuai: 0, tanam: 0 }[k] * (ada1('siram') ? .5 : 1);
   if (S.tng < perlu) { toast('Dah penat. Makan kat warung atau balik tidur'); giliran = []; return false; }
   const [x, y] = posBatas(i), sx = (x - kau.x) - (y - kau.y); if (Math.abs(sx) > .05) kau.arah = sx > 0 ? 1 : -1; kau.blk = 0;
   kau.buat = { k, i, t: 0, d: { cangkul: .42, siram: .5, tuai: .26, tanam: .22 }[k], siap: 0 }; return true;
 }
 function jadi(b) {
   const p = S.batas[b.i], [x, y] = posBatas(b.i), [px, py] = iso(x, y);
-  if (b.k === 'cangkul') { S.tng -= 2; p.s = 1; p.w = S.hujan ? 1 : 0; percik(px, py, '#a56f41', 9); bunyi(170, .09, 'square', .035, 90); }
+  if (b.k === 'cangkul') { S.tng -= ada1('siram') ? 1 : 2; p.s = 1; p.w = S.hujan ? 1 : 0; percik(px, py, '#a56f41', 9); bunyi(170, .09, 'square', .035, 90); }
   if (b.k === 'tanam') { const j = S.pilih; S.benih[j]--; p.j = j; p.u = 0; bunyi(520, .07, 'triangle', .06, 640); bar(); }
-  if (b.k === 'siram') { S.tng--; const c = b.i % BATAS.w, l = hati('abu') >= 3 ? [-1, 0, 1] : [0]; for (const d of l) if (c + d >= 0 && c + d < BATAS.w && S.batas[b.i + d].s) S.batas[b.i + d].w = 1; percik(px, py - 14, '#8fd0ee', 10); bunyi(700, .16, 'sine', .05, 380); }
+  if (b.k === 'siram') { S.tng -= ada1('siram') ? .5 : 1; const c = b.i % BATAS.w, l = hati('abu') >= 3 ? [-1, 0, 1] : [0]; for (const d of l) if (c + d >= 0 && c + d < BATAS.w && S.batas[b.i + d].s) S.batas[b.i + d].w = 1; percik(px, py - 14, '#8fd0ee', 10); bunyi(700, .16, 'sine', .05, 380); }
   if (b.k === 'tuai') { const j = p.j; S.hasil[j] = (S.hasil[j] || 0) + 1; if (TANAM[j].ulang) p.u = TANAM[j].hari - TANAM[j].ulang; else { p.j = null; p.u = 0; } apung.push({ x: px, y: py - 34, t: 0, im: j, s: '+1' }); percik(px, py - 10, '#8cc152', 8); bunyi(660, .1, 'triangle', .08, 990); }
   hud();
 }
 function percik(x, y, c, n) { for (let i = 0; i < n; i++) zarah.push({ x, y, vx: (Math.random() - .5) * 90, vy: -40 - Math.random() * 70, t: 0, c, r: 1.6 + Math.random() * 2 }); }
+
+/* ---------- hasil hutan: tempat baru setiap pagi ---------- */
+function tabur() {
+  const l = [], jauh = (x, y, d) => l.every(k => jrk(k.x, k.y, x, y) > d) && POKOK.every(p => jrk(p[1], p[2], x, y) > .55), cuba = (j, n, f) => { for (let t = 0; n > 0 && t < 200; t++) { const [x, y] = f(); if (!kena(x, y) && jauh(x, y, 1.4)) { l.push({ j, x, y }); n--; } } };
+  const rd = (a, b) => a + Math.random() * (b - a), hutan = () => [rd(22.5, 25.2), rd(1, 25)], dekat = t => () => { const p = POKOK.filter(q => q[0] === t), q = p[Math.random() * p.length | 0]; return [q[1] + rd(-.2, .9), q[2] + rd(.55, 1)]; };
+  cuba('paku', 3, hutan); cuba('cendawan', S.hujan ? 4 : 2, hutan); cuba('rebung', S.hujan ? 2 : 1, dekat('buluh')); cuba('paku', 1, () => [rd(16.6, 17.8), rd(8, 24)]); if (S.hujan) cuba('durian', 2, dekat('durian'));
+  S.kutip = l;
+}
+function kutipHutan(k) { const i = S.kutip.indexOf(k); if (i < 0) return; S.kutip.splice(i, 1); S.hasil[k.j] = (S.hasil[k.j] || 0) + 1; const [x, y] = iso(k.x, k.y); apung.push({ x, y: y - 34, t: 0, im: k.j, s: '+1' }); percik(x, y - 6, '#8cc152', 7); bunyi(600, .1, 'triangle', .08, 900); bar(); }
 
 /* ---------- hari baru ---------- */
 function tidur(pengsan) {
   pancing = null; tahan = false; sem = null;  tutupPanel(); $('tirai').classList.remove('pergi'); $('tirai').innerHTML = '<p>' + (pengsan ? 'Kau tertidur tepi batas. Ada orang hantar balik…' : 'Selamat malam…') + '</p>'; berhenti();
   setTimeout(() => {
     for (const p of S.batas) { if (p.j && p.w) p.u++; p.w = 0; }
-    S.hari++; S.m = 360; S.tng = pengsan ? Math.round(tngMax() * .6) : tngMax(); S.hujan = S.esok; S.esok = Math.random() < (musim() === 'Kemarau' ? .22 : .5); S.makan = 0;
+    S.hari++; S.m = 360; S.tng = pengsan ? Math.round(tngMax() * .6) : tngMax(); S.hujan = S.esok; S.esok = Math.random() < (musim() === 'Kemarau' ? .22 : .5); S.makan = 0; S.kesan = null; tabur();
     if (S.hujan) for (const p of S.batas) if (p.s) p.w = 1;
     for (const k in S.o) { S.o[k].bual = 0; S.o[k].hadiah = 0; S.o[k].topik = 0; }
     if (S.minta && S.hari > S.minta.had) S.minta = null;
-    if (!S.minta && S.hari > 2 && Math.random() < .6) { const ks = Object.keys(ORANG), k = ks[Math.random() * 3 | 0], js = [...Object.keys(TANAM).filter(j => TANAM[j].benih <= 30 + S.jumlah / 12), 'puyu', 'keli'], j = js[Math.random() * js.length | 0], n = 2 + (Math.random() * 3 | 0); S.minta = { k, j, n, had: S.hari + (item(j).hari || 2) + 3, bayar: Math.round(item(j).jual * n * 1.6) }; }
+    if (!S.minta && S.hari > 2 && Math.random() < .6) { const ks = Object.keys(ORANG), k = ks[Math.random() * 3 | 0], js = [...Object.keys(TANAM).filter(j => TANAM[j].benih <= 30 + S.jumlah / 12), 'puyu', 'keli', 'paku', 'cendawan', ...Object.keys(MASAK).filter(tahu)], j = js[Math.random() * js.length | 0], n = MASAK[j] ? 1 : 2 + (Math.random() * 3 | 0); S.minta = { k, j, n, had: S.hari + (item(j).hari || 2) + 3, bayar: Math.round(item(j).jual * n * 1.6) }; }
     kau.x = 4.4; kau.y = 5.2; kau.jalan = []; kau.buat = null; giliran = []; letakOrang(); fokus(); simpan(); hud(); bar(); lukis();
-    const nota = [S.hujan ? 'Hujan hari ni. Kebun siram sendiri.' : S.esok ? 'Awan gelap. Esok macam nak hujan.' : 'Cuaca elok.'];
+    const nota = [S.hujan ? 'Hujan hari ni. Kebun siram sendiri, dan mungkin ada durian jatuh.' : S.esok ? 'Awan gelap. Esok macam nak hujan.' : 'Cuaca elok.'];
     if (pasarHari()) nota.push('Malam ni pasar malam, mula pukul 5 petang.'); const ada = S.batas.filter(masak).length; if (ada) nota.push(ada + ' petak dah boleh kutip.'); if (S.minta) nota.push(ORANG[S.minta.k].nama + ' cari ' + S.minta.n + ' ' + item(S.minta.j).nama.toLowerCase() + '.');
     $('tirai').innerHTML = '<h1>Hari ' + S.hari + '</h1><p>' + nota.join('<br>') + '</p>'; bunyi(523, .3, 'sine', .07, 784);
     setTimeout(() => { $('tirai').classList.add('pergi'); jalan(); if (!S.kenduri && Object.keys(ORANG).every(k => hati(k) >= 5)) kenduri(); }, 1900);
@@ -101,7 +111,7 @@ function bina() {
   const s = z * D; spr = {}; const cs = Math.min(s * .86, 3);
   for (const r in JALAN_ART) binaOrang(r);
   for (const j in TANAM) for (let t = 0; t < 4; t++) spr[j + t] = kanvas(64, 72, cs, pokokTanam(j, t));
-  for (const j in IKAN) spr[j + 3] = kanvas(64, 72, cs, lukisIkan(j)); spr.kering = kanvas(96, 52, s, tanahBatas(0)); spr.basah = kanvas(96, 52, s, tanahBatas(1)); spr.cangkul = kanvas(44, 44, cs, alat('cangkul')); spr.siram = kanvas(44, 44, cs, alat('siram'));
+  for (const [L, f] of [[IKAN, lukisIkan], [HUTAN, lukisHutan], [MASAK, lukisMasak]]) for (const j in L) spr[j + 3] = kanvas(64, 72, cs, f(j)); spr.kering = kanvas(96, 52, s, tanahBatas(0)); spr.basah = kanvas(96, 52, s, tanahBatas(1)); spr.cangkul = kanvas(44, 44, cs, alat('cangkul')); spr.siram = kanvas(44, 44, cs, alat('siram'));
   spr.cahaya = kanvas(200, 200, 1, q => { const c = q.createRadialGradient(100, 100, 5, 100, 100, 100); c.addColorStop(0, 'rgba(255,190,95,.62)'); c.addColorStop(1, 'rgba(255,190,95,0)'); q.fillStyle = c; q.fillRect(0, 0, 200, 200); });
   gs = Math.min(s, Math.sqrt(11e6 / (PW * PH))); let n = 11; const r = () => (n = n * 16807 % 2147483647) / 2147483647;
   tanah = kanvas(PW, PH, gs, q => {
@@ -174,7 +184,7 @@ function stepPancing(dt) {
     P.p += (Math.abs(P.i - P.y) < z2 / 2 ? .36 : -.2) * dt; if (P.p >= 1) return dapatIkan(P.j); if (P.p <= 0) { toast('Alamak, terlepas!'); bunyi(300, .3, 'sine', .06, 110); habisPancing(); return true; } }
   return P.f !== 'tunggu' || P.t < .6;
 }
-const zon = P => .4 - IKAN[P.j].sukar * .03;
+const zon = P => (ada1('pancing') ? .1 : 0) + .4 - IKAN[P.j].sukar * .03;
 function dapatIkan(j) {
   const I = IKAN[j], cm = Math.round(I.cm[0] + (I.cm[1] - I.cm[0]) * Math.pow(Math.random(), 1.5)), sp = pancing.sp, br = !S.rekod[j], rk = !br && cm > S.rekod[j]; S.rekod[j] = Math.max(S.rekod[j] || 0, cm); S.hasil[j] = (S.hasil[j] || 0) + 1; habisPancing(); bunyi(523, .4, 'triangle', .1, 1046); hud();
   panel(`<div class="dapat"><img src="${ikon[j]}" alt=""><h2>${I.nama}, ${cm} cm</h2><p>${j === 'selipar' ? 'Sebelah kiri. Mesti ada orang kat kampung ni tengah cari.' : br ? 'Pertama kali kau dapat! Dah masuk buku ikan.' : rk ? 'Rekod baru kau!' : 'Laku ' + RM(harga(j)) + '.'}</p></div><button class="btn" data-a="lagi">Pancing lagi (2 tenaga)</button>${TUTUP}`, { lagi: () => { tutupPanel(); simpan(); jalan(); mulaPancing(sp); } }); return false;
@@ -204,6 +214,7 @@ function lukis() {
   for (const b of BENDA) { const [x, y, w, h] = kotak(b); if (x > vx + vw || x + w < vx || y > vy + vh || y + h < vy) continue; const c = b.x + b.y + (b.w + b.h) / 2; a.push([c, () => { if (kd < c && kx > x + 14 && kx < x + w - 14 && ky > y + h * .25) g.globalAlpha = .6; g.drawImage(lukisArt[artB(b)], x, y, w, h); g.globalAlpha = 1; }]); }
   for (const [t, gx, gy] of POKOK) { const [x, y] = iso(gx, gy); if (!dlm(x, y - 40, 90)) continue; a.push([dalamnya(gx, gy), () => { if (t !== 'semak' && ky < y && ky > y - 90 && Math.abs(kx - x) < 38) g.globalAlpha = .55; pokok(g, t, x, y); g.globalAlpha = 1; }]); }
   S.batas.forEach((p, i) => { if (!p.j) return; const [c, b] = posBatas(i), [x, y] = iso(c, b); if (!dlm(x, y, 60)) return; const T = TANAM[p.j].hari, t = p.u >= T ? 3 : p.u === 0 ? 0 : p.u < T / 2 ? 1 : 2; a.push([c + b, () => { const m = t === 3 ? Math.sin(masa * 2 + i) * .02 : 0; if (m) { g.save(); g.translate(x, y + 2); g.scale(1 - m, 1 + m); tampal(spr[p.j + t], 0, 0, 32, 60, .84); g.restore(); } else tampal(spr[p.j + t], x, y + 2, 32, 60, .84); }]); });
+  for (const k of S.kutip) { const [x, y] = iso(k.x, k.y); if (!dlm(x, y, 40)) continue; a.push([dalamnya(k.x, k.y), () => { g.beginPath(); g.ellipse(x, y, 13, 5, 0, 0, 7); g.fillStyle = '#3a2a1430'; g.fill(); tampal(spr[k.j + 3], x, y + 3, 32, 61, k.j === 'durian' ? .52 : .58); const c = (masa * .7 + k.x) % 2; if (c < .5) { const u = Math.sin(c * Math.PI * 2) * 4; g.fillStyle = '#fffbe0'; g.beginPath(); g.moveTo(x + 11, y - 27 - u); g.lineTo(x + 11 + u * .3, y - 27); g.lineTo(x + 11, y - 27 + u); g.lineTo(x + 11 - u * .3, y - 27); g.fill(); g.beginPath(); g.moveTo(x + 11 - u, y - 27); g.lineTo(x + 11, y - 27 + u * .3); g.lineTo(x + 11 + u, y - 27); g.lineTo(x + 11, y - 27 - u * .3); g.fill(); } }]); }
   for (const k in org) if (!org[k].dalam) a.push([dalamnya(org[k].x, org[k].y), () => lukisOrang(org[k])]); a.push([kd + .002, () => lukisOrang(kau)]);
   a.sort((x, y) => x[0] - y[0]); for (const q of a) q[1]();
   for (const p of zarah) { g.globalAlpha = 1 - p.t / .5; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); } g.globalAlpha = 1;
@@ -220,12 +231,13 @@ function lukis() {
 
 /* ---------- gelung ---------- */
 let hidup = false, rid = 0, tid = 0, akhir = 0, sasaran = null, nanti = null, hudT = 0;
+const laju = () => ada1('laju') ? 4 : 3.1;
 function step(dt) {
   masa += dt; let sibuk = false; S.m += dt * 3; if (S.m >= 1440) { S.m = 1439; tidur(true); return false; }
   if (pancing) { kau.gerak = 0; if (stepPancing(dt)) sibuk = true; if (!hidup) return false; }
   else if (kau.buat) { const b = kau.buat; b.t += dt; sibuk = true; if (!b.siap && b.t >= b.d * .7) { b.siap = 1; jadi(b); } if (b.t >= b.d) { kau.buat = null; const p = S.batas[b.i]; if (giliran[0] === b.i && !(p.j && !p.w || (p.s && !p.j && b.k === 'cangkul' && S.benih[S.pilih] > 0))) giliran.shift(); } }
-  else if (joy && joy.on) { const vx = joy.dx + joy.dy * 2, vy = joy.dy * 2 - joy.dx, k = Math.min(1, Math.hypot(joy.dx, joy.dy)); kau.gerak = langkah(kau, vx, vy, 3.1 * Math.max(.45, k), dt) ? 1 : 0; sibuk = true; }
-  else if (kau.jalan.length) { kau.gerak = 1; ikut(kau, 3.1, dt); sibuk = true; if (!kau.jalan.length) { kau.gerak = 0; if (nanti) { const f = nanti; nanti = null; f(); } } }
+  else if (joy && joy.on) { const vx = joy.dx + joy.dy * 2, vy = joy.dy * 2 - joy.dx, k = Math.min(1, Math.hypot(joy.dx, joy.dy)); kau.gerak = langkah(kau, vx, vy, laju() * Math.max(.45, k), dt) ? 1 : 0; sibuk = true; }
+  else if (kau.jalan.length) { kau.gerak = 1; ikut(kau, laju(), dt); sibuk = true; if (!kau.jalan.length) { kau.gerak = 0; if (nanti) { const f = nanti; nanti = null; f(); } } }
   else { kau.gerak = 0; if (giliran.length) { const i = giliran[0], [x, y] = posBatas(i); sibuk = true; if (jrk(x, y, kau.x, kau.y) < .98) { if (!mulaBuat(i)) giliran.shift(); } else { const l = Math.hypot(kau.x - x, kau.y - y); kau.jalan = laluan(kau.x, kau.y, x + (kau.x - x) / l * .72, y + (kau.y - y) / l * .72); sasaran = null; if (!kau.jalan.length) giliran.shift(); } } }
   for (const k in org) { const o = org[k], t = tuju(k); if (t[0] !== o.t[0] || t[1] !== o.t[1]) { o.t = t; o.dalam = false; o.jalan = laluan(o.x, o.y, t[0], t[1]); } else if (t[2] && !o.jalan.length) o.dalam = true; if (!o.dalam && (o.gt -= dt) < 0) { if (o.gm) { o.gm = null; o.gt = 9 + Math.random() * 14; } else { const l = ORANG[k].gumam; o.gm = l[Math.random() * l.length | 0]; o.gt = 3.2; } } const j = ikut(o, 1.5, dt); o.gerak = j ? 1 : 0; if (j) { const [x, y] = iso(o.x, o.y); if (Math.abs(x - cam.x) < W / z / 2 + 40 && Math.abs(y - cam.y) < H / z / 2 + 70) sibuk = true; } else if (jrk(o.x, o.y, kau.x, kau.y) < 2) { o.blk = 0; const sx = (kau.x - o.x) - (kau.y - o.y); if (Math.abs(sx) > .2) o.arah = sx > 0 ? 1 : -1; } }
   for (let i = zarah.length; i--;) { const p = zarah[i]; p.t += dt; p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.t > .5) zarah.splice(i, 1); }
@@ -249,6 +261,8 @@ function pergi(x, y, f) { giliran = []; nanti = null; sasaran = [x, y]; if (jrk(
 function ketik(sx, sy) {
   const wx = (sx - W / 2) / z + cam.x, wy = (sy - H / 2) / z + cam.y;
   for (const k in org) { if (org[k].dalam) continue; const [x, y] = iso(org[k].x, org[k].y); if (Math.abs(wx - x) < 24 && wy > y - 74 && wy < y + 10) { const o = org[k], d = jrk(o.x, o.y, kau.x, kau.y), f = () => { if (jrk(o.x, o.y, kau.x, kau.y) < 2.2) cakap(k); }; if (d < 1.5) f(); else pergi(o.x + (kau.x - o.x) / d * .9, o.y + (kau.y - o.y) / d * .9, f); return; } }
+  let dkt = null, dd = 26; for (const k of S.kutip) { const [x, y] = iso(k.x, k.y), d = Math.hypot(wx - x, (wy - y + 14) * .9); if (d < dd) { dd = d; dkt = k; } }
+  if (dkt) { const d = jrk(dkt.x, dkt.y, kau.x, kau.y) || 1; pergi(dkt.x + (kau.x - dkt.x) / d * .35, dkt.y + (kau.y - dkt.y) / d * .35, () => kutipHutan(dkt)); return; }
   const gx = wx / TW + wy / TH, gy = wy / TH - wx / TW, c = Math.floor(gx - BATAS.x), r = Math.floor(gy - BATAS.y);
   if (c >= 0 && r >= 0 && c < BATAS.w && r < BATAS.h) { const i = r * BATAS.w + c, p = S.batas[i]; if (!giliran.includes(i)) { if (!perluBuat(p)) { const b = TANAM[p.j].hari - p.u; toast(TANAM[p.j].nama + ': dah siram, ' + b + ' hari lagi'); return; } if (!giliran.length && !kau.buat) { kau.jalan = []; nanti = null; } giliran.push(i); } return; }
   for (const b of [...BENDA].reverse()) { const [x, y, w, h] = kotak(b); if (wx > x + w * .06 && wx < x + w * .94 && wy > y + h * .08 && wy < y + h * .94) { pergi(...b.pintu, () => masuk(b.id)); return; } }
@@ -257,7 +271,7 @@ function ketik(sx, sy) {
 /* ---------- HUD ---------- */
 let bb = {}; const tls = (i, v) => { if (bb[i] !== v) { bb[i] = v; $(i).textContent = v; } };
 function hudJam() { const m = Math.floor(S.m / 10) * 10, j = Math.floor(m / 60); tls('jam', (j % 12 || 12) + '.' + String(m % 60).padStart(2, '0') + (j < 12 ? ' pagi' : j < 14 ? ' tengah hari' : j < 19 ? ' petang' : ' malam')); }
-function hud() { tls('hari', 'Hari ' + S.hari); tls('duit', RM(S.duit)); tls('tngT', 'Tenaga ' + S.tng + '/' + tngMax()); $('tng').style.transform = `scaleX(${kadar(0, 1, S.tng / tngMax())})`; document.querySelector('.tenaga').classList.toggle('lesu', S.tng < 10); hudJam(); }
+function hud() { tls('hari', 'Hari ' + S.hari); tls('duit', RM(S.duit)); tls('tngT', 'Tenaga ' + Math.floor(S.tng) + '/' + tngMax()); $('tng').style.transform = `scaleX(${kadar(0, 1, S.tng / tngMax())})`; document.querySelector('.tenaga').classList.toggle('lesu', S.tng < 10); hudJam(); }
 function bar() { const b = $('bar'); if (pancing) { b.innerHTML = '<button data-j="stop" class="stop">Berhenti memancing</button>'; return; } b.innerHTML = Object.keys(TANAM).filter(j => S.benih[j] > 0 || j === S.pilih).map(j => `<button data-j="${j}" class="${S.pilih === j ? 'on' : ''} ${S.benih[j] > 0 ? '' : 'kosong'}" aria-label="Benih ${TANAM[j].nama}"><img src="${ikon[j]}" alt=""><em>${S.benih[j] || 0}</em>${TANAM[j].nama}</button>`).join('') + `<button data-j="beg" aria-label="Beg"><img src="${ikon.beg}" alt=""><em>${Object.values(S.hasil).reduce((a, n) => a + n, 0) || ''}</em>Beg</button>`; }
 $('bar').onclick = e => { const b = e.target.closest('button'); if (!b || !hidup) return; if (b.dataset.j === 'stop') return habisPancing(); if (b.dataset.j === 'beg') return beg(); S.pilih = b.dataset.j; bar(); toast('Benih ' + TANAM[S.pilih].nama.toLowerCase() + ' dipilih. Ketik petak tanah'); };
 let tt = 0; function toast(s) { $('toast').textContent = s; $('toast').classList.add('ada'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('ada'), 2600); }
@@ -282,14 +296,19 @@ function jual(ps) {
 }
 function warung() {
   const free = hati('senah') >= 3 && !S.makan, penuh = S.tng >= tngMax();
-  panel(`<h2>Warung Mak Cik Senah</h2><p>Tenaga ${S.tng}/${tngMax()}. Duit kau: <b>${RM(S.duit)}</b></p><div class="baris"><div><b>Nasi lemak</b>Tambah 20 tenaga</div><button class="kcl" data-a="mkn" data-v="${free ? 0 : 12},20,1" ${penuh || (!free && S.duit < 12) ? 'disabled' : ''}>${free ? 'Percuma' : 'RM12'}</button></div><div class="baris"><div><b>Teh tarik</b>Tambah 6 tenaga</div><button class="kcl" data-a="mkn" data-v="4,6,0" ${penuh || S.duit < 4 ? 'disabled' : ''}>RM4</button></div>${TUTUP}`, { mkn: v => { const [d, t, n] = v.split(',').map(Number); S.duit -= d; S.tng = Math.min(tngMax(), S.tng + t); if (n) S.makan = 1; bunyi(500, .12, 'triangle', .07, 750); warung(); } });
+  panel(`<h2>Warung Mak Cik Senah</h2><p>Tenaga ${Math.floor(S.tng)}/${tngMax()}. Duit kau: <b>${RM(S.duit)}</b></p><div class="baris"><div><b>Nasi lemak</b>Tambah 20 tenaga</div><button class="kcl" data-a="mkn" data-v="${free ? 0 : 12},20,1" ${penuh || (!free && S.duit < 12) ? 'disabled' : ''}>${free ? 'Percuma' : 'RM12'}</button></div><div class="baris"><div><b>Teh tarik</b>Tambah 6 tenaga</div><button class="kcl" data-a="mkn" data-v="4,6,0" ${penuh || S.duit < 4 ? 'disabled' : ''}>RM4</button></div>${TUTUP}`, { mkn: v => { const [d, t, n] = v.split(',').map(Number); S.duit -= d; S.tng = Math.min(tngMax(), S.tng + t); if (n) S.makan = 1; bunyi(500, .12, 'triangle', .07, 750); warung(); } });
 }
 function rumah() {
   const kos = [900, 3200][S.rumah], nm = ['rumah batu', 'banglo'][S.rumah];
-  panel(`<h2>Rumah</h2><p>${S.esok ? 'Radio kata esok hujan.' : 'Radio kata esok cerah.'} ${musim()}, hari ${S.hari}.</p><button class="btn" data-a="tidur">Tidur sampai pagi</button>${nm ? `<button class="btn tiga" data-a="naik" ${S.duit < kos ? 'disabled' : ''}>Bina ${nm}, ${RM(kos)} (+15 tenaga)</button>` : ''}${TUTUP}`, { tidur: () => tidur(false), naik: () => { S.duit -= kos; S.rumah++; S.tng += 15; hud(); simpan(); bunyi(440, .5, 'triangle', .1, 880); rumah(); toast('Rumah kau dah jadi ' + nm + '!'); } });
+  panel(`<h2>Rumah</h2><p>${S.esok ? 'Radio kata esok hujan.' : 'Radio kata esok cerah.'} ${musim()}, hari ${S.hari}.</p><button class="btn tiga" data-a="masak">Masak</button><button class="btn" data-a="tidur">Tidur sampai pagi</button>${nm ? `<button class="btn tiga" data-a="naik" ${S.duit < kos ? 'disabled' : ''}>Bina ${nm}, ${RM(kos)} (+15 tenaga)</button>` : ''}${TUTUP}`, { masak: () => dapur(), tidur: () => tidur(false), naik: () => { S.duit -= kos; S.rumah++; S.tng += 15; hud(); simpan(); bunyi(440, .5, 'triangle', .1, 880); rumah(); toast('Rumah kau dah jadi ' + nm + '!'); } });
 }
 let sem = null;
 const teks = t => typeof t === 'function' ? t(S) : t;
+function dapur(baru) {
+  const cukup = m => Object.entries(m.perlu).every(([j, n]) => (S.hasil[j] || 0) >= n), l = Object.keys(MASAK).sort((a, b) => (tahu(b) - tahu(a)) || (tahu(a) ? cukup(MASAK[b]) - cukup(MASAK[a]) : MASAK[a].h - MASAK[b].h));
+  panel(`<h2>Dapur</h2><p>${baru ? '<b>' + MASAK[baru].nama + ' dah siap!</b> Ada dalam beg.' : 'Masak guna apa yang ada dalam beg.'}</p>${l.map(j => { const m = MASAK[j]; if (!tahu(j)) return `<div class="baris"><img src="${ikon[j]}" alt="" style="filter:brightness(0);opacity:.3"><div><b>Resipi rahsia</b>${ORANG[m.guru].nama} ajar bila ${m.h} hati</div></div>`; return `<div class="baris"><img src="${ikon[j]}" alt=""><div><b>${m.nama}${S.hasil[j] ? ' (ada ' + S.hasil[j] + ')' : ''}</b>${Object.entries(m.perlu).map(([b, n]) => `<span class="${(S.hasil[b] || 0) >= n ? 'ok' : 'krg'}">${item(b).nama} ${S.hasil[b] || 0}/${n}</span>`).join(' ')}</div><button class="kcl" data-a="buat" data-v="${j}" ${cukup(m) ? '' : 'disabled'}>Masak</button></div>`; }).join('')}<button class="btn dua" data-a="balik">Balik</button>`, {
+    buat: j => { for (const b in MASAK[j].perlu) S.hasil[b] -= MASAK[j].perlu[b]; S.hasil[j] = (S.hasil[j] || 0) + 1; S.dimasak++; S.m = Math.min(1430, S.m + 15); bunyi(440, .35, 'triangle', .09, 880); simpan(); dapur(j); }, balik: () => rumah() });
+}
 function cakap(k) { // satu tegur = satu topik
   const o = S.o[k], O = ORANG[k], h = hati(k); org[k].jalan.length && (org[k].t = [-1, -1]); org[k].jalan = [];
   const M = S.minta && S.minta.k === k ? S.minta : null; sem = { k, log: [], pilih: null, habis: false };
@@ -302,7 +321,7 @@ const DIRI = { abu: 'Pak cik', senah: 'Mak cik', aina: 'Saya' };
 function pesanan(M) { kata((S.hasil[M.j] || 0) >= M.n ? '^Eh, kau dah dapat ' + M.n + ' ' + item(M.j).nama.toLowerCase() + ' yang ' + DIRI[sem.k].toLowerCase() + ' cari tu ke?' : DIRI[sem.k] + ' tengah cari <b>' + M.n + ' ' + item(M.j).nama.toLowerCase() + '</b>. Kalau kau ada sebelum hari ' + M.had + ', ' + DIRI[sem.k].toLowerCase() + ' beli ' + RM(M.bayar) + '.'); if (sem.k === 'aina') sem.log[sem.log.length - 1][1] = sem.log[sem.log.length - 1][1].replace(/\bkau\b/g, 'awak').replace(/Kalau kau/g, 'Kalau awak'); }
 function kata(t, aku) { if (!aku) { const c = t[0]; sem.riak = c === '^' ? 1 : c === '~' ? 2 : 0; if (sem.riak) t = t.slice(1); } sem.log.push([aku ? 1 : 0, t]); }
 const muka = (k, r = 0) => 'art/muka_' + k + '_' + r + '.webp?v=2';
-function tambah(n) { const k = sem.k, a = hati(k); S.o[k].p += n; const b = hati(k); if (b > a) { sem.log.push([2, 'Hati bertambah!' + (a < 3 && b >= 3 ? ' ' + ORANG[k].ganjaran : '')]); bunyi(660, .3, 'sine', .08, 1320); } }
+function tambah(n) { const k = sem.k, a = hati(k); S.o[k].p += n; const b = hati(k); if (b > a) { sem.log.push([2, 'Hati bertambah!' + (a < 3 && b >= 3 ? ' ' + ORANG[k].ganjaran : '') + Object.values(MASAK).filter(m => m.guru === k && m.h > a && m.h <= b).map(m => ' Resipi baru: ' + m.nama + '.').join('')]); bunyi(660, .3, 'sine', .08, 1320); } }
 function topikBaru() { // belum pernah dulu; topik yang kau dah jawab soalan peribadi tak diulang langsung, lain-lain boleh ulang lepas 12 hari
   const o = S.o[sem.k]; for (const i of o.dah) if (!o.tarikh[i]) o.tarikh[i] = S.hari; o.dah = [];
   const b = ORANG[sem.k].topik.filter(t => (!t.bila || t.bila(S, hati(sem.k))) && (!o.tarikh[t.id] || (S.hari - o.tarikh[t.id] > 12 && !JSON.stringify(t.pilih).includes('=') && !/2$/.test(t.id))));
@@ -317,12 +336,12 @@ function sembang() {
   panel(`<div class="wajah ${k}"><img src="${muka(k, sem.riak)}" alt="${O.nama} ${['tenang', 'gembira', 'risau'][sem.riak]}" class="${sem.riak !== sem.dulu ? 'tukar' : ''}"><div><h2>${O.nama}</h2>${hatiT(k)}</div></div><div class="sembang">${log}</div>${bwh}`, {
     pilih: i => { const p = sem.pilih[i]; sem.pilih = p[4] || null; kata(p[0], 1); kata(teks(p[1])); if (p[3]) { const [a, b] = p[3].split('='); S.ingat[a] = b; S.ingatHari[a] = S.hari; } if (p[2] && !sem.mata) { sem.mata = 1; tambah(o.topik <= 1 ? 1 : 0); } bunyi(520, .07, 'sine', .05, 640); sembang(); },
     beri: () => { sem.beri = 1; sembang(); }, batal: () => { sem.beri = 0; sembang(); },
-    hadiah: j => { S.hasil[j]--; o.hadiah = 1; sem.beri = 0; kata('Ni ada ' + item(j).nama.toLowerCase() + ' untuk ' + { abu: 'pak cik', senah: 'mak cik', aina: 'awak' }[k], 1); kata(O.kasih[j] || { abu: '^Untuk pak cik? Terima kasih, nak.', senah: '^Susah-susah je kau ni. Terima kasih ya.', aina: '^Untuk saya? Terima kasih, awak!' }[k]); if (k === 'senah' && j === 'cili') S.ingat.cilisampai = '1'; tambah(O.suka.includes(j) ? 4 : j === 'selipar' ? 2 : 1); bunyi(780, .2, 'sine', .08, 1170); sembang(); },
+    hadiah: j => { S.hasil[j]--; o.hadiah = 1; sem.beri = 0; kata('Ni ada ' + item(j).nama.toLowerCase() + ' untuk ' + { abu: 'pak cik', senah: 'mak cik', aina: 'awak' }[k], 1); kata(O.kasih[j] || { abu: '^Untuk pak cik? Terima kasih, nak.', senah: '^Susah-susah je kau ni. Terima kasih ya.', aina: '^Untuk saya? Terima kasih, awak!' }[k]); if (k === 'senah' && j === 'cili') S.ingat.cilisampai = '1'; tambah(O.suka.includes(j) ? 4 : j === 'selipar' || MASAK[j] ? 2 : 1); bunyi(780, .2, 'sine', .08, 1170); sembang(); },
     hantar: () => { S.hasil[M.j] -= M.n; S.duit += M.bayar; S.jumlah += M.bayar; S.minta = null; kata('Ada, ni dia', 1); kata({ abu: '^Cukup semua. Ni duitnya. Terima kasih ya, nak.', senah: '^Alhamdulillah, cukup! Nah duitnya. Terima kasih ya.', aina: '^Wah, cukup semua! Ni duitnya. Terima kasih awak.' }[k]); tambah(4); bunyi(660, .3, 'triangle', .1, 1320); hud(); sembang(); } });
   sem.dulu = sem.riak; const l = document.querySelector('.sembang'); l.scrollTop = l.scrollHeight;
 }
-function beg() { const a = punya(); panel(`<h2>Beg</h2>${a.map(j => `<div class="baris"><img src="${ikon[j]}" alt=""><div><b>${item(j).nama} × ${S.hasil[j]}</b>Laku ${RM(harga(j))} seunit</div></div>`).join('') || '<p>Belum ada hasil. Tanam, siram tiap hari, lepas tu kutip.</p>'}${S.minta ? `<p>Pesanan: <b>${ORANG[S.minta.k].nama}</b> nak ${S.minta.n} ${item(S.minta.j).nama.toLowerCase()} sebelum hari ${S.minta.had}.</p>` : ''}${TUTUP}`); }
-function menu() { panel(`<h2>DesaKu</h2><p>Ketik petak untuk cangkul, tanam, siram dan kutip. Boleh ketik banyak petak sekali gus. Heret jari kalau nak jalan sendiri. Ketik sungai untuk memancing, ketik orang untuk sembang.</p>${Object.keys(ORANG).map(k => `<div class="baris"><img src="${ikon[ORANG[k].rupa]}" alt=""><div><b>${ORANG[k].nama}</b>Suka ${ORANG[k].suka.map(j => item(j).nama.toLowerCase()).join(' dan ')}</div>${hatiT(k)}</div>`).join('')}<h2 style="margin-top:14px">Buku ikan</h2>${Object.keys(IKAN).map(j => `<div class="baris"><img src="${ikon[j]}" alt="" style="${S.rekod[j] ? '' : 'filter:brightness(0);opacity:.35'}"><div><b>${S.rekod[j] ? IKAN[j].nama : 'Belum jumpa'}</b>${IKAN[j].tip}${S.rekod[j] ? '. Rekod ' + S.rekod[j] + ' cm' : ''}</div></div>`).join('')}<button class="btn dua" data-a="watak">Tukar watak</button><button class="btn dua" data-a="bunyi">${S.bunyi ? 'Matikan' : 'Hidupkan'} bunyi</button><button class="btn dua" data-a="reset">Mula semula</button>${TUTUP}`, { watak: () => pilihWatak(), bunyi: () => { S.bunyi = !S.bunyi; menu(); }, reset: () => panel('<h2>Mula semula?</h2><p>Kebun, duit dan semua hati akan hilang.</p><button class="btn tiga" data-a="ya">Ya, mula semula</button>' + TUTUP, { ya: () => { const wt = S.watak; S = baru(); S.watak = wt; kau.x = S.x; kau.y = S.y; giliran = []; kau.jalan = []; kau.buat = null; letakOrang(); fokus(); hud(); bar(); simpan(); tutupPanel(); jalan(); } }) }); }
+function beg() { const a = punya(); panel(`<h2>Beg</h2>${a.map(j => `<div class="baris"><img src="${ikon[j]}" alt=""><div><b>${item(j).nama} × ${S.hasil[j]}</b>${MASAK[j] ? '+' + MASAK[j].tenaga + ' tenaga' + (MASAK[j].kesan ? ', ' + KESAN[MASAK[j].kesan] : '') : 'Laku ' + RM(harga(j)) + ' seunit'}</div>${MASAK[j] ? `<button class="kcl" data-a="makan" data-v="${j}">Makan</button>` : ''}</div>`).join('') || '<p>Belum ada hasil. Tanam, siram tiap hari, lepas tu kutip.</p>'}${S.minta ? `<p>Pesanan: <b>${ORANG[S.minta.k].nama}</b> nak ${S.minta.n} ${item(S.minta.j).nama.toLowerCase()} sebelum hari ${S.minta.had}.</p>` : ''}${S.kesan ? '<p>Hari ni: <b>' + KESAN[S.kesan] + '</b>.</p>' : ''}${TUTUP}`, { makan: j => { const m = MASAK[j]; if (S.tng >= tngMax() && (!m.kesan || S.kesan === m.kesan)) { toast('Dah kenyang. Simpan dulu'); return; } S.hasil[j]--; S.tng = Math.min(tngMax(), S.tng + m.tenaga); if (m.kesan) S.kesan = m.kesan; bunyi(500, .15, 'triangle', .08, 760); hud(); simpan(); beg(); toast(m.nama + ' sedap!' + (m.kesan ? ' Hari ni ' + KESAN[m.kesan] : '')); } }); }
+function menu() { panel(`<h2>DesaKu</h2><p>Ketik petak untuk cangkul, tanam, siram dan kutip. Boleh ketik banyak petak sekali gus. Heret jari kalau nak jalan sendiri. Ketik sungai untuk memancing, ketik orang untuk sembang. Hasil hutan ada seberang jambatan, dan kau boleh masak kat rumah.</p>${Object.keys(ORANG).map(k => `<div class="baris"><img src="${ikon[ORANG[k].rupa]}" alt=""><div><b>${ORANG[k].nama}</b>Suka ${ORANG[k].suka.map(j => item(j).nama.toLowerCase()).join(', ')}</div>${hatiT(k)}</div>`).join('')}<h2 style="margin-top:14px">Buku ikan</h2>${Object.keys(IKAN).map(j => `<div class="baris"><img src="${ikon[j]}" alt="" style="${S.rekod[j] ? '' : 'filter:brightness(0);opacity:.35'}"><div><b>${S.rekod[j] ? IKAN[j].nama : 'Belum jumpa'}</b>${IKAN[j].tip}${S.rekod[j] ? '. Rekod ' + S.rekod[j] + ' cm' : ''}</div></div>`).join('')}<button class="btn dua" data-a="watak">Tukar watak</button><button class="btn dua" data-a="bunyi">${S.bunyi ? 'Matikan' : 'Hidupkan'} bunyi</button><button class="btn dua" data-a="reset">Mula semula</button>${TUTUP}`, { watak: () => pilihWatak(), bunyi: () => { S.bunyi = !S.bunyi; menu(); }, reset: () => panel('<h2>Mula semula?</h2><p>Kebun, duit dan semua hati akan hilang.</p><button class="btn tiga" data-a="ya">Ya, mula semula</button>' + TUTUP, { ya: () => { const wt = S.watak; S = baru(); S.watak = wt; tabur(); kau.x = S.x; kau.y = S.y; giliran = []; kau.jalan = []; kau.buat = null; letakOrang(); fokus(); hud(); bar(); simpan(); tutupPanel(); jalan(); } }) }); }
 function gambarWatak(n) { const i = lukisArt['jalan_' + n], w = i.width / 5, h = i.height / 2, c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, 4 * w, 0, w, h, 0, 0, w, h); return c.toDataURL(); }
 function pilihWatak(siapF) { panel('<h2>Pilih watak kau</h2><p>Boleh tukar bila-bila masa dalam menu.</p><div class="watak">' + [['lelaki', 'Lelaki'], ['perempuan', 'Perempuan']].map(([n, t]) => `<button data-a="ambil" data-v="${n}" class="${S.watak === n ? 'on' : ''}"><img src="${gambarWatak(n)}" alt="">${t}</button>`).join('') + '</div>', { ambil: n => { S.watak = n; binaOrang('kau'); tutupPanel(); simpan(); jalan(); siapF && siapF(); } }); }
 $('menu').onclick = () => { if (hidup) menu(); };
@@ -337,10 +356,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { sim
 addEventListener('pagehide', simpan); let ts = 0; addEventListener('resize', () => { clearTimeout(ts); ts = setTimeout(saiz, 150); });
 S = muat() || baru(); const lama = S.hari > 1 || S.m > 361;
 Promise.all(['tanah', 'air', 'rumah_0', 'rumah_1', 'rumah_2', 'kedai', 'warung', 'pasar', 'sekolah', 'surau', 'rumah_abu', 'rumah_senah', 'rumah_aina', 'kelapa', 'rimbun', 'pisang', 'durian', 'buluh', 'semak', ...Object.keys(TINGGI_ORANG), ...Object.keys(ORANG).flatMap(k => [0, 1, 2].map(r => 'muka_' + k + '_' + r))].map(n => new Promise((r, x) => { const i = new Image(); i.onload = () => { lukisArt[n] = i; r(); }; i.onerror = x; i.src = 'art/' + n + (n.startsWith('jalan_') ? '.webp?v=4' : '.webp?v=2'); }))).then(() => {
-  for (const j in TANAM) ikon[j] = kanvas(64, 72, 2, pokokTanam(j, 3)).toDataURL(); for (const j in IKAN) ikon[j] = kanvas(64, 72, 2, lukisIkan(j)).toDataURL(); for (const k in ORANG) ikon[k] = muka(k);
+  for (const j in TANAM) ikon[j] = kanvas(64, 72, 2, pokokTanam(j, 3)).toDataURL(); for (const [L, f] of [[IKAN, lukisIkan], [HUTAN, lukisHutan], [MASAK, lukisMasak]]) for (const j in L) ikon[j] = kanvas(64, 72, 2, f(j)).toDataURL(); for (const k in ORANG) ikon[k] = muka(k);
   ikon.beg = kanvas(44, 44, 3, q => { q.beginPath(); q.moveTo(8, 18); q.lineTo(36, 18); q.lineTo(33, 39); q.quadraticCurveTo(22, 43, 11, 39); q.closePath(); isi(q, '#d3a067'); q.strokeStyle = GARIS; q.lineWidth = 2.4; q.beginPath(); q.arc(22, 18, 11, Math.PI, 0); q.stroke(); q.strokeStyle = '#a5743f'; q.lineWidth = 1.8; for (const y of [25, 32]) { q.beginPath(); q.moveTo(11, y); q.quadraticCurveTo(22, y + 4, 33, y); q.stroke(); } }).toDataURL();
-  siap = true; kau.x = S.x; kau.y = S.y; if (kena(kau.x, kau.y)) { kau.x = 4.4; kau.y = 5.2; } letakOrang(); saiz(); hud(); bar(); lukis(); const b = $('mula'); b.disabled = false; b.textContent = lama ? 'Sambung hari ' + S.hari : 'Mula berkebun';
+  siap = true; kau.x = S.x; kau.y = S.y; if (kena(kau.x, kau.y)) { kau.x = 4.4; kau.y = 5.2; } if (!S.kutip) tabur(); letakOrang(); saiz(); hud(); bar(); lukis(); const b = $('mula'); b.disabled = false; b.textContent = lama ? 'Sambung hari ' + S.hari : 'Mula berkebun';
   b.onclick = () => { hidupBunyi(); $('tirai').classList.add('pergi'); const tip = () => setTimeout(() => toast('Ketik petak dalam pagar untuk cangkul, tanam dan siram'), 700); if (lama) jalan(); else pilihWatak(tip); };
 }).catch(() => { $('mula').textContent = 'Gambar tak lepas. Cuba lagi'; $('mula').disabled = false; $('mula').onclick = () => location.reload(); });
-window.__kebun = { pilihWatak, spr: () => spr, pancing: () => pancing, mulaPancing, kailKena, tahan: v => { tahan = v; }, sem: () => sem, tuju, letakOrang, kena, topikBaru, S: () => S, kau, org, step, tidur, ketik, iso, cam, z: () => z, henti: berhenti, jalan, lukis, laluan, cakap, giliran: () => giliran, posBatas, hidup: () => hidup };
+window.__kebun = { tabur, dapur, beg, kutipHutan, pilihWatak, spr: () => spr, pancing: () => pancing, mulaPancing, kailKena, tahan: v => { tahan = v; }, sem: () => sem, tuju, letakOrang, kena, topikBaru, S: () => S, kau, org, step, tidur, ketik, iso, cam, z: () => z, henti: berhenti, jalan, lukis, laluan, cakap, giliran: () => giliran, posBatas, hidup: () => hidup };
 })();

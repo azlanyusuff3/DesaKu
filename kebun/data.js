@@ -17,7 +17,29 @@ const IKAN = {
   kelah:   { nama: 'Kelah',       jual: 190, sukar: 5, cm: [40, 85],  tip: 'Tebing hutan, awal pagi. Susah jumpa', berat: (w, hj, sp) => sp === 'hutan' && w < 660 ? 1.5 : 0 },
   selipar: { nama: 'Selipar jepun', jual: 1, sukar: 1, cm: [26, 27],  tip: 'Sebelah kiri je',                     berat: () => .5 },
 };
-const item = j => TANAM[j] || IKAN[j];
+// hasil hutan: tempat berubah tiap pagi, percuma dikutip
+const HUTAN = {
+  paku:     { nama: 'Pucuk paku', jual: 14 },
+  cendawan: { nama: 'Cendawan',   jual: 20 },
+  rebung:   { nama: 'Rebung',     jual: 26 },
+  durian:   { nama: 'Durian',     jual: 90 },
+};
+// guru + h = siapa ajar, bila berapa hati. kesan: laju (jalan), pancing (palang besar), siram (separuh tenaga) sampai habis hari
+const MASAK = {
+  bayamair: { nama: 'Bayam masak air',    perlu: { bayam: 2 },                       jual: 68,  tenaga: 16 },
+  kerabu:   { nama: 'Kerabu paku',        perlu: { paku: 2, cili: 1 },               jual: 84,  tenaga: 18, kesan: 'laju',    guru: 'senah', h: 1 },
+  sup:      { nama: 'Sup cendawan',       perlu: { cendawan: 2, bayam: 1 },          jual: 92,  tenaga: 24, guru: 'senah', h: 2 },
+  jagungbakar: { nama: 'Jagung bakar',    perlu: { jagung: 1 },                      jual: 135, tenaga: 20, kesan: 'siram',   guru: 'abu',   h: 2 },
+  rojak:    { nama: 'Rojak buah',         perlu: { nanas: 1, tembikai: 1, cili: 1 }, jual: 500, tenaga: 34, kesan: 'laju',    guru: 'aina',  h: 2 },
+  keli:     { nama: 'Keli berlada',       perlu: { keli: 1, cili: 2 },               jual: 128, tenaga: 30, kesan: 'pancing', guru: 'senah', h: 3 },
+  rebunglemak: { nama: 'Rebung masak lemak', perlu: { rebung: 2, cili: 1 },          jual: 120, tenaga: 28, kesan: 'siram',   guru: 'senah', h: 4 },
+  udanglemak: { nama: 'Udang masak lemak', perlu: { udang: 1, rebung: 1, cili: 1 },  jual: 190, tenaga: 40, kesan: 'pancing', guru: 'senah', h: 5 },
+  serawa:   { nama: 'Serawa durian',      perlu: { durian: 1, jagung: 1 },           jual: 270, tenaga: 40, kesan: 'laju',    guru: 'abu',   h: 4 },
+};
+// kunci masakan diberi 'm_' supaya tak bertembung dengan nama ikan atau sayur
+for (const k of Object.keys(MASAK)) { MASAK['m_' + k] = MASAK[k]; delete MASAK[k]; }
+const KESAN = { laju: 'jalan lebih laju', pancing: 'ikan lebih senang ditarik', siram: 'siram dan cangkul guna separuh tenaga' };
+const item = j => TANAM[j] || IKAN[j] || HUTAN[j] || MASAK[j];
 // x,y = petak atas, s = saiz tapak (petak). Pintu = tempat kau berdiri.
 const BENDA = [ // w = petak ke kanan bawah, h = petak ke kiri bawah; muka bangunan menghadap kiri bawah
   { id: 'rumah',   art: 'rumah_0',     x: 3,    y: 2,    w: 2,   h: 2,   nama: 'Rumah' },

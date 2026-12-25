@@ -69,3 +69,5 @@ button:focus-visible{outline:3px solid #4a3528;outline-offset:2px}
 .watak button{background:#e4edc4;border:3px solid transparent;border-radius:20px;padding:12px 6px 12px;font-weight:900;font-size:17px}
 .watak button.on{border-color:#7cb342}
 .watak img{display:block;height:190px;margin:0 auto 8px}
+.baris .ok,.baris .krg{display:inline-block;border-radius:8px;padding:1px 7px;margin:2px 2px 0 0;font-size:13px;font-weight:800;background:#e0edc6;color:#3f6a1c}
+.baris .krg{background:#f6dccb;color:#a0431c}
