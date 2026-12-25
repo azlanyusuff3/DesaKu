@@ -21,3 +21,4 @@ Game berkebun gaya Stardew: jalan kaki, tanam, siram, jual, pasar malam hari ke-
 - `lukis.js` watak & tanaman (dilukis code)
 - `kebun.js` enjin; `art/` bangunan dari `sprites/` dengan tepi rumput dipudarkan
 - Save sendiri: `desaku_kebun_v1` (tak kacau save Mode Bina)
+- Art baru: letak PNG latar magenta dalam `kebun/art-asal/`, jalankan `python3 alat/potong.py`, naikkan `?v=` gambar dalam `kebun.js` dan `sw.js`
