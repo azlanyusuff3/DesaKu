@@ -168,3 +168,81 @@ For long skirts and the kain pelikat, show the step through the feet and the way
 5. Is the background one flat #FF00FF?
 
 If any answer is no, redo the sheet.
+
+---
+
+# Part 4: crops, fish, forest finds, tools and food
+
+Small objects shown between 40 and 110 px on a phone. Simple bold shapes matter more than detail. The rules in this part replace the output, camera and ground rules above. The painting style stays the same.
+
+## Output rules (every sheet)
+- One PNG per sheet, saved to `kebun/art-asal/<file name>.png` on branch `main`. Do not edit any other file.
+- Use the exact image size and grid given for each sheet. All cells are equal in size. One object per cell, in the exact order listed, left to right and then top to bottom.
+- Each object is centred in its cell, fills about 75% of it, and never touches or crosses into another cell.
+- Background: one flat solid magenta, exactly #FF00FF. No grid lines, borders, ground, soil, shadows, steam, sparkles, hands, people, text or numbers.
+- Do not use magenta or hot pink on any object.
+
+## Style
+Use `kebun/art-asal/warung.png`, `kebun/art-asal/kedai.png` and `kebun/art-asal/semak.png` as the style reference: same warm palette, gentle cel shading, light watercolour texture, thin even dark-brown outline (#5a3a24).
+
+> Cozy hand-painted storybook game item, Malaysian kampung, rounded chunky shape, clean and instantly readable when very small. Not pixel art, not 3D render, not photorealistic.
+
+All objects are seen from the front and slightly above, with light from the top-left.
+
+## Batch 10: crops (stop after this one and wait for approval)
+File `tanaman`, 1024 x 1536 px portrait, 4 columns x 5 rows. Each ROW is one crop. The columns are its life stages:
+1. Column 1, sprout: tiny young plant with 2 to 4 leaves, about one third of the cell height.
+2. Column 2, growing: a half-grown leafy plant with no fruit yet, about two thirds of the cell height.
+3. Column 3, ready to harvest: the full plant with clearly visible ripe produce, filling the cell.
+4. Column 4, harvested: only the picked produce, with no plant and no roots.
+
+In columns 1 to 3 the stem comes out of the bottom centre of the plant, with no soil and no pot. Within one row, the plant must look like the same plant getting older.
+
+| Row | Crop | Ripe plant (column 3) | Harvested (column 4) |
+|---|---|---|---|
+| 1 | Bayam (green spinach) | dense bunch of broad green leaves on pale stems | a tied bunch of spinach |
+| 2 | Cili (red chilli) | small bush covered with hanging red chillies | five glossy red chillies in a small pile |
+| 3 | Jagung (sweetcorn) | tall stalk, arching leaves, two yellow cobs in husks, tassel on top | two corn cobs with the husk half open |
+| 4 | Tembikai (watermelon) | low spreading vine with ONE big striped watermelon | one whole watermelon with a cut red wedge in front |
+| 5 | Nanas (pineapple) | rosette of long pointed leaves with ONE golden pineapple in the middle | one whole pineapple with its crown |
+
+## Batch 11
+**File `ikan`**, 1536 x 1024 px, 4 columns x 2 rows. Fish are shown from the side, facing RIGHT, whole and calm.
+1. Puyu (climbing perch): small, deep oval body, olive-green, faint dark bars
+2. Keli (walking catfish): long dark-grey body, flat head, long whiskers
+3. Haruan (snakehead): long cylindrical body, brown-olive with dark blotches, pale belly
+4. Patin (silver catfish): sleek silver-blue body, white belly, short whiskers
+5. Udang galah (giant river prawn): blue-grey prawn with two very long blue claws
+6. Kelah (mahseer): strong golden fish with big scales and reddish fins
+7. One old blue-and-white rubber flip-flop slipper, a single left one
+8. A simple bamboo fishing rod with a line and a small red-and-white float
+
+**File `hutan_alat`**, 1536 x 1024 px, 4 columns x 2 rows.
+1. Pucuk paku: a small clump of young fern shoots with curled tips
+2. Cendawan: three brown forest mushrooms of different sizes
+3. Rebung: two pointed bamboo shoots with layered husks
+4. Durian: one whole green-yellow spiky durian with a short stem
+5. Cangkul: a farm hoe with a wooden handle and a wide grey blade, standing diagonally with the blade at the top right
+6. Tin siram: an old light-blue metal watering can with the spout pointing RIGHT
+7. Beg: a woven rattan basket with one handle, empty
+8. A small folded brown-paper seed packet tied with string, with a green leaf drawing and no text
+
+**File `masakan`**, 1536 x 1024 px, 3 columns x 3 rows. Each dish is in a simple kampung bowl or plate. Give each one a different colour so they are easy to tell apart.
+1. Bayam masak air: clear spinach soup in a light-blue enamel bowl
+2. Kerabu paku: fern-shoot salad with red chilli and grated coconut on a banana leaf on a white plate
+3. Sup cendawan: creamy mushroom soup with a few spinach leaves in an orange clay bowl
+4. Jagung bakar: two charcoal-grilled corn cobs with brown grill marks on a wooden board
+5. Rojak buah: pineapple and watermelon cubes in dark sauce with crushed peanuts on a green plate
+6. Keli berlada: a whole fried catfish covered in red chilli sambal on a white oval plate
+7. Rebung masak lemak: bamboo shoot slices in yellow coconut gravy in a green bowl
+8. Udang masak lemak: big orange prawns in rich yellow gravy with chillies in a red bowl
+9. Serawa durian: durian pieces and sweetcorn in creamy white coconut milk in a purple bowl
+
+## Check before saving each sheet
+1. Is the number of cells right, with the objects in the listed order?
+2. Can every object be recognised when the sheet is shrunk to one quarter?
+3. Is nothing touching a neighbouring cell?
+4. Is the background one flat #FF00FF, with no steam and no shadows?
+5. Does it look like it was painted by the same artist as `kebun/art-asal/kedai.png`?
+
+If any answer is no, redo the sheet.
