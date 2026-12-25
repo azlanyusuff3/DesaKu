@@ -45,3 +45,15 @@ button:focus-visible{outline:3px solid #4a3528;outline-offset:2px}
 #tirai .btn{width:220px}
 #tirai.pergi{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sembang{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;max-height:38vh;overflow:auto}
+.dia,.aku{max-width:86%;padding:9px 13px;border-radius:16px;font-size:15.5px;line-height:1.45}
+.dia{background:#f4e8d0;border-bottom-left-radius:5px;align-self:flex-start}
+.aku{background:#d9ecc2;border-bottom-right-radius:5px;align-self:flex-end}
+.sembang .nota{align-self:center;color:#c23b50;font-weight:900;font-size:14.5px;text-align:center}
+#kad p.nota{text-align:center;font-size:14.5px;color:#806a55;margin:4px 0}
+.jawab{display:block;width:100%;text-align:left;background:#fff;border:2px solid #a9cf7c;border-radius:14px;padding:10px 14px;min-height:48px;margin-top:8px;font-weight:800;font-size:15.5px;line-height:1.35}
+.beri{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.beri button{background:#fff;border:2px solid #e0cfb3;border-radius:14px;padding:4px 8px 6px;min-width:74px;font-size:13px;font-weight:800}
+.beri img{display:block;width:40px;height:44px;object-fit:contain;margin:auto}
+.dapat{text-align:center}.dapat img{width:150px;margin:-14px 0 -18px}
+#bar button.stop{width:auto;min-height:48px;padding:10px 22px;font-size:15px}

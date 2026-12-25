@@ -46,9 +46,6 @@ function watak(q, r, fasa, gerak, blk) {
 function daun(q, x, y, l, w, a, c) { q.save(); q.translate(x, y); q.rotate(a); q.beginPath(); q.moveTo(0, 0); q.bezierCurveTo(l * .25, -w, l * .8, -w * .8, l, 0); q.bezierCurveTo(l * .8, w * .6, l * .25, w * .8, 0, 0); isi(q, c, 1.1); q.strokeStyle = '#ffffff55'; q.lineWidth = .9; q.beginPath(); q.moveTo(l * .15, 0); q.lineTo(l * .8, 0); q.stroke(); q.restore(); }
 function biji(q) { for (const [x, y] of [[24, 58], [33, 62], [41, 57], [31, 54]]) bujur(q, x, y, 2.3, 1.7, '#e8cf9a', .9); }
 const H1 = '#8cc152', H2 = '#6fa83e', H3 = '#5a9136';
-const BUAH = {
-  bayam(q) { bujur(q, 0, 0, 5, 8, '#4f9a3c'); }, 
-};
 function pokokTanam(j, t) { // t: 0 biji, 1 tunas, 2 membesar, 3 masak
   return q => {
     if (t === 0) return biji(q);
@@ -70,4 +67,16 @@ function tanahBatas(basah) { return q => { // berlian lembut 96x52
 function alat(j) { return q => { // 44x44
   if (j === 'cangkul') { q.strokeStyle = GARIS; q.lineWidth = 5; q.beginPath(); q.moveTo(8, 38); q.lineTo(32, 10); q.stroke(); q.strokeStyle = '#c98f55'; q.lineWidth = 2.6; q.stroke(); q.beginPath(); q.moveTo(26, 6); q.lineTo(42, 18); q.lineTo(38, 25); q.quadraticCurveTo(30, 20, 26, 6); isi(q, '#b8c4cc'); }
   else { q.strokeStyle = GARIS; q.lineWidth = 5; q.beginPath(); q.moveTo(26, 28); q.lineTo(40, 17); q.stroke(); q.strokeStyle = '#7fb2c9'; q.lineWidth = 2.6; q.stroke(); bujur(q, 40, 16, 4, 3, '#a9d2e2', 1.2, .8); q.strokeStyle = GARIS; q.lineWidth = 2.4; q.beginPath(); q.arc(13, 22, 8, 1.8, 5); q.stroke(); q.beginPath(); q.roundRect(10, 17, 19, 18, 4); isi(q, '#7fb2c9'); }
+}; }
+/* ikan: kanvas 64x72 juga, tengah di (32,42) */
+function lukisIkan(j) { return q => {
+  const badan = (rx, ry, a, b, ekor) => { q.beginPath(); q.moveTo(32 - rx + 4, 42); q.quadraticCurveTo(32 - rx - 7, 42 - ry - 3, 32 - rx - 9, 42 - ry * .9); q.quadraticCurveTo(32 - rx - 5, 42, 32 - rx - 9, 42 + ry * .9); q.quadraticCurveTo(32 - rx - 7, 42 + ry + 3, 32 - rx + 4, 42); isi(q, ekor); q.beginPath(); q.moveTo(26, 42 - ry + 1); q.quadraticCurveTo(32, 42 - ry - 9, 41, 42 - ry + 2); q.closePath(); isi(q, ekor); bujur(q, 32, 42, rx, ry, cerun(q, 42 - ry, 42 + ry, a, b)); q.beginPath(); q.ellipse(29, 45, 5, 3, .5, 0, 7); isi(q, ekor, 1.1); q.strokeStyle = GARIS; q.lineWidth = 1.1; q.beginPath(); q.arc(32 + rx - 14, 42, ry * .7, -1.1, 1.1); q.stroke(); mata(32 + rx - 6.5, 40); };
+  const mata = (x, y) => { bujur(q, x, y, 2.7, 2.7, '#fff', 1); q.beginPath(); q.arc(x + .5, y, 1.4, 0, 7); q.fillStyle = '#3b2417'; q.fill(); };
+  if (j === 'puyu') { badan(17, 11, '#a9b56a', '#e8dfa6', '#8b9a4e'); q.strokeStyle = '#6f7a3a88'; q.lineWidth = 2; for (const x of [22, 27, 32]) { q.beginPath(); q.moveTo(x, 34); q.lineTo(x - 1, 49); q.stroke(); } }
+  if (j === 'keli') { badan(21, 8, '#6d6672', '#d9cfc4', '#575060'); q.strokeStyle = GARIS; q.lineWidth = 1.3; for (const a of [-7, -2, 5, 9]) { q.beginPath(); q.moveTo(52, 43); q.quadraticCurveTo(57, 43 + a * .4, 60, 42 + a); q.stroke(); } }
+  if (j === 'haruan') { badan(22, 8, '#5f6b47', '#ded6a8', '#4b5638'); q.fillStyle = '#3f482e'; for (const x of [16, 23, 30, 37]) { q.beginPath(); q.ellipse(x, 40, 2.4, 3.4, .3, 0, 7); q.fill(); } }
+  if (j === 'patin') badan(22, 10.5, '#8fa9bd', '#f4f6f5', '#7690a5');
+  if (j === 'kelah') { badan(22, 11, '#e8a13c', '#ffe9a8', '#d9653a'); q.strokeStyle = '#b9691f99'; q.lineWidth = 1.1; for (let x = 16; x < 40; x += 6) for (const y of [38, 43, 48]) { q.beginPath(); q.arc(x + (y === 43 ? 3 : 0), y, 3, -1.2, 1.2); q.stroke(); } }
+  if (j === 'udang') { q.strokeStyle = GARIS; q.lineWidth = 1.3; for (const [a, b] of [[60, 24], [62, 32]]) { q.beginPath(); q.moveTo(46, 36); q.quadraticCurveTo(54, 24, a, b); q.stroke(); } for (const y of [0, 5]) { q.strokeStyle = GARIS; q.lineWidth = 4.4; q.beginPath(); q.moveTo(44, 43 + y); q.lineTo(54, 48 + y * 1.6); q.stroke(); q.strokeStyle = '#5b8fc7'; q.lineWidth = 2.2; q.stroke(); bujur(q, 57, 48.5 + y * 1.6, 4.6, 2.6, '#5b8fc7', 1.2, .3); } for (const [x, y, r] of [[9, 53, 4], [12, 47, 5], [17, 42, 6], [24, 39, 7], [31, 38, 7.6]]) bujur(q, x, y, r, r * .9, '#8fc0d9'); bujur(q, 41, 38, 10, 7.4, cerun(q, 30, 46, '#a9d6e6', '#6ba3c6')); mata(47, 36); }
+  if (j === 'selipar') { q.save(); q.translate(32, 42); q.rotate(-.5); q.beginPath(); q.roundRect(-22, -9, 44, 18, 9); isi(q, '#4b8cc0'); q.beginPath(); q.roundRect(-20, -8, 40, 14, 7); isi(q, '#fffaf0', 1); q.strokeStyle = GARIS; q.lineWidth = 5; q.beginPath(); q.moveTo(-3, -8); q.quadraticCurveTo(6, -2, 12, -1); q.quadraticCurveTo(6, 2, -3, 6); q.stroke(); q.strokeStyle = '#4b8cc0'; q.lineWidth = 2.8; q.stroke(); q.restore(); }
 }; }

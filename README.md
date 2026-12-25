@@ -16,7 +16,8 @@ Game guna bangunan yang dilukis dengan code. Untuk tukar ke art ChatGPT, letak `
 
 ## Mode Kebun (`/kebun/`)
 Game berkebun gaya Stardew: jalan kaki, tanam, siram, jual, pasar malam hari ke-7, 3 orang kampung dengan cerita.
-- `data.js` tanaman, orang, dialog, susun atur peta
+- `data.js` tanaman, ikan, susun atur peta
+- `sembang.js` orang kampung, jadual harian, cerita dan topik sembang (jawapan kau disimpan dalam `S.ingat`)
 - `lukis.js` watak & tanaman (dilukis code)
 - `kebun.js` enjin; `art/` bangunan dari `sprites/` dengan tepi rumput dipudarkan
 - Save sendiri: `desaku_kebun_v1` (tak kacau save Mode Bina)

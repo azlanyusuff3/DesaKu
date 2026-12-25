@@ -1,5 +1,5 @@
 'use strict';
-// Semua isi game yang senang ditambah: tanaman, orang kampung, dialog.
+// Semua isi game yang senang ditambah: tanaman, ikan, peta.  Orang & sembang ada dalam sembang.js
 const TANAM = {
   bayam:    { nama: 'Bayam',    benih: 10, jual: 24,  hari: 2 },
   cili:     { nama: 'Cili',     benih: 28, jual: 30,  hari: 4, ulang: 2 },
@@ -7,45 +7,43 @@ const TANAM = {
   tembikai: { nama: 'Tembikai', benih: 50, jual: 145, hari: 6 },
   nanas:    { nama: 'Nanas',    benih: 65, jual: 205, hari: 8 },
 };
-const ORANG = {
-  abu: { nama: 'Pak Abu', suka: 'jagung', rupa: 'abu',
-    pagi: [10, 7.5], petang: [6.5, 13.5],
-    ganjaran: 'Pak Abu bagi tin siram besar dia. Sekarang sekali siram kena petak sebelah kiri dan kanan juga.',
-    cerita: [
-      'Oh, kau yang ambil tanah arwah Tok Man? Baguslah. Lama sangat tanah tu tidur. Mula dengan bayam dulu, dua hari dah boleh kutip.',
-      'Dulu aku dengan Tok Man bertanam sebelah-sebelah. Tiap petang kami lawan jagung siapa lagi tinggi. Dia selalu menang. Aku tak pernah mengaku.',
-      'Nah, ambil tin siram ni. Tok Man yang punya sebenarnya. Aku pinjam tahun 1998. Segan nak pulangkan, sampai dia dah tak ada.',
-      'Anak aku ajak pindah bandar. Rumah ada lif katanya. Aku tanya, kat situ jagung tumbuh tingkat berapa? Dia gelak. Aku tak gelak pun.',
-      'Aku dah jawab kat anak aku: tak jadi pindah. Tengok kebun kau ni, rasa macam Tok Man ada balik. Esok aku tanam jagung. Kita lawan.'],
-    bual: ['Tanah kering, jangan tangguh siram. Pokok tak pandai merajuk, dia terus tak naik.', 'Cili tu sekali tanam, banyak kali kutip. Orang malas pun boleh kaya.', 'Kalau langit gelap pagi-pagi, simpan tenaga kau. Hujan tolong siram.', 'Pinggang aku ni lagi tepat dari ramalan cuaca.'] },
-  senah: { nama: 'Mak Cik Senah', suka: 'cili', rupa: 'senah',
-    pagi: [15.5, 7.6], petang: [11.5, 8.5],
-    ganjaran: 'Mak Cik Senah nak belanja: nasi lemak percuma sekali setiap hari kat warung.',
-    cerita: [
-      'Budak baru! Kurusnya. Meh singgah warung, nasi lemak mak cik ni boleh bagi tenaga sampai petang.',
-      'Sambal mak cik ni orang bandar pun cari. Rahsianya cili kampung. Cili pasar borong tu pedas je, cerita tak ada.',
-      'Kau dah macam anak sendiri. Lepas ni sekali sehari makan je, jangan bayar. Kalau kau bayar, mak cik kecik hati.',
-      'Arwah suami mak cik yang bina warung ni. Meja hijau tu dia cat sendiri. Tak rata. Sebab tu mak cik tak pernah tukar.',
-      'Ada orang nak beli warung ni, nak buat kafe. Mak cik tanya, kopi berapa? Lima belas ringgit. Mak cik suruh dia balik.'],
-    bual: ['Makan dulu baru kerja. Terbalik nanti pengsan tepi batas.', 'Pasar malam hari ketujuh tu ramai orang luar datang. Harga pun naik.', 'Aina tu rajin mengajar, tapi makan selalu lupa. Tolong tengok-tengokkan.', 'Pak Abu kalau kata tak lapar, maksudnya bungkus dua.'] },
-  aina: { nama: 'Cikgu Aina', suka: 'tembikai', rupa: 'aina',
-    pagi: [13.5, 13], petang: [10.5, 11.5],
-    ganjaran: 'Cikgu Aina dan murid dia lukis papan tanda untuk kau. Semua hasil sekarang laku 10% lebih mahal.',
-    cerita: [
-      'Hai! Saya Aina, cikgu baru. Saya pun baru sebulan kat sini. Malam pertama saya tak boleh tidur, katak bising sangat.',
-      'Murid saya ada sebelas orang je. Kalau jadi sembilan, sekolah kena tutup. Saya kira diorang tiap pagi, takut kurang.',
-      'Budak-budak lukis papan tanda untuk kebun awak! Yang macam ubi tu sebenarnya muka awak. Jangan cakap apa-apa ya.',
-      'Saya dapat surat tukar ke bandar. Sekolah besar, dekat rumah mak. Itu yang saya minta dulu. Sekarang saya simpan je dalam laci.',
-      'Ada dua keluarga pindah masuk! Diorang nampak kebun awak masa pasar malam. Murid saya tiga belas sekarang. Surat tu saya dah koyak.'],
-    bual: ['Murid saya tanya kenapa nanas ada mahkota. Saya jawab sebab dia raja buah. Betul ke?', 'Tembikai sejuk lepas mengajar... itu cita-cita hidup saya.', 'Kalau awak nampak kapur biru merata, itu bukan saya. Itu Adik Mat.', 'Senja kat tepi sungai cantik kan? Kat bandar saya nampak tembok je.'] },
+// berat = peluang keluar; w = minit masa sekarang, hj = hujan, sp = 'jeti' / 'hutan'
+const IKAN = {
+  puyu:    { nama: 'Puyu',        jual: 16,  sukar: 1, cm: [9, 18],   tip: 'Bila-bila masa, kat jeti',            berat: (w, hj, sp) => sp === 'jeti' ? 5 : 2 },
+  keli:    { nama: 'Keli',        jual: 28,  sukar: 2, cm: [22, 48],  tip: 'Petang sampai malam',                 berat: w => w > 960 ? 5 : 1.4 },
+  haruan:  { nama: 'Haruan',      jual: 42,  sukar: 3, cm: [28, 62],  tip: 'Sebelum tengah hari',                 berat: w => w < 720 ? 3.4 : .5 },
+  patin:   { nama: 'Patin',       jual: 58,  sukar: 3, cm: [35, 80],  tip: 'Masa hujan',                          berat: (w, hj) => hj ? 4.5 : .3 },
+  udang:   { nama: 'Udang galah', jual: 76,  sukar: 4, cm: [18, 34],  tip: 'Tebing hutan, lepas senja',           berat: (w, hj, sp) => sp === 'hutan' && w > 1080 ? 5 : 0 },
+  kelah:   { nama: 'Kelah',       jual: 190, sukar: 5, cm: [40, 85],  tip: 'Tebing hutan, awal pagi. Susah jumpa', berat: (w, hj, sp) => sp === 'hutan' && w < 660 ? 1.5 : 0 },
+  selipar: { nama: 'Selipar jepun', jual: 1, sukar: 1, cm: [26, 27],  tip: 'Sebelah kiri je',                     berat: () => .5 },
 };
-const BENDA = [ // x,y = petak atas; semua bangunan 2x2 petak; pintu = tempat berdiri
-  { id: 'rumah',   art: 'rumah_0', x: 3,  y: 2,  pintu: [3.6, 4.35], nama: 'Rumah' },
-  { id: 'kedai',   art: 'kedai',   x: 9,  y: 2,  pintu: [9.6, 4.35], nama: 'Kedai runcit' },
-  { id: 'warung',  art: 'warung',  x: 13, y: 5,  pintu: [13.7, 7.35], nama: 'Warung Mak Cik Senah' },
-  { id: 'pasar',   art: 'pasar',   x: 11, y: 9,  pintu: [11.6, 11.35], nama: 'Pasar malam' },
-  { id: 'sekolah', art: 'sekolah', x: 14, y: 14, pintu: [14.6, 16.35], nama: 'Sekolah' },
-  { id: 'surau',   art: 'surau',   x: 5,  y: 15, pintu: [5.6, 17.35], nama: 'Surau' },
+const item = j => TANAM[j] || IKAN[j];
+// x,y = petak atas, s = saiz tapak (petak). Pintu = tempat kau berdiri.
+const BENDA = [
+  { id: 'rumah',   art: 'rumah_0', x: 3,    y: 2,    s: 2,   nama: 'Rumah' },
+  { id: 'kedai',   art: 'kedai',   x: 9.5,  y: 1.5,  s: 2.4, nama: 'Kedai runcit' },
+  { id: 'warung',  art: 'warung',  x: 14,   y: 5,    s: 2.4, nama: 'Warung Mak Cik Senah' },
+  { id: 'pasar',   art: 'pasar',   x: 11.5, y: 8.5,  s: 2.8, nama: 'Pasar malam' },
+  { id: 'surau',   art: 'surau',   x: 4,    y: 17.5, s: 2.8, nama: 'Surau' },
+  { id: 'sekolah', art: 'sekolah', x: 12.5, y: 19,   s: 3.5, nama: 'Sekolah' },
+  { id: 'rAbu',    art: 'rumah_0', x: 4,    y: 12,   s: 2,   nama: 'Rumah Pak Abu', org: 'abu' },
+  { id: 'rSenah',  art: 'rumah_1', x: 14.5, y: 1.5,  s: 2,   nama: 'Rumah Mak Cik Senah', org: 'senah' },
+  { id: 'rAina',   art: 'rumah_1', x: 8.5,  y: 20.5, s: 2,   nama: 'Rumah Cikgu Aina', org: 'aina' },
 ];
-const POKOK = [['kelapa',1.4,1.6],['rimbun',6.6,1.3],['kelapa',7.6,2.6],['rimbun',12.6,2.2],['kelapa',15.4,2.6],['rimbun',1.3,4.8],['kelapa',1.2,8.4],['rimbun',1.4,12.2],['kelapa',2.6,14.6],['rimbun',2.4,17.8],['kelapa',9.4,14.8],['rimbun',10.6,17.4],['rimbun',15.4,10.6],['kelapa',15.6,12.6],['kelapa',8.6,18.4],['rimbun',17.0-.6,18.2],['kelapa',4.2,12.6],['rimbun',12.4,.8]];
+for (const b of BENDA) b.pintu = [b.x + b.s * .32, b.y + b.s + .35];
 const BATAS = { x: 3, y: 6, w: 6, h: 4 };
+const JALAN = [
+  [[3.6, 4.75], [10.3, 4.75], [10.7, 5.6], [10.7, 16.6], [10.9, 17]],
+  [[10.7, 7.9], [14.8, 7.9]], [[15.1, 7.9], [17.3, 6], [17.2, 4.1], [15.1, 4.1]], [[10.7, 11.8], [12.5, 11.8]],
+  [[10.7, 13], [18.3, 13]], [[4.7, 14.7], [10.7, 14.9]],
+  [[10.9, 17], [18.3, 17]], [[21.7, 17], [23.4, 17], [23.2, 19.2], [22.7, 20.2]], [[23.4, 17], [23.7, 14.4]],
+  [[10.9, 17], [8, 18.4], [7.7, 20.6], [5, 20.8]], [[10.9, 17], [11.5, 19.4], [11.5, 22.95], [13.7, 22.95]], [[9.2, 22.95], [11.5, 22.95]],
+];
+// tebing sungai: beralun sikit
+const alun = y => .28 * Math.sin(y * .9) + .12 * Math.sin(y * 2.3), TEBING = [18.4, 21.6];
+const JETI = { y: 13, x0: 17.9, x1: 20.2 }, JAMBATAN = { y: 17, x0: 17.9, x1: 22.1 };
+const atasPapan = (x, y) => (Math.abs(y - JETI.y) < .5 && x > 17.5 && x < JETI.x1) || (Math.abs(y - JAMBATAN.y) < .5 && x > 17.5 && x < 22.5);
+const air = (x, y) => x > TEBING[0] + alun(y) && x < TEBING[1] + alun(y) && !atasPapan(x, y);
+const MANCING = { jeti: { x: 19.95, y: 13, bx: 20.95, by: 12.75, arah: 1 }, hutan: { x: 22.4, y: 20.3, bx: 20.7, by: 20.6, arah: -1 } };
+const POKOK = [['kelapa',1.4,1.6],['rimbun',6.7,1.3],['kelapa',7.9,2.5],['rimbun',12.9,1.2],['kelapa',17.5,2.4],['rimbun',1.3,4.8],['kelapa',1.2,8.4],['rimbun',1.5,11.8],['kelapa',2.4,15.4],['rimbun',1.8,18.6],['kelapa',2.8,22.6],['rimbun',7.4,12.4],['kelapa',8.8,16.4],['rimbun',13.6,14.8],['kelapa',16.4,15.2],['kelapa',17.2,10.8],['rimbun',17,19.6],['kelapa',17.2,23.4],['rimbun',6.4,23.8],['kelapa',10.6,24.6],['rimbun',16.4,25],
+  ['rimbun',24.8,1.6],['rimbun',23.4,3.2],['kelapa',25,4.8],['rimbun',23.2,6],['rimbun',24.7,7.6],['kelapa',23.1,8.8],['rimbun',25.1,10.4],['rimbun',23,11.6],['rimbun',24.9,13.2],['rimbun',25.2,16],['kelapa',24.7,18.2],['rimbun',25.1,20.2],['rimbun',23.9,21.9],['kelapa',25.2,23],['rimbun',23.2,24.2]];
