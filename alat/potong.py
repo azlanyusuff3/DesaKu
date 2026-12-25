@@ -25,21 +25,16 @@ def simpan(im,k,n):
 def jalan(im,n):
     """8 pose jalan -> jalur 5x2: 4 langkah + 1 berdiri. Baris 0 depan, baris 1 belakang. Kepala diselaraskan supaya tak bergegar."""
     g=np.asarray(im).copy()
-    if n=='jalan_lelaki':                             # rambut dilukis coklat, digelapkan jadi hitam
-        for b in (0,512):
-            h=g[b:b+(150 if b==0 else 200)].astype(np.float32); r,q,u=h[...,0],h[...,1],h[...,2]
-            m=(r<198)&(r>q)&(q>=u-4)&(r-u<88)&(h[...,3]>0); m=m[...,None]*1.
-            l=h[...,:3].mean(2,keepdims=True); h[...,:3]=h[...,:3]*(1-m)+m*(l*.50*np.array([1.08,.98,.98]))
-            g[b:b+h.shape[0]]=h.clip(0,255).astype('uint8')
     S=[]
     for b in (0,1):
         sel=[g[b*512:b*512+512,c*384:c*384+384].copy() for c in range(4)]
         d=sel[1].copy()                               # berdiri: salin kaki yang lurus, ganti kaki yang terangkat
         if n in DIRI:
-            x0,x1,y0,dx,dy,hx,hy=DIRI[n][b]
-            kaki=np.zeros_like(d); src=d[y0:480,x0:x1].copy(); src[:428-y0,199-x0:]*=(0 if dx>0 else 1); kaki[y0+dy:480+dy,x0+dx:x1+dx]=src
-            if dx>0: d[hy:430,hx:]=0
-            else: d[hy:,:hx]=0
+            x0,x1,y0,dx,dy,hx,hy,tx,ty,by=DIRI[n][b]
+            src=d[y0:480,x0:x1].copy(); k=1 if dx>0 else -1
+            if k>0: src[:by-y0,hx-x0:]=0; d[ty:by,hx:]=0; d[hy:ty,hx:tx]=0
+            else: src[:by-y0,:hx-x0]=0; d[ty:by,:hx]=0; d[hy:ty,tx:hx]=0
+            kaki=np.zeros_like(d); kaki[y0+dy:480+dy,x0+dx:x1+dx]=src
             A=Image.fromarray(kaki); A.alpha_composite(Image.fromarray(d)); d=np.asarray(A).copy()
         S.append(sel+[d])
     o=Image.new('RGBA',(5*300,2*450))
@@ -49,8 +44,8 @@ def jalan(im,n):
             y=np.where(al.any(1))[0][-1]
             o.alpha_composite(Image.fromarray(f).crop((cx-150,y-434,cx+150,y+16)),(c*300,b*450))
     simpan(o,.48,n)
-# kaki lurus dalam pose 2: x0,x1,y0, geser x,y, dan sempadan buang kaki terangkat (x,y)
-DIRI={'jalan_lelaki':[(136,214,330,50,-7,199,334),(178,248,326,-50,-7,180,334)]}
+# kaki lurus dalam pose 2 disalin: x0,x1,y0 | geser dx,dy | sempadan kaki terangkat hx | hy..ty: buang antara hx dan tx sahaja (tangan kekal) | ty..by: buang semua
+DIRI={'jalan_lelaki':[(136,206,311,47,-6,187,305,187,305,430),(172,236,300,-46,-6,177,300,156,321,428)]}
 for f in sorted(glob.glob('kebun/art-asal/*.png')):
     n=os.path.basename(f)[:-4]; im=kunci(Image.open(f))
     if n.startswith('jalan_'): jalan(im,n); continue
