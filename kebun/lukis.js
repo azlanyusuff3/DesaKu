@@ -1,47 +1,11 @@
 'use strict';
-/* Watak dan tanaman. Garisan coklat nipis + warna pastel, ikut gaya bangunan DesaKu.
+/* Tanaman, ikan dan alat (orang guna gambar dalam art/). Garisan coklat nipis + warna pastel, ikut gaya bangunan DesaKu.
    Semua dilukis sekali ke kanvas kecil, lepas tu cuma ditampal (jimat bateri). */
 const GARIS = '#5a3a24';
 function kanvas(w, h, s, f) { const c = document.createElement('canvas'); c.width = Math.ceil(w * s); c.height = Math.ceil(h * s); const q = c.getContext('2d'); q.scale(s, s); q.lineJoin = q.lineCap = 'round'; f(q); c.w = w; c.h = h; return c; }
 function isi(q, warna, tebal = 1.5) { q.fillStyle = warna; q.fill(); if (tebal) { q.strokeStyle = GARIS; q.lineWidth = tebal; q.stroke(); } }
 function cerun(q, y0, y1, a, b) { const g = q.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; }
 function bujur(q, x, y, rx, ry, warna, t = 1.5, r = 0) { q.beginPath(); q.ellipse(x, y, rx, ry, r, 0, 7); isi(q, warna, t); }
-const RUPA = {
-  kau:   { kulit: '#f1c08f', baju: ['#6fb0dd', '#4b8cc0'], bawah: ['#5b6fa8', '#46588c'], topi: 1, rambut: '#4a2e1e', kaki: '#8a5a34' },
-  abu:   { kulit: '#d99f6c', baju: ['#fdf6e6', '#e6d8bd'], bawah: ['#7f9c5a', '#5f7b41'], songkok: 1, rambut: '#b9b2a8', misai: 1, kain: 1, kaki: '#8a5a34' },
-  senah: { kulit: '#eab683', baju: ['#ec7f6e', '#d45f50'], bawah: ['#c9584b', '#a8443a'], tudung: ['#fbc451', '#e5a02f'], kain: 1, apron: 1, kaki: '#a04a3c' },
-  aina:  { kulit: '#f3c799', baju: ['#a5cfa0', '#80b27e'], bawah: ['#7dac7c', '#5f8f62'], tudung: ['#fce9dc', '#efcdb8'], kain: 1, kaki: '#b06a7c' },
-};
-// fasa 0..1 kitaran langkah, gerak 0/1, blk = nampak belakang
-function watak(q, r, fasa, gerak, blk) {
-  const s = Math.sin(fasa * Math.PI * 2) * gerak, lompat = Math.abs(Math.cos(fasa * Math.PI * 2)) * 2 * gerak, cx = 32;
-  q.beginPath(); q.ellipse(cx, 80, 15, 5, 0, 0, 7); q.fillStyle = '#3a2a1430'; q.fill();
-  const kaki = (x, k) => { const a = Math.max(0, k) * 4; q.beginPath(); q.roundRect(x - 4, 64 - a * .3, 8, 13 - a * .7, 3.5); isi(q, r.kain ? r.kulit : r.bawah[1]); bujur(q, x + k * 1.5 + (blk ? 0 : 1), 78 - a, 5.6, 3.5, r.kaki); };
-  kaki(cx - 6, s); kaki(cx + 6, -s);
-  q.save(); q.translate(0, -lompat);
-  const tangan = (sisi, k) => { q.save(); q.translate(cx + sisi * 12, 47); q.rotate(sisi * -.18 + k * .65); q.beginPath(); q.roundRect(-3.8, -2, 7.6, 14, 3.8); isi(q, r.baju[1]); bujur(q, 0, 14, 3.6, 3.6, r.kulit); q.restore(); };
-  tangan(blk ? 1 : -1, blk ? -s : s);
-  if (r.kain) { q.beginPath(); q.moveTo(cx - 11, 54); q.quadraticCurveTo(cx - 14 - s, 66, cx - 13 - s, 73); q.quadraticCurveTo(cx, 77, cx + 13 - s, 73); q.quadraticCurveTo(cx + 14 - s, 66, cx + 11, 54); q.closePath(); isi(q, cerun(q, 54, 76, ...r.bawah)); if (r.rupa !== 'x') { q.strokeStyle = '#ffffff40'; q.lineWidth = 1.4; q.beginPath(); q.moveTo(cx - 12, 66); q.quadraticCurveTo(cx, 70, cx + 12, 66); q.stroke(); } }
-  else { q.beginPath(); q.roundRect(cx - 11, 54, 22, 13, 5); isi(q, cerun(q, 54, 67, ...r.bawah)); }
-  q.beginPath(); q.moveTo(cx - 8, 41); q.quadraticCurveTo(cx - 14, 43, cx - 13, 58); q.quadraticCurveTo(cx, 62, cx + 13, 58); q.quadraticCurveTo(cx + 14, 43, cx + 8, 41); q.closePath(); isi(q, cerun(q, 41, 61, ...r.baju));
-  if (r.topi && !blk) { q.strokeStyle = r.bawah[0]; q.lineWidth = 3.4; q.beginPath(); q.moveTo(cx - 7, 43); q.lineTo(cx - 6, 57); q.moveTo(cx + 7, 43); q.lineTo(cx + 6, 57); q.stroke(); }
-  if (r.apron && !blk) { q.beginPath(); q.moveTo(cx - 7, 50); q.lineTo(cx + 7, 50); q.lineTo(cx + 9, 68); q.quadraticCurveTo(cx, 72, cx - 9, 68); q.closePath(); isi(q, '#fffaf0', 1.1); }
-  tangan(blk ? -1 : 1, blk ? s : -s);
-  // kepala
-  const ky = 27;
-  if (r.tudung) { q.beginPath(); q.moveTo(cx - 16, ky); q.quadraticCurveTo(cx - 17, ky - 17, cx, ky - 17.5); q.quadraticCurveTo(cx + 17, ky - 17, cx + 16, ky); q.quadraticCurveTo(cx + 17, ky + 14, cx + 10, ky + 22); q.quadraticCurveTo(cx, ky + 27, cx - 10, ky + 22); q.quadraticCurveTo(cx - 17, ky + 14, cx - 16, ky); q.closePath(); isi(q, cerun(q, 10, 52, ...r.tudung));
-    if (!blk) bujur(q, cx, ky + 1, 11.6, 11.6, r.kulit, 1.1); }
-  else { bujur(q, cx - 14.5, ky + 2, 3, 3.6, r.kulit); bujur(q, cx + 14.5, ky + 2, 3, 3.6, r.kulit); bujur(q, cx, ky, 15, 14.4, blk ? r.rambut : r.kulit);
-    if (!blk) { q.beginPath(); q.moveTo(cx - 14.6, ky - 1); q.quadraticCurveTo(cx - 15, ky - 15, cx, ky - 15); q.quadraticCurveTo(cx + 15, ky - 15, cx + 14.6, ky - 1); q.quadraticCurveTo(cx + 8, ky - 8, cx + 1, ky - 6); q.quadraticCurveTo(cx - 7, ky - 7, cx - 14.6, ky - 1); isi(q, r.rambut, 1.1); } }
-  if (!blk) {
-    for (const d of [-5, 5]) { q.beginPath(); q.ellipse(cx + d, ky + 2.4, 1.9, 2.6, 0, 0, 7); q.fillStyle = '#3b2417'; q.fill(); q.beginPath(); q.arc(cx + d + .6, ky + 1.5, .75, 0, 7); q.fillStyle = '#fff'; q.fill(); q.beginPath(); q.ellipse(cx + d * 1.65, ky + 6, 2.4, 1.5, 0, 0, 7); q.fillStyle = '#ec7f6f66'; q.fill(); }
-    q.strokeStyle = GARIS; q.lineWidth = 1.2; q.beginPath(); q.arc(cx, ky + 5.4, 2.3, .3, 2.84); q.stroke();
-    if (r.misai) { q.beginPath(); q.moveTo(cx - 6, ky + 6.4); q.quadraticCurveTo(cx - 3, ky + 2.8, cx, ky + 4.6); q.quadraticCurveTo(cx + 3, ky + 2.8, cx + 6, ky + 6.4); q.quadraticCurveTo(cx, ky + 5.8, cx - 6, ky + 6.4); isi(q, '#d9d3ca', .9); }
-  }
-  if (r.topi) { q.beginPath(); q.ellipse(cx, ky - 8, 22, 6.4, 0, 0, 7); isi(q, cerun(q, 14, 26, '#f3d183', '#d9a94f')); q.beginPath(); q.moveTo(cx - 12, ky - 9.4); q.quadraticCurveTo(cx - 11, ky - 23, cx, ky - 23); q.quadraticCurveTo(cx + 11, ky - 23, cx + 12, ky - 9.4); q.quadraticCurveTo(cx, ky - 5.6, cx - 12, ky - 9.4); isi(q, cerun(q, 4, 20, '#f9dd97', '#e3b65c')); q.strokeStyle = '#c9574a'; q.lineWidth = 2.8; q.beginPath(); q.moveTo(cx - 11.2, ky - 11.2); q.quadraticCurveTo(cx, ky - 7.4, cx + 11.2, ky - 11.2); q.stroke(); }
-  if (r.songkok) { q.beginPath(); q.moveTo(cx - 14, ky - 6); q.lineTo(cx - 11.5, ky - 17); q.quadraticCurveTo(cx, ky - 21, cx + 11.5, ky - 17); q.lineTo(cx + 14, ky - 6); q.quadraticCurveTo(cx, ky - 10.5, cx - 14, ky - 6); isi(q, cerun(q, 6, 22, '#4c4668', '#2c2840')); }
-  q.restore();
-}
 /* tanaman: kanvas 64x72, pangkal di (32,60) */
 function daun(q, x, y, l, w, a, c) { q.save(); q.translate(x, y); q.rotate(a); q.beginPath(); q.moveTo(0, 0); q.bezierCurveTo(l * .25, -w, l * .8, -w * .8, l, 0); q.bezierCurveTo(l * .8, w * .6, l * .25, w * .8, 0, 0); isi(q, c, 1.1); q.strokeStyle = '#ffffff55'; q.lineWidth = .9; q.beginPath(); q.moveTo(l * .15, 0); q.lineTo(l * .8, 0); q.stroke(); q.restore(); }
 function biji(q) { for (const [x, y] of [[24, 58], [33, 62], [41, 57], [31, 54]]) bujur(q, x, y, 2.3, 1.7, '#e8cf9a', .9); }

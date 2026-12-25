@@ -36,6 +36,13 @@ def jalan(im,n):
             else: src[:by-y0,:hx-x0]=0; d[ty:by,:hx]=0; d[hy:ty,tx:hx]=0
             kaki=np.zeros_like(d); kaki[y0+dy:480+dy,x0+dx:x1+dx]=src
             A=Image.fromarray(kaki); A.alpha_composite(Image.fromarray(d)); d=np.asarray(A).copy()
+        if n in KAIN and b==0:                        # kain/skirt: salin sebelah kaki, buang kaki yang terangkat
+            (x0,x1,y0,y1),dx,(m0,m1)=KAIN[n]
+            t=np.zeros_like(d); t[y0-4:y1-4,x0+dx:x1+dx]=d[y0:y1,x0:x1]
+            xs=np.where(d[m0,:,3]>50)[0]; pus=xs[0]+xs[-1]     # belah kanan kain = cermin belah kiri, jadi kaki terangkat hilang
+            for y in range(m0,m1):
+                kn=np.arange(pus//2+1,384); d[y,kn]=d[y,np.clip(pus-kn,0,383)]
+            A=Image.fromarray(t); A.alpha_composite(Image.fromarray(d)); d=np.asarray(A).copy()
         S.append(sel+[d])
     o=Image.new('RGBA',(5*300,2*450))
     for b in (0,1):
@@ -45,7 +52,9 @@ def jalan(im,n):
             o.alpha_composite(Image.fromarray(f).crop((cx-150,y-434,cx+150,y+16)),(c*300,b*450))
     simpan(o,.48,n)
 # kaki lurus dalam pose 2 disalin: x0,x1,y0 | geser dx,dy | sempadan kaki terangkat hx | hy..ty: buang antara hx dan tx sahaja (tangan kekal) | ty..by: buang semua
-DIRI={'jalan_lelaki':[(136,206,311,47,-6,187,305,187,305,430),(172,236,300,-46,-6,177,300,156,321,428)]}
+KAIN={'jalan_abu':((150,218,422,476),36,(352,424)),'jalan_aina':((144,212,432,476),32,(352,434)),'jalan_senah':((136,210,430,476),44,(352,432))}
+DIRI={'jalan_perempuan':[(142,214,314,50,-6,190,309,190,309,424),(172,238,312,-46,-4,177,310,177,310,424)],
+ 'jalan_lelaki':[(136,206,311,47,-6,187,305,187,305,430),(172,236,300,-46,-6,177,300,156,321,428)]}
 for f in sorted(glob.glob('kebun/art-asal/*.png')):
     n=os.path.basename(f)[:-4]; im=kunci(Image.open(f))
     if n.startswith('jalan_'): jalan(im,n); continue
