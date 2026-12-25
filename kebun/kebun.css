@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid #4a3528;outline-offset:2px}
 #tirai .btn{width:220px}
 #tirai.pergi{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.sembang{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;max-height:46vh;overflow:auto}
+.sembang{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;max-height:36vh;overflow:auto}
 .dia,.aku{max-width:86%;padding:9px 13px;border-radius:16px;font-size:15.5px;line-height:1.45}
 .dia{background:#f4e8d0;border-bottom-left-radius:5px;align-self:flex-start}
 .aku{background:#d9ecc2;border-bottom-right-radius:5px;align-self:flex-end}
@@ -57,3 +57,11 @@ button:focus-visible{outline:3px solid #4a3528;outline-offset:2px}
 .beri img{display:block;width:40px;height:44px;object-fit:contain;margin:auto}
 .dapat{text-align:center}.dapat img{width:150px;margin:-14px 0 -18px}
 #bar button.stop{width:auto;min-height:48px;padding:10px 22px;font-size:15px}
+.wajah{display:flex;align-items:flex-end;gap:12px;margin:-18px -16px 0;padding:12px 16px 0 12px;border-radius:22px 22px 0 0;height:158px;overflow:hidden;background:#f6d9a6}
+.wajah.abu{background:#cfdcA6}.wajah.aina{background:#bfe0d6}
+.wajah img{height:172px;flex:none;align-self:flex-start;transform-origin:50% 100%}
+.wajah>div{padding-bottom:18px}
+.wajah .tukar{animation:riak .28s ease-out}
+@keyframes riak{0%{transform:scale(.95) translateY(5px)}60%{transform:scale(1.02)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.wajah .tukar{animation:none}}
+@media (max-height:480px){.wajah{height:92px}.wajah img{height:120px}}

@@ -9,8 +9,8 @@ function bujur(q, x, y, rx, ry, warna, t = 1.5, r = 0) { q.beginPath(); q.ellips
 const RUPA = {
   kau:   { kulit: '#f1c08f', baju: ['#6fb0dd', '#4b8cc0'], bawah: ['#5b6fa8', '#46588c'], topi: 1, rambut: '#4a2e1e', kaki: '#8a5a34' },
   abu:   { kulit: '#d99f6c', baju: ['#fdf6e6', '#e6d8bd'], bawah: ['#7f9c5a', '#5f7b41'], songkok: 1, rambut: '#b9b2a8', misai: 1, kain: 1, kaki: '#8a5a34' },
-  senah: { kulit: '#eab683', baju: ['#f08aa0', '#d9657f'], bawah: ['#a8576f', '#8a425a'], tudung: ['#ffd98a', '#f0b957'], kain: 1, apron: 1, kaki: '#a04a3c' },
-  aina:  { kulit: '#f3c799', baju: ['#8fd0b8', '#66b196'], bawah: ['#5d8f86', '#47756d'], tudung: ['#fbf1f4', '#e6c9d4'], kain: 1, kaki: '#b06a7c' },
+  senah: { kulit: '#eab683', baju: ['#ec7f6e', '#d45f50'], bawah: ['#c9584b', '#a8443a'], tudung: ['#fbc451', '#e5a02f'], kain: 1, apron: 1, kaki: '#a04a3c' },
+  aina:  { kulit: '#f3c799', baju: ['#a5cfa0', '#80b27e'], bawah: ['#7dac7c', '#5f8f62'], tudung: ['#fce9dc', '#efcdb8'], kain: 1, kaki: '#b06a7c' },
 };
 // fasa 0..1 kitaran langkah, gerak 0/1, blk = nampak belakang
 function watak(q, r, fasa, gerak, blk) {
