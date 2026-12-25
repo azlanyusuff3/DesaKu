@@ -63,3 +63,44 @@ Trees stand straight, no ground, only a few grass tufts touching the trunk.
 4. Does it look like it was painted by the same artist as `sprites/warung.webp`?
 
 If any answer is no, redo that image.
+
+---
+
+# Part 2: character portraits for conversations
+
+These portraits appear large beside the chat bubbles, so the face matters most. The rules in this part replace the output, camera and ground rules above. The painting style stays the same.
+
+## Output rules (every portrait sheet)
+- One PNG per character, 1536 x 1024 px, saved to `kebun/art-asal/<file name>.png` on branch `main`. Do not edit any other file.
+- The sheet has exactly THREE portraits of the SAME person in one row. Each one sits in its own 512 px wide column: left, middle, right.
+- Left = `biasa` (calm, friendly, mouth closed, small smile). Middle = `gembira` (happy, open smile, raised cheeks). Right = `risau` (worried, eyebrows up in the middle, small frown, looking slightly down).
+- Same head size, same position, same clothes and same lighting in all three. ONLY the face changes, plus a very small head tilt.
+- Bust portrait: from the top of the head down to mid-chest, facing the viewer, turned very slightly to the right. The bottom edge of the bust is cut in a soft rounded curve.
+- Leave at least 30 px of background around each portrait. Portraits must not touch or cross into another column.
+- Background: one flat solid magenta, exactly #FF00FF. No panels, borders, dividing lines, circles, shadows or props behind the person.
+- Do not use magenta or hot pink on the person. Coral, rose and peach are fine.
+- No text, labels, letters or numbers.
+
+## Style
+Use `kebun/art-asal/warung.png` and `kebun/art-asal/rumah_senah.png` as the style reference: same warm palette, gentle cel shading, light watercolour texture, thin even dark-brown outline (#5a3a24).
+
+> Cozy hand-painted storybook character portrait, Malaysian kampung, friendly rounded features, slightly large head, simple expressive dark-brown eyes with a small highlight, soft blush on the cheeks. Adults must look like adults of their stated age, not children. Not pixel art, not anime, not 3D render, not photorealistic.
+
+## Batch 5: style test (stop after this one and wait for approval)
+| File | Character |
+|---|---|
+| `muka_senah` | Mak Cik Senah, Malay woman about 58, runs the village food stall, a widow, motherly and talkative. Round face, plump cheeks, light smile lines, warm tan skin. Mustard-yellow tudung covering all hair and neck, coral-rose baju kurung with tiny flowers, cream apron with one small green paint stain |
+
+## Batch 6
+| File | Character |
+|---|---|
+| `muka_abu` | Pak Abu, Malay man about 68, retired farmer who lives alone, quiet, gentle, a little shy. Thin sun-browned face, soft wrinkles beside the eyes, neat grey moustache, short grey hair at the sides, dark indigo songkok, cream collarless baju Melayu top, a small green checked cloth over one shoulder |
+| `muka_aina` | Cikgu Aina, Malay woman about 26, village primary school teacher, kind and a little tired but cheerful. Soft oval face, light tan skin, off-white tudung with a pale peach tint covering all hair and neck, mint-green baju kurung, a pen clipped to the collar |
+
+## Check before saving each sheet
+1. Are there exactly three portraits, and are they clearly the same person?
+2. Do the three expressions read clearly even when the image is shrunk to 100 px?
+3. Is the background one flat #FF00FF with nothing else on it?
+4. Does it look like it was painted by the same artist as `kebun/art-asal/warung.png`?
+
+If any answer is no, redo the sheet.
