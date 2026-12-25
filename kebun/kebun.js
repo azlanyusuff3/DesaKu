@@ -10,7 +10,7 @@ let S, siap = false, lukisArt = {}, spr = {}, ikon = {};
 /* ---------- simpanan ---------- */
 function baru() {
   const o = {}; for (const k in ORANG) o[k] = { p: 0, bual: 0, hadiah: 0, cerita: 0, topik: 0, dah: [], tarikh: {}, ceritaHari: 0 };
-  return { v: 1, hari: 1, m: 360, duit: 60, tng: 40, benih: { bayam: 8 }, hasil: {}, pilih: 'bayam', rumah: 0, batas: Array.from({ length: BATAS.w * BATAS.h }, () => ({ s: 0, j: null, u: 0, w: 0 })), o, hujan: false, esok: false, minta: null, makan: 0, ingat: {}, ingatHari: {}, rekod: {}, x: 4.4, y: 5.2, kenduri: 0, bunyi: true, jumlah: 0 };
+  return { v: 1, hari: 1, m: 360, duit: 60, tng: 40, benih: { bayam: 8 }, hasil: {}, pilih: 'bayam', rumah: 0, batas: Array.from({ length: BATAS.w * BATAS.h }, () => ({ s: 0, j: null, u: 0, w: 0 })), o, hujan: false, esok: false, minta: null, makan: 0, ingat: {}, ingatHari: {}, rekod: {}, x: 4.4, y: 5.2, kenduri: 0, bunyi: true, jumlah: 0, watak: 'lelaki' };
 }
 function simpan() { if (!siap) return; S.x = kau.x; S.y = kau.y; try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {} }
 function muat() { try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && s.v === 1 && s.batas.length === BATAS.w * BATAS.h) { const b = baru(), t = Object.assign({}, b, s); for (const k in b.o) t.o[k] = Object.assign(b.o[k], s.o[k]); if (!s.ingatHari) for (const k in t.o) t.o[k].dah = []; /* dialog ditulis semula: semua topik boleh keluar */ return t; } } catch (e) {} return null; }
@@ -40,13 +40,14 @@ function laluan(x0, y0, x1, y1) {
 
 /* ---------- watak ---------- */
 const kau = { x: 4.4, y: 5.2, jalan: [], fasa: 0, gerak: 0, arah: 1, blk: 0, rupa: 'kau', buat: null };
+const JALAN_ART = { kau: () => 'jalan_' + S.watak };   // orang kampung ikut bila gambar diorang siap
 const org = {}; let giliran = [], joy = null, zarah = [], apung = [];
 function tuju(k) { if (pasarHari() && S.m >= 1000 && S.m < 1330) return { abu: [11.2, 11.9], senah: [13.9, 11.8], aina: [14.9, 10.6] }[k]; let r = ORANG[k].jadual[0]; for (const j of ORANG[k].jadual) if (S.m >= j[0]) r = j; return r.slice(1); }
 function letakOrang() { for (const k in ORANG) { const [x, y, dlm] = tuju(k); org[k] = { id: k, dalam: !!dlm, gm: null, gt: 4 + Math.random() * 9, x, y, jalan: [], fasa: 0, gerak: 0, arah: 1, blk: 0, rupa: ORANG[k].rupa, t: tuju(k) }; } }
 function langkah(w, vx, vy, laju, dt) { // vx,vy arah grid
   const l = Math.hypot(vx, vy); if (l < .001) return false; const nx = w.x + vx / l * laju * dt, ny = w.y + vy / l * laju * dt;
   let ok = false; if (!kena(nx, ny)) { w.x = nx; w.y = ny; ok = true; } else if (!kena(nx, w.y)) { w.x = nx; ok = true; } else if (!kena(w.x, ny)) { w.y = ny; ok = true; }
-  const sx = vx - vy, sy = (vx + vy) / 2; if (Math.abs(sx) > .1 * l) w.arah = sx > 0 ? 1 : -1; w.blk = sy < -.12 * l ? 1 : 0; w.fasa = (w.fasa + dt * laju * .72) % 1; return ok;
+  const sx = vx - vy, sy = (vx + vy) / 2; if (Math.abs(sx) > .1 * l) w.arah = sx > 0 ? 1 : -1; w.blk = sy < -.12 * l ? 1 : 0; const px = (vx - vy) / l * TW / 2, py = (vx + vy) / l * TH / 2; w.fasa = (w.fasa + dt * laju * (JALAN_ART[w.rupa] ? Math.hypot(px, py * 1.5) / 78 : .72)) % 1; return ok;
 }
 function ikut(w, laju, dt) { if (!w.jalan.length) return false; const [x, y] = w.jalan[0], d = jrk(x, y, w.x, w.y); if (d <= laju * dt + .02) { w.x = x; w.y = y; w.jalan.shift(); return true; } if (!langkah(w, x - w.x, y - w.y, laju, dt)) w.jalan = []; return true; }
 
@@ -97,6 +98,7 @@ function saiz() {
 function bina() {
   const s = z * D; spr = {}; const cs = Math.min(s * .86, 3);
   for (const r in RUPA) for (const b of [0, 1]) { for (let i = 0; i < 12; i++) spr[r + b + i] = kanvas(64, 86, cs * .9, q => watak(q, RUPA[r], i / 12, 1, b)); spr[r + b] = kanvas(64, 86, cs * .9, q => watak(q, RUPA[r], 0, 0, b)); }
+  for (const r in JALAN_ART) { const i = lukisArt[JALAN_ART[r]()], w = i.width / 5, h = i.height / 2; for (let b = 0; b < 2; b++) for (let f = 0; f < 5; f++) spr['J' + r + b + f] = kanvas(TINGGI_ORANG * w / h, TINGGI_ORANG, s, q => { q.imageSmoothingQuality = 'high'; q.drawImage(i, f * w, b * h, w, h, 0, 0, TINGGI_ORANG * w / h, TINGGI_ORANG); }); }
   for (const j in TANAM) for (let t = 0; t < 4; t++) spr[j + t] = kanvas(64, 72, cs, pokokTanam(j, t));
   for (const j in IKAN) spr[j + 3] = kanvas(64, 72, cs, lukisIkan(j)); spr.kering = kanvas(96, 52, s, tanahBatas(0)); spr.basah = kanvas(96, 52, s, tanahBatas(1)); spr.cangkul = kanvas(44, 44, cs, alat('cangkul')); spr.siram = kanvas(44, 44, cs, alat('siram'));
   spr.cahaya = kanvas(200, 200, 1, q => { const c = q.createRadialGradient(100, 100, 5, 100, 100, 100); c.addColorStop(0, 'rgba(255,190,95,.62)'); c.addColorStop(1, 'rgba(255,190,95,0)'); q.fillStyle = c; q.fillRect(0, 0, 200, 200); });
@@ -141,9 +143,14 @@ function dalamnya(x, y) { let k = x + y; for (const b of BENDA) { if (x < b.x - 
 function sasarCam() { const [x, y] = iso(kau.x, kau.y), hw = W / 2 / z, hh = H / 2 / z; return [kadar(-PW / 2 + hw, PW / 2 - hw, x), kadar(hh, PH - hh, y - 20)]; }
 function fokus() { [cam.x, cam.y] = sasarCam(); }
 function tampal(s, x, y, ax, ay, k = 1, f = 1) { if (f < 0) { g.save(); g.translate(x, y); g.scale(-1, 1); g.drawImage(s, -ax * k, -ay * k, s.w * k, s.h * k); g.restore(); } else g.drawImage(s, x - ax * k, y - ay * k, s.w * k, s.h * k); }
+const TINGGI_ORANG = 74;
 function lukisOrang(w) {
   const [x, y] = iso(w.x, w.y), k = .74, s = w.gerak ? spr[w.rupa + w.blk + Math.floor(w.fasa * 12) % 12] : spr[w.rupa + w.blk]; const nafas = w.gerak ? 0 : Math.sin(masa * 2.4 + w.x) * .5;
-  tampal(s, x, y + nafas * .4, 32, 79, k, w.arah);
+  if (JALAN_ART[w.rupa]) { // gambar: 4 langkah, badan turun naik dan condong sikit di antara langkah supaya licin
+    const f = w.fasa * 4 % 4, c = spr['J' + w.rupa + w.blk + (w.gerak ? Math.floor(f) : 4)], naik = w.gerak ? (1 - Math.cos((f + .5) * Math.PI)) * .9 : 0, dy = nafas * .4;
+    g.beginPath(); g.ellipse(x, y + 1, 12, 4.4, 0, 0, 7); g.fillStyle = '#3a2a1433'; g.fill();
+    g.save(); g.translate(x, y + 2 - naik); g.scale(w.arah, 1 + (w.gerak ? 0 : dy * .012)); if (w.gerak) g.rotate(.025 + Math.sin(f * Math.PI / 2) * .018); g.drawImage(c, -c.w / 2, -c.h + 2.6, c.w, c.h); g.restore();
+  } else tampal(s, x, y + nafas * .4, 32, 79, k, w.arah);
   if (w === kau && kau.buat && (kau.buat.k === 'cangkul' || kau.buat.k === 'siram')) { const b = kau.buat, t = b.t / b.d; g.save(); g.translate(x + 15 * w.arah, y - 24); g.scale(w.arah, 1); if (b.k === 'cangkul') { g.rotate(t < .5 ? -1.1 * t * 2 : -1.1 + 2.1 * (t - .5) * 2); g.drawImage(spr.cangkul, -8, -32, 36, 36); } else { g.rotate(Math.sin(t * Math.PI) * .6); g.drawImage(spr.siram, -8, -18, 34, 34); } g.restore(); }
   if (w === kau && pancing) lukisPancing(x, y);
   if (w.gm && jrk(w.x, w.y, kau.x, kau.y) < 5) gelembung(w.gm, x, y - 70);
@@ -330,7 +337,7 @@ function bunyi(f, d, tp, v, ke) { if (!ac || !S.bunyi) return; try { const t = a
 document.addEventListener('visibilitychange', () => { if (document.hidden) { simpan(); if (hidup) { berhenti(); sambung = true; } ac && ac.suspend(); } else if (sambung) { sambung = false; jalan(); } }); let sambung = false;
 addEventListener('pagehide', simpan); let ts = 0; addEventListener('resize', () => { clearTimeout(ts); ts = setTimeout(saiz, 150); });
 S = muat() || baru(); const lama = S.hari > 1 || S.m > 361;
-Promise.all(['tanah', 'air', 'rumah_0', 'rumah_1', 'rumah_2', 'kedai', 'warung', 'pasar', 'sekolah', 'surau', 'rumah_abu', 'rumah_senah', 'rumah_aina', 'kelapa', 'rimbun', 'pisang', 'durian', 'buluh', 'semak', ...Object.keys(ORANG).flatMap(k => [0, 1, 2].map(r => 'muka_' + k + '_' + r))].map(n => new Promise((r, x) => { const i = new Image(); i.onload = () => { lukisArt[n] = i; r(); }; i.onerror = x; i.src = 'art/' + n + '.webp?v=2'; }))).then(() => {
+Promise.all(['tanah', 'air', 'rumah_0', 'rumah_1', 'rumah_2', 'kedai', 'warung', 'pasar', 'sekolah', 'surau', 'rumah_abu', 'rumah_senah', 'rumah_aina', 'kelapa', 'rimbun', 'pisang', 'durian', 'buluh', 'semak', 'jalan_lelaki', ...Object.keys(ORANG).flatMap(k => [0, 1, 2].map(r => 'muka_' + k + '_' + r))].map(n => new Promise((r, x) => { const i = new Image(); i.onload = () => { lukisArt[n] = i; r(); }; i.onerror = x; i.src = 'art/' + n + '.webp?v=2'; }))).then(() => {
   for (const j in TANAM) ikon[j] = kanvas(64, 72, 2, pokokTanam(j, 3)).toDataURL(); for (const j in IKAN) ikon[j] = kanvas(64, 72, 2, lukisIkan(j)).toDataURL(); for (const k in ORANG) ikon[k] = muka(k);
   ikon.beg = kanvas(44, 44, 3, q => { q.beginPath(); q.moveTo(8, 18); q.lineTo(36, 18); q.lineTo(33, 39); q.quadraticCurveTo(22, 43, 11, 39); q.closePath(); isi(q, '#d3a067'); q.strokeStyle = GARIS; q.lineWidth = 2.4; q.beginPath(); q.arc(22, 18, 11, Math.PI, 0); q.stroke(); q.strokeStyle = '#a5743f'; q.lineWidth = 1.8; for (const y of [25, 32]) { q.beginPath(); q.moveTo(11, y); q.quadraticCurveTo(22, y + 4, 33, y); q.stroke(); } }).toDataURL();
   siap = true; kau.x = S.x; kau.y = S.y; if (kena(kau.x, kau.y)) { kau.x = 4.4; kau.y = 5.2; } letakOrang(); saiz(); hud(); bar(); lukis(); const b = $('mula'); b.disabled = false; b.textContent = lama ? 'Sambung hari ' + S.hari : 'Mula berkebun';

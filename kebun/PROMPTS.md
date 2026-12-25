@@ -136,9 +136,9 @@ Columns 1 and 3 must have clearly different legs in front. A calm, natural walk,
 ## Style
 Use `kebun/art-asal/muka_senah.png` and `kebun/art-asal/warung.png` as the style reference: same warm palette, gentle cel shading, thin even dark-brown outline (#5a3a24).
 
-> Cozy hand-painted storybook game character, about 3 heads tall, slightly large head, soft rounded body, simple small dark-brown eyes, light blush. Ordinary village people in practical everyday clothes. Not pixel art, not anime, not 3D render, not photorealistic, not a fashion illustration.
+> Cozy hand-painted storybook game character, about 4 heads tall, adult body with longer legs and visible shoulders, slightly large head, simple small dark-brown eyes, light blush. Ordinary village people in practical everyday clothes. Not pixel art, not anime, not 3D render, not photorealistic, not a fashion illustration.
 
-The people should look ordinary and approachable. No celebrity or idol look, no make-up look, no glossy styling, no jewellery, no heroic poses, and no resemblance to any real person.
+Everyone is an adult and must read as an adult even when tiny: longer legs, a defined jaw or neck, no toddler proportions, no big round baby cheeks. The people should look ordinary and approachable. No celebrity or idol look, no make-up look, no glossy styling, no jewellery, no heroic poses, and no resemblance to any real person.
 
 ## Batch 7: walking test (stop after this one and wait for approval)
 | File | Character |
