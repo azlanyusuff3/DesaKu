@@ -1,5 +1,7 @@
 # DesaKu 🛖
 
+> Game utama sekarang ialah kebun (`/kebun/`); `index.html` terus buka ke situ. Kampung builder asal disimpan sebagai arkib dalam `bina.html` + `game.js` + `style.css`, tak dipautkan dari game.
+
 Cozy kampung builder (PWA). Bina jalan, rumah, warung, surau, sekolah… penduduk datang, kampung jadi Pekan → Bandar → Bandaraya.
 
 ## Jimat bateri
