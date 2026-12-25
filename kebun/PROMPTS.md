@@ -104,3 +104,67 @@ Use `kebun/art-asal/warung.png` and `kebun/art-asal/rumah_senah.png` as the styl
 4. Does it look like it was painted by the same artist as `kebun/art-asal/warung.png`?
 
 If any answer is no, redo the sheet.
+
+---
+
+# Part 3: walking characters for the map
+
+These are small full-body characters, shown about 60 px tall on a phone. Clear shapes matter more than detail. The rules in this part replace the output, camera and ground rules above. The painting style stays the same.
+
+## Output rules (every walking sheet)
+- One PNG per character, 1536 x 1024 px, saved to `kebun/art-asal/<file name>.png` on branch `main`. Do not edit any other file.
+- A grid of 4 columns x 2 rows. Each cell is exactly 384 x 512 px. One full-body pose per cell, 8 poses in total.
+- In every cell the character is the same size, about 420 px from the top of the head to the soles, centred in the cell, with the feet on the same line 40 px above the bottom of the cell.
+- Background: one flat solid magenta, exactly #FF00FF. No grid lines, borders, ground, shadows, dust, text or numbers.
+- Nothing crosses into another cell. Do not use magenta or hot pink on the character.
+- Hands are empty. No tools, bags or props.
+
+## Direction
+- Row 1 (FRONT): three-quarter front view, walking toward the BOTTOM-RIGHT. The face is visible.
+- Row 2 (BACK): three-quarter back view, walking toward the TOP-RIGHT. The back of the head is visible and no face.
+- Seen slightly from above, matching the buildings. Never draw a pure side view. Do not draw left-facing versions.
+
+## The 4 walking steps (same order in both rows)
+"Near" is the side closer to the viewer. "Far" is the other side.
+1. Column 1, STEP A: NEAR leg reaches forward with the heel down, FAR leg stretches back on its toes. Far arm swings forward, near arm swings back.
+2. Column 2, PASS A: standing on the NEAR leg, which is straight. FAR knee is bent and passes beside it, foot lifted. Arms hang close to the body.
+3. Column 3, STEP B: the opposite of column 1. FAR leg reaches forward, NEAR leg stretches back. Near arm swings forward, far arm swings back.
+4. Column 4, PASS B: the opposite of column 2. Standing on the FAR leg, NEAR knee bent and foot lifted.
+
+Columns 1 and 3 must have clearly different legs in front. A calm, natural walk, not running and not marching.
+
+## Style
+Use `kebun/art-asal/muka_senah.png` and `kebun/art-asal/warung.png` as the style reference: same warm palette, gentle cel shading, thin even dark-brown outline (#5a3a24).
+
+> Cozy hand-painted storybook game character, about 3 heads tall, slightly large head, soft rounded body, simple small dark-brown eyes, light blush. Ordinary village people in practical everyday clothes. Not pixel art, not anime, not 3D render, not photorealistic, not a fashion illustration.
+
+The people should look ordinary and approachable. No celebrity or idol look, no make-up look, no glossy styling, no jewellery, no heroic poses, and no resemblance to any real person.
+
+## Batch 7: walking test (stop after this one and wait for approval)
+| File | Character |
+|---|---|
+| `jalan_lelaki` | The male player, about 25, an ordinary young man who has just moved from the city to the village. Pleasant plain East Asian looking face, light tan skin, short natural black hair with a soft fringe over the forehead, slightly messy. Plain faded sky-blue cotton T-shirt, slightly loose, brown work trousers rolled once at the ankle, simple yellow-brown rubber boots with a little mud. No hat |
+
+## Batch 8
+| File | Character |
+|---|---|
+| `jalan_perempuan` | The female player, about 25, an ordinary young woman who has just moved from the city to the village. Pleasant plain East Asian looking face, light tan skin, dark-brown shoulder-length hair in a simple low ponytail with a few loose strands, no headscarf. Loose cream T-shirt with elbow-length sleeves, dark-blue full-length work trousers, the same yellow-brown rubber boots. Modest and practical farm clothes |
+
+## Batch 9: villagers
+Each one must match their portrait: same face, colours and clothes.
+| File | Character |
+|---|---|
+| `jalan_senah` | Mak Cik Senah, see `muka_senah.png`. Short and plump. Coral floral baju kurung top, matching long skirt to the ankles, cream apron, simple brown sandals. Small gentle steps |
+| `jalan_abu` | Pak Abu, see `muka_abu.png`. Thin, slightly stooped. Cream baju Melayu top, green checked kain pelikat worn to the ankles, dark songkok, simple sandals. Slow short steps |
+| `jalan_aina` | Cikgu Aina, see `muka_aina.png`. Average build. Mint-green baju kurung with a matching long skirt to the ankles, pale peach tudung, simple flat brown shoes |
+
+For long skirts and the kain pelikat, show the step through the feet and the way the cloth swings.
+
+## Check before saving each sheet
+1. Exactly 8 poses in a 4 x 2 grid, all the same size, with feet on the same line?
+2. In columns 1 and 3, is a DIFFERENT leg in front?
+3. Is the top row facing the bottom-right and the bottom row showing the back?
+4. Do the clothes, hair and colours stay identical in all 8 poses?
+5. Is the background one flat #FF00FF?
+
+If any answer is no, redo the sheet.
