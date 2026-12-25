@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid #4a3528;outline-offset:2px}
 #tirai .btn{width:220px}
 #tirai.pergi{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.sembang{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;max-height:38vh;overflow:auto}
+.sembang{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;max-height:46vh;overflow:auto}
 .dia,.aku{max-width:86%;padding:9px 13px;border-radius:16px;font-size:15.5px;line-height:1.45}
 .dia{background:#f4e8d0;border-bottom-left-radius:5px;align-self:flex-start}
 .aku{background:#d9ecc2;border-bottom-right-radius:5px;align-self:flex-end}

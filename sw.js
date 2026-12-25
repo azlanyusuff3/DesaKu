@@ -1,4 +1,4 @@
-const VERSION = 'desaku-0.6.0';
+const VERSION = 'desaku-0.7.0';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon.svg', 
   'kebun/', 'kebun/index.html', 'kebun/kebun.css', 'kebun/data.js', 'kebun/sembang.js', 'kebun/lukis.js', 'kebun/kebun.js', 'kebun/art/air.webp', 'kebun/art/kedai.webp', 'kebun/art/kelapa.webp', 'kebun/art/pasar.webp', 'kebun/art/rimbun.webp', 'kebun/art/rumah_0.webp', 'kebun/art/rumah_1.webp', 'kebun/art/rumah_2.webp', 'kebun/art/sekolah.webp', 'kebun/art/surau.webp', 'kebun/art/tanah.webp', 'kebun/art/warung.webp'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });

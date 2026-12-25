@@ -9,11 +9,11 @@ let S, siap = false, lukisArt = {}, spr = {}, ikon = {};
 
 /* ---------- simpanan ---------- */
 function baru() {
-  const o = {}; for (const k in ORANG) o[k] = { p: 0, bual: 0, hadiah: 0, cerita: 0, topik: 0, dah: [] };
-  return { v: 1, hari: 1, m: 360, duit: 60, tng: 40, benih: { bayam: 8 }, hasil: {}, pilih: 'bayam', rumah: 0, batas: Array.from({ length: BATAS.w * BATAS.h }, () => ({ s: 0, j: null, u: 0, w: 0 })), o, hujan: false, esok: false, minta: null, makan: 0, ingat: {}, rekod: {}, x: 4.4, y: 5.2, kenduri: 0, bunyi: true, jumlah: 0 };
+  const o = {}; for (const k in ORANG) o[k] = { p: 0, bual: 0, hadiah: 0, cerita: 0, topik: 0, dah: [], tarikh: {}, ceritaHari: 0 };
+  return { v: 1, hari: 1, m: 360, duit: 60, tng: 40, benih: { bayam: 8 }, hasil: {}, pilih: 'bayam', rumah: 0, batas: Array.from({ length: BATAS.w * BATAS.h }, () => ({ s: 0, j: null, u: 0, w: 0 })), o, hujan: false, esok: false, minta: null, makan: 0, ingat: {}, ingatHari: {}, rekod: {}, x: 4.4, y: 5.2, kenduri: 0, bunyi: true, jumlah: 0 };
 }
 function simpan() { if (!siap) return; S.x = kau.x; S.y = kau.y; try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {} }
-function muat() { try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && s.v === 1 && s.batas.length === BATAS.w * BATAS.h) { const b = baru(), t = Object.assign({}, b, s); for (const k in b.o) t.o[k] = Object.assign(b.o[k], s.o[k]); return t; } } catch (e) {} return null; }
+function muat() { try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && s.v === 1 && s.batas.length === BATAS.w * BATAS.h) { const b = baru(), t = Object.assign({}, b, s); for (const k in b.o) t.o[k] = Object.assign(b.o[k], s.o[k]); if (!s.ingatHari) for (const k in t.o) t.o[k].dah = []; /* dialog ditulis semula: semua topik boleh keluar */ return t; } } catch (e) {} return null; }
 const tngMax = () => 40 + S.rumah * 15, hati = k => Math.min(5, Math.floor(S.o[k].p / 5));
 const pasarHari = () => S.hari % 7 === 0, pasarBuka = () => pasarHari() && S.m >= 1020;
 const musim = () => Math.floor((S.hari - 1) / 14) % 2 ? 'Musim hujan' : 'Kemarau';
@@ -277,36 +277,40 @@ function rumah() {
 }
 let sem = null;
 const teks = t => typeof t === 'function' ? t(S) : t;
-function cakap(k) {
+function cakap(k) { // satu tegur = satu topik
   const o = S.o[k], O = ORANG[k], h = hati(k); org[k].jalan.length && (org[k].t = [-1, -1]); org[k].jalan = [];
-  sem = { k, log: [], pilih: null };
-  if (o.cerita < 5 && [0, 1, 3, 4, 5][o.cerita] <= h) { const c = O.cerita[o.cerita++]; kata(c.t); sem.pilih = c.pilih; } else kata(SAPA[k](S));
+  const M = S.minta && S.minta.k === k ? S.minta : null; sem = { k, log: [], pilih: null, habis: false };
+  if (M && ((S.hasil[M.j] || 0) >= M.n || M.kata !== S.hari)) { M.kata = S.hari; pesanan(M); }   // pesanan didahulukan, sekali sehari
+  else if (o.topik < 2 && o.cerita < 5 && o.ceritaHari !== S.hari && [0, 1, 3, 4, 5][o.cerita] <= h) { const c = O.cerita[o.cerita++]; o.ceritaHari = S.hari; o.topik++; kata(c.t); sem.pilih = c.pilih; }
+  else { const t = o.topik < 2 && topikBaru(); if (t) { o.topik++; o.tarikh[t.id] = S.hari; kata(teks(t.t)); sem.pilih = t.pilih; } else kata(SIBUK[k](S)); }
   if (!o.bual) { o.bual = 1; tambah(1); } sembang();
 }
+const DIRI = { abu: 'Pak cik', senah: 'Mak cik', aina: 'Saya' };
+function pesanan(M) { kata((S.hasil[M.j] || 0) >= M.n ? 'Eh, kau dah dapat ' + M.n + ' ' + item(M.j).nama.toLowerCase() + ' yang ' + DIRI[sem.k].toLowerCase() + ' cari tu ke?' : DIRI[sem.k] + ' tengah cari <b>' + M.n + ' ' + item(M.j).nama.toLowerCase() + '</b>. Kalau kau ada sebelum hari ' + M.had + ', ' + DIRI[sem.k].toLowerCase() + ' beli ' + RM(M.bayar) + '.'); if (sem.k === 'aina') sem.log[sem.log.length - 1][1] = sem.log[sem.log.length - 1][1].replace(/\bkau\b/g, 'awak').replace(/Kalau kau/g, 'Kalau awak'); }
 function kata(t, aku) { sem.log.push([aku ? 1 : 0, t]); }
 function tambah(n) { const k = sem.k, a = hati(k); S.o[k].p += n; const b = hati(k); if (b > a) { sem.log.push([2, 'Hati bertambah!' + (a < 3 && b >= 3 ? ' ' + ORANG[k].ganjaran : '')]); bunyi(660, .3, 'sine', .08, 1320); } }
-function topikBaru() { // utamakan yang belum pernah, dan yang kena dengan keadaan sekarang
-  const o = S.o[sem.k], l = ORANG[sem.k].topik.filter(t => !t.bila || t.bila(S, hati(sem.k))); let b = l.filter(t => !o.dah.includes(t.id)); if (!b.length) { o.dah = o.dah.slice(-2).filter(i => ORANG[sem.k].topik.find(t => t.id === i)); b = l.filter(t => !o.dah.includes(t.id)); }
-  const kh = b.filter(t => t.bila), l2 = kh.length && Math.random() < .75 ? kh : b; return l2[Math.random() * l2.length | 0];
+function topikBaru() { // belum pernah dulu; topik yang kau dah jawab soalan peribadi tak diulang langsung, lain-lain boleh ulang lepas 12 hari
+  const o = S.o[sem.k]; for (const i of o.dah) if (!o.tarikh[i]) o.tarikh[i] = S.hari; o.dah = [];
+  const b = ORANG[sem.k].topik.filter(t => (!t.bila || t.bila(S, hati(sem.k))) && (!o.tarikh[t.id] || (S.hari - o.tarikh[t.id] > 12 && !JSON.stringify(t.pilih).includes('=') && !/2$/.test(t.id))));
+  const kh = b.filter(t => t.bila), l = kh.length && Math.random() < .7 ? kh : b; return l[Math.random() * l.length | 0];
 }
 function sembang() {
-  const k = sem.k, o = S.o[k], O = ORANG[k], M = S.minta && S.minta.k === k ? S.minta : null, ada = punya(), buka = !sem.pilih;
-  const log = sem.log.slice(-6).map(([w, t]) => `<div class="${['dia', 'aku', 'nota'][w]}">${t}</div>`).join('');
-  const jwb = sem.pilih ? sem.pilih.map((p, i) => `<button class="jawab" data-a="pilih" data-v="${i}">${p[0]}</button>`).join('') : '';
-  const lain = buka ? (o.topik < 3 ? `<button class="btn" data-a="topik">Sembang</button>` : '<p class="nota">Dah banyak sembang hari ni. Esok ada cerita lain.</p>') + (M && !sem.tanya ? `<button class="btn tiga" data-a="tanya">Tanya pasal pesanan</button>` : '') + (M && sem.tanya ? `<button class="btn tiga" data-a="hantar" ${(S.hasil[M.j] || 0) < M.n ? 'disabled' : ''}>Bagi ${item(M.j).nama.toLowerCase()} (${Math.min(M.n, S.hasil[M.j] || 0)}/${M.n})</button>` : '') + (ada.length && !o.hadiah && !sem.beri ? '<button class="btn dua" data-a="beri">Bagi hadiah</button>' : '') + (sem.beri ? '<div class="beri">' + ada.map(j => `<button data-a="hadiah" data-v="${j}"><img src="${ikon[j]}" alt="">${item(j).nama}</button>`).join('') + '</div>' : '') + '<button class="btn dua" data-tutup data-pamit>Jumpa lagi</button>' : '';
-  panel(`<div class="dial"><img src="${ikon[O.rupa]}" alt=""><div><h2>${O.nama}</h2>${hatiT(k)}</div></div><div class="sembang">${log}</div>${jwb}${lain}`, {
-    pilih: i => { const p = sem.pilih[i]; sem.pilih = null; kata(p[0], 1); kata(teks(p[1])); if (p[3]) { const [a, b] = p[3].split('='); S.ingat[a] = b; } if (p[2]) tambah(p[2] * (o.topik <= 1 ? 1 : 0)); bunyi(520, .07, 'sine', .05, 640); sembang(); },
-    topik: () => { const t = topikBaru(); if (!t) return; o.topik++; o.dah.push(t.id); kata(teks(t.t)); sem.pilih = t.pilih; sem.beri = 0; sembang(); },
-    tanya: () => { sem.tanya = 1; const aku = { abu: 'Aku', senah: 'Mak cik', aina: 'Saya' }[k]; kata('Boleh carikan <b>' + M.n + ' ' + item(M.j).nama.toLowerCase() + '</b> sebelum hari ' + M.had + '? ' + aku + ' bayar ' + RM(M.bayar) + '.'); sembang(); },
-    beri: () => { sem.beri = 1; sembang(); },
-    hadiah: j => { S.hasil[j]--; o.hadiah = 1; sem.beri = 0; kata('Nah, ' + item(j).nama.toLowerCase() + ' untuk ' + { abu: 'pak cik', senah: 'mak cik', aina: 'awak' }[k], 1); kata(O.kasih[j] || { abu: 'Eh. Untuk aku? Hm. Terima kasih.', senah: 'Susah-susah je kau ni! Mak cik terima.', aina: 'Untuk saya? Terima kasih, awak!' }[k]); if (k === 'senah' && j === 'cili') S.ingat.cilisampai = '1'; tambah(O.suka.includes(j) ? 4 : j === 'selipar' ? 2 : 1); bunyi(780, .2, 'sine', .08, 1170); sembang(); },
-    hantar: () => { S.hasil[M.j] -= M.n; S.duit += M.bayar; S.jumlah += M.bayar; S.minta = null; kata('Ni pesanan tu, cukup ' + M.n, 1); kata('Cukup semua! Nah, ' + RM(M.bayar) + '. Terima kasih banyak.'); tambah(4); bunyi(660, .3, 'triangle', .1, 1320); hud(); sembang(); } });
+  const k = sem.k, o = S.o[k], O = ORANG[k], M = S.minta && S.minta.k === k ? S.minta : null, ada = punya(), cukup = M && (S.hasil[M.j] || 0) >= M.n;
+  const log = sem.log.map(([w, t]) => `<div class="${['dia', 'aku', 'nota'][w]}">${t}</div>`).join('');
+  const bwh = sem.pilih ? sem.pilih.map((p, i) => `<button class="jawab" data-a="pilih" data-v="${i}">${p[0]}</button>`).join('')
+    : sem.beri ? '<div class="beri">' + ada.map(j => `<button data-a="hadiah" data-v="${j}"><img src="${ikon[j]}" alt="">${item(j).nama}</button>`).join('') + '</div><button class="btn dua" data-a="batal">Tak jadi</button>'
+    : (cukup ? `<button class="btn tiga" data-a="hantar">Bagi ${M.n} ${item(M.j).nama.toLowerCase()}, dapat ${RM(M.bayar)}</button>` : '') + '<button class="btn" data-tutup>Jumpa lagi</button>' + (ada.length && !o.hadiah ? '<button class="btn dua" data-a="beri">Bagi hadiah</button>' : '');
+  panel(`<div class="dial"><img src="${ikon[O.rupa]}" alt=""><div><h2>${O.nama}</h2>${hatiT(k)}</div></div><div class="sembang">${log}</div>${bwh}`, {
+    pilih: i => { const p = sem.pilih[i]; sem.pilih = p[4] || null; kata(p[0], 1); kata(teks(p[1])); if (p[3]) { const [a, b] = p[3].split('='); S.ingat[a] = b; S.ingatHari[a] = S.hari; } if (p[2] && !sem.mata) { sem.mata = 1; tambah(o.topik <= 1 ? 1 : 0); } bunyi(520, .07, 'sine', .05, 640); sembang(); },
+    beri: () => { sem.beri = 1; sembang(); }, batal: () => { sem.beri = 0; sembang(); },
+    hadiah: j => { S.hasil[j]--; o.hadiah = 1; sem.beri = 0; kata('Ni ada ' + item(j).nama.toLowerCase() + ' untuk ' + { abu: 'pak cik', senah: 'mak cik', aina: 'awak' }[k], 1); kata(O.kasih[j] || { abu: 'Untuk pak cik? Terima kasih, nak.', senah: 'Susah-susah je kau ni. Terima kasih ya.', aina: 'Untuk saya? Terima kasih, awak!' }[k]); if (k === 'senah' && j === 'cili') S.ingat.cilisampai = '1'; tambah(O.suka.includes(j) ? 4 : j === 'selipar' ? 2 : 1); bunyi(780, .2, 'sine', .08, 1170); sembang(); },
+    hantar: () => { S.hasil[M.j] -= M.n; S.duit += M.bayar; S.jumlah += M.bayar; S.minta = null; kata('Ada, ni dia', 1); kata({ abu: 'Cukup semua. Ni duitnya. Terima kasih ya, nak.', senah: 'Alhamdulillah, cukup! Nah duitnya. Terima kasih ya.', aina: 'Wah, cukup semua! Ni duitnya. Terima kasih awak.' }[k]); tambah(4); bunyi(660, .3, 'triangle', .1, 1320); hud(); sembang(); } });
   const l = document.querySelector('.sembang'); l.scrollTop = l.scrollHeight;
 }
 function beg() { const a = punya(); panel(`<h2>Beg</h2>${a.map(j => `<div class="baris"><img src="${ikon[j]}" alt=""><div><b>${item(j).nama} × ${S.hasil[j]}</b>Laku ${RM(harga(j))} seunit</div></div>`).join('') || '<p>Belum ada hasil. Tanam, siram tiap hari, lepas tu kutip.</p>'}${S.minta ? `<p>Pesanan: <b>${ORANG[S.minta.k].nama}</b> nak ${S.minta.n} ${item(S.minta.j).nama.toLowerCase()} sebelum hari ${S.minta.had}.</p>` : ''}${TUTUP}`); }
 function menu() { panel(`<h2>DesaKu</h2><p>Ketik petak untuk cangkul, tanam, siram dan kutip. Boleh ketik banyak petak sekali gus. Heret jari kalau nak jalan sendiri. Ketik sungai untuk memancing, ketik orang untuk sembang.</p>${Object.keys(ORANG).map(k => `<div class="baris"><img src="${ikon[ORANG[k].rupa]}" alt=""><div><b>${ORANG[k].nama}</b>Suka ${ORANG[k].suka.map(j => item(j).nama.toLowerCase()).join(' dan ')}</div>${hatiT(k)}</div>`).join('')}<h2 style="margin-top:14px">Buku ikan</h2>${Object.keys(IKAN).map(j => `<div class="baris"><img src="${ikon[j]}" alt="" style="${S.rekod[j] ? '' : 'filter:brightness(0);opacity:.35'}"><div><b>${S.rekod[j] ? IKAN[j].nama : 'Belum jumpa'}</b>${IKAN[j].tip}${S.rekod[j] ? '. Rekod ' + S.rekod[j] + ' cm' : ''}</div></div>`).join('')}<button class="btn dua" data-a="bunyi">${S.bunyi ? 'Matikan' : 'Hidupkan'} bunyi</button><button class="btn dua" data-a="reset">Mula semula</button>${TUTUP}`, { bunyi: () => { S.bunyi = !S.bunyi; menu(); }, reset: () => panel('<h2>Mula semula?</h2><p>Kebun, duit dan semua hati akan hilang.</p><button class="btn tiga" data-a="ya">Ya, mula semula</button>' + TUTUP, { ya: () => { S = baru(); kau.x = S.x; kau.y = S.y; giliran = []; kau.jalan = []; kau.buat = null; letakOrang(); fokus(); hud(); bar(); simpan(); tutupPanel(); jalan(); } }) }); }
 $('menu').onclick = () => { if (hidup) menu(); };
-function kenduri() { S.kenduri = 1; simpan(); panel(`<div class="dial">${['abu', 'senah', 'aina'].map(k => `<img src="${ikon[k]}" alt="">`).join('')}</div><h2>Kenduri kampung</h2><p>Pagi ni ada periuk besar depan rumah kau. Mak Cik Senah kacau gulai, Pak Abu bawa jagung (lebih pendek dari kau punya, dia nafikan), Cikgu Aina datang dengan tiga belas orang murid.</p><p>“Tanah ni dah bangun balik,” kata Pak Abu. Kau sampai kat sini dengan lapan biji benih bayam. Sekarang kau orang kampung.</p>${TUTUP}`); }
+function kenduri() { S.kenduri = 1; simpan(); panel(`<div class="dial">${['abu', 'senah', 'aina'].map(k => `<img src="${ikon[k]}" alt="">`).join('')}</div><h2>Kenduri kampung</h2><p>Pagi ni ada periuk besar depan rumah kau. Mak Cik Senah kacau gulai, Pak Abu bawa jagung sebakul, Cikgu Aina datang dengan tiga belas orang murid.</p><p>“Tanah ni dah bangun balik,” kata Pak Abu. Kau sampai kat sini dengan lapan biji benih bayam. Sekarang kau orang kampung.</p>${TUTUP}`); }
 
 /* ---------- bunyi ---------- */
 let ac = null; function hidupBunyi() { try { ac = ac || new (window.AudioContext || webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); } catch (e) {} }
