@@ -48,3 +48,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   .hud{right:auto;width:min(60vw,520px)}
   .level{left:auto;right:8px;transform:none;top:calc(8px + env(safe-area-inset-top))}
 }
+
+.kebunBtn{position:fixed;right:10px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:5;background:#7cb342;color:#fff;font-weight:900;font-size:14px;text-decoration:none;border-radius:14px;padding:11px 14px;box-shadow:0 4px 0 #55822a}
+.kebunBtn:active{transform:translateY(3px);box-shadow:none}

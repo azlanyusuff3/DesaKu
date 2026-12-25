@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#a4b565">
+<title>DesaKu: Mode Kebun</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="kebun.css?v=1">
+</head>
+<body>
+<canvas id="cv" aria-label="Kebun"></canvas>
+<header id="hud">
+  <div class="kot"><b id="hari"></b><small id="jam"></small></div>
+  <div class="kot"><b id="duit"></b><small>duit</small></div>
+  <div class="kot tenaga"><span id="tngT"></span><i><u id="tng"></u></i></div>
+  <button id="menu" aria-label="Menu"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+</header>
+<div id="toast" role="status"></div>
+<nav id="bar"></nav>
+<div id="panel" hidden><div id="kad"></div></div>
+<div id="tirai"><h1>DesaKu</h1><p>Mode Kebun</p><button id="mula" class="btn" disabled>Sekejap…</button></div>
+<script src="data.js?v=1"></script>
+<script src="lukis.js?v=1"></script>
+<script src="kebun.js?v=1"></script>
+</body>
+</html>

@@ -11,3 +11,10 @@ Cozy kampung builder (PWA). Bina jalan, rumah, warung, surau, sekolah… pendudu
 ## Art (pilihan)
 Game guna bangunan yang dilukis dengan code. Untuk tukar ke art ChatGPT, letak `.webp` dalam `sprites/` dan tambah nama dalam `sprites/list.json`
 (contoh `rumah_0`, `rumah_1`, `rumah_2`, `warung`, `surau`…). Lihat `sprites/PROMPTS.md`.
+
+## Mode Kebun (`/kebun/`)
+Game berkebun gaya Stardew: jalan kaki, tanam, siram, jual, pasar malam hari ke-7, 3 orang kampung dengan cerita.
+- `data.js` tanaman, orang, dialog, susun atur peta
+- `lukis.js` watak & tanaman (dilukis code)
+- `kebun.js` enjin; `art/` bangunan dari `sprites/` dengan tepi rumput dipudarkan
+- Save sendiri: `desaku_kebun_v1` (tak kacau save Mode Bina)

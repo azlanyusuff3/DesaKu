@@ -1,0 +1,47 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#a4b565;font-family:"Nunito",system-ui,-apple-system,sans-serif;color:#4a3528;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #4a3528;outline-offset:2px}
+#hud{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:6px;z-index:5;max-width:560px;margin:auto}
+.kot{background:#fffaf0f2;border-radius:14px;padding:5px 11px;box-shadow:0 3px 0 #d8c3a3;white-space:nowrap}
+.kot b{display:block;font-weight:900;font-size:15px;line-height:1.2}
+.kot small{font-size:13px;line-height:1.2;display:block}
+.tenaga{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:13px;font-weight:800}
+.tenaga i{display:block;height:9px;border-radius:5px;background:#ead9bf;overflow:hidden}
+.tenaga u{display:block;height:100%;background:#6fae3c;transform-origin:left}
+.tenaga.lesu u{background:#e8743b}
+#menu{background:#fffaf0f2;border-radius:14px;width:46px;min-height:46px;box-shadow:0 3px 0 #d8c3a3;display:grid;place-items:center}
+#menu svg{width:22px}
+#toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);background:#4a3528ee;color:#fff;padding:8px 15px;border-radius:14px;font-size:14px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6;width:max-content;max-width:88vw;text-align:center}
+#toast.ada{opacity:1}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:8px 8px calc(10px + env(safe-area-inset-bottom));display:flex;gap:7px;justify-content:safe center;overflow-x:auto;z-index:5;scrollbar-width:none;pointer-events:none}
+#bar button{pointer-events:auto;flex:none;width:62px;min-height:70px;border-radius:16px;background:#fffaf0;box-shadow:0 4px 0 #d8c3a3;padding:3px 2px 5px;font-size:13px;font-weight:800;position:relative}
+#bar button img{display:block;width:42px;height:42px;margin:auto;object-fit:contain}
+#bar button em{position:absolute;top:3px;right:5px;font-style:normal;font-weight:900;font-size:13px}
+#bar button.on{background:#ffe08a;box-shadow:0 4px 0 #d9a520}
+#bar button.kosong{opacity:.55}
+#panel{position:fixed;inset:0;background:#2b1d1466;display:flex;align-items:flex-end;justify-content:center;padding:14px;z-index:10}
+#kad{background:#fffaf0;border-radius:22px;padding:18px 16px;width:min(100%,420px);max-height:82vh;overflow:auto;box-shadow:0 6px 0 #d8c3a3}
+#kad h2{margin:0 0 4px;font-size:21px;font-weight:900}
+#kad p{margin:6px 0 10px;font-size:15.5px;line-height:1.5}
+.dial{display:flex;gap:12px;align-items:flex-end}
+.dial img{width:84px;flex:none;margin:-6px 0 -4px}
+.hati{letter-spacing:1px;color:#d8475a;font-size:17px}
+.baris{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #e0cfb3}
+.baris img{width:42px;height:42px;object-fit:contain;flex:none}
+.baris div{flex:1;min-width:0;font-size:14px;line-height:1.35}
+.baris div b{display:block;font-size:15.5px}
+.kcl{background:#7cb342;color:#fff;border-radius:12px;min-height:44px;padding:0 13px;font-weight:900;box-shadow:0 3px 0 #55822a;font-size:14.5px}
+.kcl:disabled{background:#d6cbb8;color:#7a6a58;box-shadow:none}
+.btn{display:block;width:100%;border-radius:14px;padding:12px;min-height:48px;margin-top:10px;font-weight:900;font-size:16px;background:#7cb342;color:#fff;box-shadow:0 4px 0 #55822a;text-align:center;text-decoration:none}
+.btn.dua{background:#efe3cd;color:#4a3528;box-shadow:0 4px 0 #d8c3a3}
+.btn.tiga{background:#e8743b;box-shadow:0 4px 0 #b04f1f}
+.btn:disabled{opacity:.7}
+#tirai{position:fixed;inset:0;z-index:20;background:#fff4dcf0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s}
+#tirai h1{font-size:54px;margin:0;font-weight:900;color:#7a4a25}
+#tirai p{font-size:20px;margin:2px 0 20px;font-weight:800}
+#tirai .btn{width:220px}
+#tirai.pergi{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
