@@ -71,3 +71,7 @@ button:focus-visible{outline:3px solid #4a3528;outline-offset:2px}
 .watak img{display:block;height:190px;margin:0 auto 8px}
 .baris .ok,.baris .krg{display:inline-block;border-radius:8px;padding:1px 7px;margin:2px 2px 0 0;font-size:13px;font-weight:800;background:#e0edc6;color:#3f6a1c}
 .baris .krg{background:#f6dccb;color:#a0431c}
+.dapat img{width:220px;height:130px;object-fit:contain;margin:4px 0 6px}
+.dgn{display:flex;align-items:center;gap:8px}.dgn img{height:38px}
+.baris img{width:48px;height:46px}
+#bar button img{height:40px;margin-top:3px}

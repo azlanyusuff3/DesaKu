@@ -3,10 +3,13 @@ from PIL import Image
 import numpy as np, glob, os
 LEBAR = dict(rumah_0=150,rumah_1=152,rumah_2=166,rumah_abu=152,rumah_senah=154,rumah_aina=154,kedai=170,warung=170,pasar=218,surau=192,sekolah=330)
 TINGGI = dict(kelapa=112,rimbun=106,pisang=84,durian=122,buluh=100,semak=36)
-def kunci(im):
+def kunci(im, lindung=False):
     c=np.asarray(im.convert('RGB')).astype(np.float32)
     m=np.minimum(c[...,0],c[...,2])-c[...,1]
     a=1-np.clip((m-45)/170,0,1)                       # 0 = latar penuh
+    if lindung:                                       # warna ungu/merah jambu di dalam objek dikekalkan
+        from PIL import ImageFilter
+        dk=np.asarray(Image.fromarray(((m>200)*255).astype('uint8')).filter(ImageFilter.MaxFilter(9)))>0; a=np.where(dk,a,1)
     rgb=(c-(1-a[...,None])*np.array([255,0,255]))/np.maximum(a[...,None],.05)
     # buang sisa merah jambu di garisan tepi
     luar=np.asarray(Image.fromarray((a<.98).astype('uint8')*255).resize(a.shape[::-1])).astype(bool)
@@ -55,8 +58,15 @@ def jalan(im,n):
 KAIN={'jalan_abu':((150,218,422,476),36,(352,424)),'jalan_aina':((144,212,432,476),32,(352,434)),'jalan_senah':((136,210,430,476),44,(352,432))}
 DIRI={'jalan_perempuan':[(142,214,314,50,-6,190,309,190,309,424),(172,238,312,-46,-4,177,310,177,310,424)],
  'jalan_lelaki':[(136,206,311,47,-6,187,305,187,305,430),(172,236,300,-46,-6,177,300,156,321,428)]}
+HELAIAN={'tanaman':(4,5),'ikan':(4,2),'hutan_alat':(4,2),'masakan':(3,3)}; KOTAK={}   # lajur, baris
 for f in sorted(glob.glob('kebun/art-asal/*.png')):
-    n=os.path.basename(f)[:-4]; im=kunci(Image.open(f))
+    n=os.path.basename(f)[:-4]; im=kunci(Image.open(f), n in HELAIAN)
+    if n in HELAIAN:                                  # satu helaian banyak benda: kekal satu fail, kedudukan setiap benda ditulis ke ikon.js
+        L,B=HELAIAN[n]; k=.62; im=im.resize((round(im.width),round(im.height))); al=im.getchannel('A').point(lambda v:255*(v>50)); KOTAK[n]=[]
+        for i in range(L*B):
+            x0,y0=round(i%L*im.width/L),round(i//L*im.height/B); b=al.crop((x0,y0,round(x0+im.width/L),round(y0+im.height/B))).getbbox()
+            KOTAK[n].append([round(v*k,1) for v in(x0+b[0]-1,y0+b[1]-1,b[2]-b[0]+2,b[3]-b[1]+2)])
+        simpan(im,k,n); continue
     if n.startswith('jalan_'): jalan(im,n); continue
     if n.startswith('muka_'):                         # 3 riak: 0 biasa, 1 gembira, 2 risau; potongan sama supaya muka tak melompat
         L=[im.crop((i*512,0,i*512+512,1024)) for i in range(3)]
@@ -75,3 +85,5 @@ for f in sorted(glob.glob('kebun/art-asal/*.png')):
         im=Image.fromarray(z); im=im.crop(im.getchannel('A').getbbox())
     k=min(1,(LEBAR[n]*2.8/im.width) if n in LEBAR else TINGGI[n]*2.8/im.height)
     simpan(im,k,n)
+import json
+open('kebun/ikon.js','w').write('// dijana oleh alat/potong.py: kedudukan [x, y, w, h] setiap benda dalam helaian art\nconst KOTAK = '+json.dumps(KOTAK)+';\n')
