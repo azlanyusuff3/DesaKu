@@ -75,3 +75,4 @@ button:focus-visible{outline:3px solid #4a3528;outline-offset:2px}
 .dgn{display:flex;align-items:center;gap:8px}.dgn img{height:38px}
 .baris img{width:48px;height:46px}
 #bar button img{height:40px;margin-top:3px}
+.nm{display:block;margin-top:14px;font-weight:800;font-size:15px}.nm input{display:block;width:100%;margin-top:5px;font:inherit;font-size:17px;padding:10px 13px;border:2px solid #e0cfb3;border-radius:14px;background:#fff;color:inherit;user-select:text;-webkit-user-select:text}

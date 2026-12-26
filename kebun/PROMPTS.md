@@ -246,3 +246,46 @@ In columns 1 to 3 the stem comes out of the bottom centre of the plant, with no 
 5. Does it look like it was painted by the same artist as `kebun/art-asal/kedai.png`?
 
 If any answer is no, redo the sheet.
+
+---
+
+# Part 5: chickens
+
+Follow the background and style rules of Part 4 (flat #FF00FF, no shadows, no text, thin dark-brown outline #5a3a24, same artist as `kebun/art-asal/kedai.png`), plus the rules below. Do not edit any other file.
+
+## Batch 12
+**File `ayam`**, 1536 x 1024 px, 6 columns x 4 rows, every cell 256 x 256 px. Kampung hens, shown about 40 px tall.
+- Every hen faces RIGHT, seen from the side and slightly above.
+- All 24 hens are the same size. In columns 1 to 4 the feet stand on the same line, 24 px above the bottom of the cell.
+- Each ROW is one hen in one colour. Shape and markings stay identical along the row.
+  - Row 1: cream-white hen
+  - Row 2: warm brown hen with a dark-brown tail
+  - Row 3: charcoal-grey hen with small white speckles
+  - Row 4: golden-yellow hen with an orange-brown tail
+- Each COLUMN is one pose:
+  1. Standing calmly, head up
+  2. Walking, LEFT leg forward, right leg back
+  3. Walking, RIGHT leg forward, left leg back
+  4. Pecking, head down with the beak touching the ground line
+  5. Sitting with legs tucked under, eyes open, content
+  6. Sitting asleep, eyes closed, head pulled in
+- Plump round body, small red comb and wattle, orange beak and legs, friendly dark eye. No roosters and no chicks.
+
+**File `reban`**, 1024 x 1024 px, one single object. Follow all output, camera and style rules of Part 1 at the top of this file: front with the door facing BOTTOM-LEFT, no ground tile.
+- A small village chicken coop on short wooden stilts, much smaller than a house. Light wooden planks, faded green zinc roof, an arched doorway with straw showing inside, a little ramp with cross-bars from the door down to the bottom-left, a wire-mesh window on the right side, a small feeding bowl beside the ramp. No chickens.
+
+**File `ternak`**, 1536 x 1024 px, 3 columns x 2 rows, one object per cell in this order:
+1. Three brown kampung eggs, close together
+2. An open jute sack of chicken feed with grains showing at the top
+3. A small wooden signpost with a simple painted picture of a hen, no text
+4. Telur dadar: a golden folded omelette with bits of spinach and red chilli on a white plate
+5. Kuih bahulu: a pile of five small golden sponge cakes with a flower shape on a light-blue enamel plate
+6. A round straw nest, empty
+
+## Check before saving each sheet
+1. `ayam`: exactly 24 hens, all facing right and all the same size, with a different leg forward in columns 2 and 3?
+2. `reban`: the ramp and door face the bottom-left, with no grass under it?
+3. `ternak`: 6 objects in the listed order?
+4. Is the background one flat #FF00FF everywhere?
+
+If any answer is no, redo the sheet.
