@@ -1,7 +1,7 @@
 # Potong latar magenta: kebun/art-asal/*.png -> kebun/art/*.webp   (python3 alat/potong.py)
 from PIL import Image
 import numpy as np, glob, os
-LEBAR = dict(rumah_0=150,rumah_1=152,rumah_2=166,rumah_abu=152,rumah_senah=154,rumah_aina=154,kedai=170,warung=170,pasar=218,surau=192,sekolah=330)
+LEBAR = dict(rumah_0=150,rumah_1=152,rumah_2=166,rumah_abu=152,rumah_senah=154,rumah_aina=154,kedai=170,warung=170,pasar=218,surau=192,sekolah=330,reban=116)
 TINGGI = dict(kelapa=112,rimbun=106,pisang=84,durian=122,buluh=100,semak=36)
 def kunci(im, lindung=False):
     c=np.asarray(im.convert('RGB')).astype(np.float32)
@@ -58,7 +58,7 @@ def jalan(im,n):
 KAIN={'jalan_abu':((150,218,422,476),36,(352,424)),'jalan_aina':((144,212,432,476),32,(352,434)),'jalan_senah':((136,210,430,476),44,(352,432))}
 DIRI={'jalan_perempuan':[(142,214,314,50,-6,190,309,190,309,424),(172,238,312,-46,-4,177,310,177,310,424)],
  'jalan_lelaki':[(136,206,311,47,-6,187,305,187,305,430),(172,236,300,-46,-6,177,300,156,321,428)]}
-HELAIAN={'tanaman':(4,5),'ikan':(4,2),'hutan_alat':(4,2),'masakan':(3,3)}; KOTAK={}   # lajur, baris
+HELAIAN={'tanaman':(4,5),'ikan':(4,2),'hutan_alat':(4,2),'masakan':(3,3),'ayam':(6,4),'ternak':(3,2)}; KOTAK={}   # lajur, baris
 for f in sorted(glob.glob('kebun/art-asal/*.png')):
     n=os.path.basename(f)[:-4]; im=kunci(Image.open(f), n in HELAIAN)
     if n in HELAIAN:                                  # satu helaian banyak benda: kekal satu fail, kedudukan setiap benda ditulis ke ikon.js

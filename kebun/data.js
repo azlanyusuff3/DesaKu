@@ -59,7 +59,7 @@ const BENDA = [ // w = petak ke kanan bawah, h = petak ke kiri bawah; muka bangu
 ];
 for (const b of BENDA) b.pintu = [b.x + b.w * (b.id === 'sekolah' ? .38 : .32), b.y + b.h + .35];
 // lebar lukisan bangunan dan tinggi pokok, dalam piksel dunia
-const LEBAR = { rumah_0: 150, rumah_1: 152, rumah_2: 166, rumah_abu: 152, rumah_senah: 154, rumah_aina: 154, kedai: 170, warung: 170, pasar: 218, surau: 192, sekolah: 330, reban: 116, tapak: 52 };
+const LEBAR = { rumah_0: 150, rumah_1: 152, rumah_2: 166, rumah_abu: 152, rumah_senah: 154, rumah_aina: 154, kedai: 170, warung: 170, pasar: 218, surau: 192, sekolah: 330, reban: 116, tapak: 46 };
 const TINGGI = { kelapa: 112, rimbun: 106, pisang: 84, durian: 122, buluh: 100, semak: 36 };
 const BATAS = { x: 3, y: 6, w: 6, h: 4 };
 const JALAN = [

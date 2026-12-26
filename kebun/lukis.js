@@ -11,6 +11,8 @@ const URUT = {
   tanaman: ['bayam', 'cili', 'jagung', 'tembikai', 'nanas'],   // setiap baris: tunas, membesar, masak, dah dikutip
   ikan: ['puyu', 'keli', 'haruan', 'patin', 'udang', 'kelah', 'selipar', 'joran'],
   hutan_alat: ['paku', 'cendawan', 'rebung', 'durian', 'cangkul', 'siram', 'beg', 'benih'],
+  ternak: ['telur', 'dedak', 'tapak', 'm_dadar', 'm_bahulu', 'sarang'],
+  ayam: [],   // 4 baris warna (putih, coklat, kelabu, kuning) x 6 pose (diri, langkah, langkah, patuk, duduk, tidur)
   masakan: ['m_bayamair', 'm_kerabu', 'm_sup', 'm_jagungbakar', 'm_rojak', 'm_keli', 'm_rebunglemak', 'm_udanglemak', 'm_serawa'],
 };
 const SUMBER = {}; for (const h in URUT) URUT[h].forEach((j, i) => { SUMBER[j] = h === 'tanaman' ? [h, i * 4 + 3] : [h, i]; });
@@ -21,7 +23,11 @@ function pokokTanam(art, j, t) { return q => { // kanvas 64x72, pangkal (32,60);
 }; }
 function bendaKecil(art, j, L = 56, T = 50) { return q => { // muat dalam LxT; ikan di tengah, lain duduk atas pangkal
   const [h, i] = SUMBER[j], [, , w, t] = KOTAK[h][i], k = Math.min(L / w, T / t); tampalKotak(q, art, h, i, 32 - w * k / 2, h === 'ikan' ? 42 - t * k / 2 : 61 - t * k, w * k, t * k); }; }
-function ikonUrl(art, j) { const [h, i] = SUMBER[j], [, , w, t] = KOTAK[h][i], c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(t); tampalKotak(c.getContext('2d'), art, h, i, 0, 0, w, t); return c.toDataURL(); }
+function ayamKecil(art, w, p) { return q => { // kanvas 52x52, kaki di (25,47)
+  const i = w * 6 + p, [x, , l, t] = KOTAK.ayam[i], k = 45 / KOTAK.ayam[0][3], tengah = art.ayam.width / 6 * (p + .5);
+  q.beginPath(); q.ellipse(25, 47, 13, 3.6, 0, 0, 7); q.fillStyle = '#3a2a1433'; q.fill(); tampalKotak(q, art, 'ayam', i, 26 + (x - tengah) * k, 48 - t * k, l * k, t * k); }; }
+function petikan(art, h, i) { const [, , w, t] = KOTAK[h][i], c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(t); tampalKotak(c.getContext('2d'), art, h, i, 0, 0, w, t); return c; }
+function ikonUrl(art, j) { return petikan(art, ...SUMBER[j]).toDataURL(); }
 function biji(q) { for (const [x, y] of [[24, 58], [33, 62], [41, 57], [31, 54]]) bujur(q, x, y, 2.3, 1.7, '#e8cf9a', .9); }
 function tanahBatas(basah) { return q => { // berlian lembut 96x52
   const a = basah ? ['#8a5a3a', '#6f4429'] : ['#c08b57', '#a56f41'];
