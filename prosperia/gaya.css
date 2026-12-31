@@ -105,3 +105,21 @@ dialog::backdrop{background:rgba(20,14,6,.55)}dialog h2{color:var(--emas2);font-
 .toast{top:calc(var(--t) + 104px)}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+
+#utama{width:min(350px,calc(100vw - 32px));max-height:calc(100dvh - var(--t) - var(--b) - 8px);overflow:auto;touch-action:pan-y;background:linear-gradient(155deg,#234851,#172d33 50%,#17252a);box-shadow:0 0 0 1.5px var(--emas),0 18px 60px #0009}
+#utama::backdrop{background:#071c2080;backdrop-filter:blur(3px)}
+.lambang{text-align:center;align-self:center}
+.lambang img{border-radius:24%;box-shadow:0 0 0 2px #efbb60,0 5px 16px #0005}
+.lambang h1{font:36px/1.25 Marcellus,serif;color:var(--emas2);margin:8px 0 3px}
+.lambang p{color:#e1e9df;font-size:13px;margin-bottom:16px}
+.pilihan{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pilihan button{min-height:44px;touch-action:manipulation}
+#sambung,#baru,#kemas{grid-column:1/-1}
+#baru[hidden]{display:none}
+#kemas{background:transparent;border-top:1px solid #ffffff35;margin-top:5px;padding:12px 0 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;color:#c4d5d5;font-size:13px}
+#kemas b{color:var(--emas2)}
+#kemas:disabled{opacity:.85}
+@media(orientation:landscape) and (max-height:550px){
+ #utama[open]{width:min(590px,calc(100vw - var(--l) - var(--r) - 8px));display:grid;grid-template-columns:40% 1fr;gap:18px;padding:16px;align-items:center}
+ .lambang h1{font-size:30px}.lambang p{margin:0}
+}

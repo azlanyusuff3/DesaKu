@@ -9,7 +9,7 @@ const esc = s => String(s).replace(/[<&"]/g, q => ({ '<': '&lt;', '&': '&amp;', 
 
 /* ---------- simpanan ---------- */
 const baca = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, tulis = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
-function simpan() { if (!S) return; if (!tulis(KUNCI, JSON.stringify({ v: 1, sim: M.simpan(), kam: [cam.x, cam.y, cam.z], w: Date.now() })) && !simpan.amaran) { simpan.amaran = 1; toast('Tak dapat simpan. Storan telefon mungkin penuh.'); } }
+function simpan() { if (!S) return; if (pertama && utama.open) return true; const ok=tulis(KUNCI, JSON.stringify({ v: 1, sim: M.simpan(), kam: [cam.x, cam.y, cam.z], w: Date.now() })); if (!ok && !simpan.amaran) { simpan.amaran = 1; toast('Tak dapat simpan. Storan telefon mungkin penuh.'); } return ok; }
 function buka(raw) { try { const o = JSON.parse(raw); if (!o || o.v !== 1 || !M.muat(o.sim)) return false; if (Array.isArray(o.kam) && o.kam.every(Number.isFinite)) [cam.x, cam.y, cam.z] = o.kam; return true; } catch (e) { return false; } }
 function muatSimpanan() { const a = baca(KUNCI); if (a && buka(a)) { tulis(SANDAR, a); return 'ok'; } if (a) tulis(KUNCI + '_rosak', a); const b = baca(SANDAR); if (b && buka(b)) return 'sandaran'; M.baru(); kamMula(); return a ? 'rosak' : 'baru'; }
 function kamMula() { cam.z = Math.min(1.15, Math.max(.62, innerWidth / 1000)); cam.x = L.kx(17, 35); cam.y = L.ky(17, 35); L.kunciKam(); }
@@ -100,7 +100,7 @@ document.addEventListener('keydown', e => { if (e.key == 'Escape') alat ? tamat(
 
 /* ---------- butang ---------- */
 document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; bunyi.ketik();
-  if (d.p) return panel == d.p ? tutupP() : bukaP(d.p); if (d.p2) return bukaP(d.p2); if (b.id == 'bMenu') return panel == 'menu' ? tutupP() : bukaP('menu'); if (b.id == 'pX') return tutupP();
+  if (d.p) return panel == d.p ? tutupP() : bukaP(d.p); if (d.p2) return bukaP(d.p2); if (b.id == 'bMenu') return menuUtama(); if (b.id == 'pX') return tutupP();
   if (d.l != null) return laju(+d.l); if (d.tab) { tab = d.tab; return segarP(true); } if (d.bina) return mulaLetak(d.bina); if (d.alat) return mulaAlat(d.alat);
   if (d.lihat) { const q = M.dgn(+d.lihat); if (q) { fokus(q.x + 1, q.y + 1, Math.max(cam.z, 1)); bukaP('bangunan', q); } return; }
   if (d.pes) { const [g, m] = d.pes.split(':'), p = S.dagang.pesan[g]; p.m = p.m == m ? '' : m; segarP(); return simpan(); }
@@ -113,6 +113,72 @@ document.addEventListener('click', e => { const b = e.target.closest('button'); 
 document.addEventListener('change', e => { const d = e.target.dataset; if (d.tet) { tet[d.tet] = e.target.checked; tulis(TET, JSON.stringify(tet)); if (d.tet == 'jimat') L.jimat = tet.jimat; } if (d.waris != null && pilih) pilih.waris = e.target.checked; });
 document.addEventListener('pointerdown', e => { if (e.target.id == 'mini') { const r = e.target.getBoundingClientRect(), R = PETA.RANTAU; terbang = { x: R.x0 + (e.clientX - r.left) / r.width * (R.x1 - R.x0), y: R.y0 + (e.clientY - r.top) / r.height * (R.y1 - R.y0), z: cam.z, t: 0, a: { x: cam.x, y: cam.y, z: cam.z } }; } });
 let yaF = null; function tanya(t, m, y, f) { const d = $('dlg'); yaF = f; d.innerHTML = `<h2>${esc(t)}</h2><p>${esc(m)}</p><div class="btns"><button class="btn" data-act="tutup">Batal</button><button class="btn m" id="ya">${y}</button></div>`; d.showModal(); $('ya').onclick = () => { d.close(); yaF && yaF(); yaF = null; }; }
+// Versi yang dimuat kekal sama walaupun worker baharu sudah mengambil alih.
+const versiMain = '0.3.0', utama = $('utama');
+let pertama = false, sibukVer = false;
+$('versi').textContent = 'Versi ' + versiMain;
+function menuUtama() {
+  if (alat) tamat();
+  tutupP();
+  $('ringkas').textContent = 'Teluk Bayu · ' + M.pop() + ' penduduk';
+  $('sambung').textContent = pertama ? 'Mula bermain' : 'Sambung permainan';
+  $('baru').hidden = pertama;
+  utama.showModal();
+}
+$('sambung').onclick = () => {
+  utama.close();
+  if (pertama) { pertama = false; simpan(); aluan(); }
+};
+$('baru').onclick = () => tanya('Mulakan semula?', 'Simpanan Teluk Bayu sekarang akan diganti.', 'Mula baharu', () => {
+  utama.close(); M.baru(); S = M.S; ui.kotor = true; mkey = ''; kamMula(); laju(1); simpan(); aluan();
+});
+$('ajar').onclick = aluan;
+$('tetap').onclick = () => {
+  const d = $('dlg');
+  d.innerHTML = '<h2>Tetapan</h2>' + PANEL.menu()[1].split('<div class="btns">')[0] + '<div class="btns"><button class="btn" id="manual">Simpan</button><button class="btn u p" data-act="tutup">Kembali</button></div>';
+  $('manual').hidden=pertama;
+  $('manual').onclick=()=>{$('manual').textContent=simpan()?'Disimpan ✓':'Gagal simpan';};
+  d.showModal();
+};
+utama.oncancel = e => {e.preventDefault(); if (!sibukVer) $('sambung').click();};
+function daftar() {
+  return navigator.serviceWorker.register('../sw.js', {scope:'../',updateViaCache:'none'});
+}
+function hadMasa(p, ms) {
+  let id;
+  return Promise.race([p,new Promise((_,gagal)=>{id=setTimeout(()=>gagal(new Error('timeout')),ms);})]).finally(()=>clearTimeout(id));
+}
+$('kemas').onclick = async () => {
+  if(sibukVer) return;
+  sibukVer=true;
+  const status=$('hasilVer'), ac=new AbortController();
+  for(const b of utama.querySelectorAll('button')) b.disabled=true;
+  try {
+    status.textContent='Menyemak…';
+    const r=await hadMasa(fetch('../sw.js?baru='+Date.now(),{cache:'no-store',signal:ac.signal}),12000);
+    if(!r.ok) throw Error('HTTP');
+    const match=(await hadMasa(r.text(),8000)).match(/\bVERSI\s*=\s*['"]prosperia-([\w.-]+)['"]/);
+    if(!match) throw Error('format');
+    const v=match[1];
+    if(v===versiMain){status.textContent='Sudah terkini ✓';return;}
+    if(!simpan()){status.textContent='Gagal simpan. Semak storan.';return;}
+    status.textContent='Memuat turun '+v+'…';
+    if('serviceWorker' in navigator) {
+      const reg=await hadMasa(daftar(),15000);
+      await hadMasa(reg.update(),30000);
+      const akhir=Date.now()+60000;
+      while(reg.installing || reg.waiting || reg.active?.state!=='activated'){
+        if(Date.now()>akhir) throw Error('timeout');
+        await new Promise(ok=>setTimeout(ok,250));
+      }
+      if(!await caches.has('prosperia-'+v)){status.textContent='Belum sedia. Cuba lagi ↻';return;}
+    }
+    status.textContent='Membuka '+v+'…';
+    const url=new URL(location.href); url.searchParams.set('baru',Date.now()); location.replace(url.href);
+  }catch(e){status.textContent=navigator.onLine?'Gagal semak. Cuba lagi ↻':'Luar talian. Cuba lagi ↻';}
+  finally{ac.abort();sibukVer=false;for(const b of utama.querySelectorAll('button')) b.disabled=false;}
+};
+
 function aluan() { const d = $('dlg'); d.innerHTML = `<h2>Selamat datang ke Teluk Bayu</h2><p>Empat pondok, sebuah pasar dan jeti kecil. Tanah subur ada di seberang sungai, kapal dagang pula dah sedia di laut.</p><p style="margin-top:8px">Mula dengan sawah, lepas tu kilang padi. Beras lebihan boleh dijual.</p><div class="btns"><button class="btn u p" data-act="tutup">Mula membina</button></div>`; d.showModal(); }
 function laju(n) { S.laju = n; document.querySelectorAll('#laju button').forEach(b => b.classList.toggle('on', +b.dataset.l == n)); }
 
@@ -125,7 +191,7 @@ function acara() { for (const a of M.ambilAcara()) { if (a.n == 'niaga') { const
 
 /* ---------- gelung ---------- */
 let akhir = 0, lukisT = 0, hudT = 0, simpanT = 0, rafId = 0; const ukur = { n: 0, ms: 0 };
-function gelung(t) { rafId = requestAnimationFrame(gelung); const dt = Math.min(.1, (t - akhir) / 1000); akhir = t; const laj = $('dlg').open ? 0 : S.laju; if (laj) M.maju(dt * laj);
+function gelung(t) { rafId = requestAnimationFrame(gelung); const dt = Math.min(.1, (t - akhir) / 1000); akhir = t; const laj = $('dlg').open || utama.open ? 0 : S.laju; if (laj) M.maju(dt * laj);
   if (terbang) { terbang.t = Math.min(1, terbang.t + dt * 2.4); const u = 1 - Math.pow(1 - terbang.t, 3), a = terbang.a; cam.x = a.x + (terbang.x - a.x) * u; cam.y = a.y + (terbang.y - a.y) * u; cam.z = a.z + (terbang.z - a.z) * u; L.kunciKam(); sentuh = t; if (terbang.t >= 1) terbang = null; }
   if (luncur) { cam.x -= luncur[0] * dt * 1000 / cam.z; cam.y -= luncur[1] * dt * 1000 / cam.z; L.kunciKam(); const f = Math.exp(-dt * 5); luncur = [luncur[0] * f, luncur[1] * f]; sentuh = t; if (Math.hypot(...luncur) < .02) luncur = null; }
   if (t - hudT > 250) { hudT = t; acara(); hud(); } if (t - simpanT > 10000) { simpanT = t; simpan(); }
@@ -139,8 +205,8 @@ addEventListener('pagehide', simpan); addEventListener('resize', () => { if (S) 
   try { mini.g = new Image(); mini.g.src = 'gambar/mini.webp?v=3'; await L.mula(cv, p => $('muatBar').style.width = p * 100 + '%'); }
   catch (e) { $('muat').innerHTML = '<h1>Prosperia</h1><p>Gambar tak dapat dimuat. Semak internet, lepas tu buka semula.</p>'; return; }
   const r = muatSimpanan(); S = M.S; if (tet.jimat) L.jimat = true; L.saiz(); laju(S.laju ?? 1); semuaIkon(document); hud(); $('muat').classList.add('siap'); setTimeout(() => $('muat').remove(), 600); mulaG();
-  if (r == 'baru') aluan(); else if (r == 'sandaran') toast('Simpanan terakhir rosak, sandaran dibuka'); else if (r == 'rosak') toast('Simpanan lama tak dapat dibuka. Salinannya masih disimpan.');
-  if ('serviceWorker' in navigator && location.protocol == 'https:' || location.hostname == 'localhost') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => { });
+  pertama = r == 'baru'; menuUtama(); if (r == 'sandaran') toast('Simpanan terakhir rosak, sandaran dibuka'); else if (r == 'rosak') toast('Simpanan lama tak dapat dibuka. Salinannya masih disimpan.');
+  if ('serviceWorker' in navigator && window.isSecureContext) daftar().catch(() => {});
 })();
 window.__p = { M, L, ui, ukur, get S() { return S; }, set S(v) { S = v; }, simpan, muatSimpanan, buka: s => { const o = M.muat(s); S = M.S; ui.kotor = true; mkey = ''; return o; }, get alat() { return alat; }, bukaP, mulaLetak };
 })();

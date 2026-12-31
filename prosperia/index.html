@@ -14,7 +14,7 @@
 <link rel="icon" sizes="32x32" type="image/png" href="../ikon-32.png?v=4">
 <link rel="icon" sizes="192x192" type="image/png" href="../ikon-192.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" type="image/png" href="../ikon-180.png?v=4">
-<link rel="stylesheet" href="gaya.css?v=3">
+<link rel="stylesheet" href="gaya.css?v=6">
 </head>
 <body>
 <canvas id="cv" aria-label="Peta Teluk Bayu"></canvas>
@@ -31,7 +31,7 @@
   <div class="laju" id="laju" role="group" aria-label="Kelajuan">
     <button data-l="0" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><button data-l="1">1×</button><button data-l="2">2×</button><button data-l="5">5×</button>
   </div>
-  <button class="gear" id="bMenu" aria-label="Tetapan"><svg viewBox="0 0 24 24"><path d="M4 6h16v2.200H4zM4 10.900h16v2.200H4zM4 15.800h16V18H4z"/></svg></button>
+  <button class="gear" id="bMenu" aria-label="Menu utama"><svg viewBox="0 0 24 24"><path d="M4 6h16v2.200H4zM4 10.900h16v2.200H4zM4 15.800h16V18H4z"/></svg></button>
 </div>
 
 <nav class="bar" id="bar">
@@ -45,7 +45,17 @@
 <aside class="panel" id="panel" aria-hidden="true"><header><h2 id="pT"></h2><button id="pX" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="isi" id="pI"></div></aside>
 <section class="letak" id="letak" aria-live="polite"></section>
 <div class="toast" id="toast" role="status"></div>
+<dialog id="utama" aria-labelledby="tajukGame">
+  <div class="lambang"><img src="../ikon-192.png?v=4" alt="" width="92" height="92"><div><h1 id="tajukGame">Prosperia</h1><p id="ringkas"></p></div></div>
+  <div class="pilihan">
+    <button id="sambung" class="btn u">Sambung permainan</button>
+    <button id="baru" class="btn">Permainan baharu</button>
+    <button id="tetap" class="btn">Tetapan</button>
+    <button id="ajar" class="btn">Cara main</button>
+    <button id="kemas"><span id="versi"></span><b id="hasilVer" aria-live="polite">Semak kemas kini ↻</b></button>
+  </div>
+</dialog>
 <dialog id="dlg"></dialog>
-<script src="peta.js?v=3"></script><script src="data.js?v=3"></script><script src="sim.js?v=3"></script><script src="gambar/atlas.js?v=3"></script><script src="lukis.js?v=5"></script><script src="utama.js?v=3"></script>
+<script src="peta.js?v=3"></script><script src="data.js?v=3"></script><script src="sim.js?v=3"></script><script src="gambar/atlas.js?v=3"></script><script src="lukis.js?v=5"></script><script src="utama.js?v=6"></script>
 </body>
 </html>

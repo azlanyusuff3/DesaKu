@@ -1,7 +1,7 @@
-/* Prosperia. Naikkan VERSI setiap kali fail berubah; gambar dan skrip ber-?v= dibaca dari cache dulu.
+/* Prosperia. Selaraskan VERSI dengan versiMain dalam utama.js setiap keluaran; gambar dan skrip ber-?v= dibaca dari cache dulu.
    Cache app lain pada domain yang sama tak disentuh. Data localStorage langsung tak disentuh. */
-const VERSI = 'prosperia-0.2.0-warga11', V = '?v=3', P = 'prosperia/';
-const FAIL = ['./', 'index.html', 'manifest.json', 'ikon-32.png?v=4', 'ikon-180.png?v=4', 'ikon-192.png?v=4', 'ikon-512.png?v=4', P, P + 'gaya.css' + V, P + 'lukis.js?v=5', P + 'gambar/warga.webp?v=1', ...['peta', 'data', 'sim', 'utama', 'gambar/atlas'].map(f => P + f + '.js' + V), ...['atlas_0', 'atlas_1', 'jalan', 'mini'].map(f => P + 'gambar/' + f + '.webp' + V), P + 'fon/marcellus.woff2', P + 'fon/figtree.woff2'];
+const VERSI = 'prosperia-0.3.0', V = '?v=3', P = 'prosperia/';
+const FAIL = ['./', 'index.html', 'manifest.json', 'ikon-32.png?v=4', 'ikon-180.png?v=4', 'ikon-192.png?v=4', 'ikon-512.png?v=4', P, P + 'gaya.css?v=6', P + 'utama.js?v=6', P + 'lukis.js?v=5', P + 'gambar/warga.webp?v=1', ...['peta', 'data', 'sim', 'gambar/atlas'].map(f => P + f + '.js' + V), ...['atlas_0', 'atlas_1', 'jalan', 'mini'].map(f => P + 'gambar/' + f + '.webp' + V), P + 'fon/marcellus.woff2', P + 'fon/figtree.woff2'];
 for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) FAIL.push(`${P}gambar/tanah_${i}_${j}.webp${V}`);
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSI).then(c => c.addAll(FAIL.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil((async () => {
@@ -11,6 +11,7 @@ self.addEventListener('activate', e => { e.waitUntil((async () => {
 })()); });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.origin !== location.origin) return;
+  if (u.pathname === new URL('sw.js', self.registration.scope).pathname) return;
   const simpan = s => { if (s.ok) { const c = s.clone(); caches.open(VERSI).then(k => k.put(r, c)); } return s; };
   if (u.search.startsWith('?v=') || /\.(woff2|png)$/.test(u.pathname)) { e.respondWith(caches.open(VERSI).then(c => c.match(r)).then(m => m || fetch(r).then(simpan))); return; }
   e.respondWith(fetch(r.mode === 'navigate' ? new Request(r.url, { cache: 'no-cache' }) : r).then(simpan).catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match(P) : Response.error()))));
