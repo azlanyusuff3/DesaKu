@@ -1,7 +1,7 @@
 /* Prosperia: paparan isometrik. Tanah, jalan dan hutan dalam dicache; benda lain disusun ikut kedalaman. */
 (function (G) {
 'use strict';
-const P = G.PETA, D = G.DATA, M = G.SIM, N = P.N, K = G.ATLAS_K, A = G.ATLAS, B = D.BANGUNAN, R = P.RANTAU, TR = 1.5, CW = 750, CH = 850, V = '1';
+const P = G.PETA, D = G.DATA, M = G.SIM, N = P.N, K = G.ATLAS_K, A = G.ATLAS, B = D.BANGUNAN, R = P.RANTAU, TR = 1.5, CW = 750, CH = 850, V = '2';
 let cv, c, W = 0, H = 0, dpr = 1, cam = { x: -330, y: 900, z: 1 }, jimat = false; const hal = [], tanah = {}; let gJalan;
 const kx = (x, y) => (x - y) * 32, ky = (x, y) => (x + y) * 16;
 const muatG = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u; });

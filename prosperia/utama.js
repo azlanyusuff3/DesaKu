@@ -136,7 +136,7 @@ addEventListener('pagehide', simpan); addEventListener('resize', () => { if (S) 
 
 (async () => {
   try { Object.assign(tet, JSON.parse(baca(TET)) || {}); } catch (e) { }
-  try { mini.g = new Image(); mini.g.src = 'gambar/mini.webp?v=1'; await L.mula(cv, p => $('muatBar').style.width = p * 100 + '%'); }
+  try { mini.g = new Image(); mini.g.src = 'gambar/mini.webp?v=2'; await L.mula(cv, p => $('muatBar').style.width = p * 100 + '%'); }
   catch (e) { $('muat').innerHTML = '<h1>Prosperia</h1><p>Gambar tak dapat dimuat. Semak internet, lepas tu buka semula.</p>'; return; }
   const r = muatSimpanan(); S = M.S; if (tet.jimat) L.jimat = true; L.saiz(); laju(S.laju ?? 1); semuaIkon(document); hud(); $('muat').classList.add('siap'); setTimeout(() => $('muat').remove(), 600); mulaG();
   if (r == 'baru') aluan(); else if (r == 'sandaran') toast('Simpanan terakhir rosak, sandaran dibuka'); else if (r == 'rosak') toast('Simpanan lama tak dapat dibuka. Salinannya masih disimpan.');

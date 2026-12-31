@@ -49,10 +49,29 @@ Q = lambda f: Image.open(f'{REPO}/kebun/art/{f}.webp').convert('RGBA')
 pokok('kelapa', pekat(Q('kelapa')), 82, .26); bangunan('surau', pekat(Q('surau')), 2, 116); bangunan('warung', pekat(Q('warung')), 2, 114); bangunan('sekolah', pekat(Q('sekolah')), 3, 176)
 # 2b. lukisan ChatGPT yang diluluskan: spesifikasi dalam art/guides/<id>.json, gambar dalam art/sumber/. Menindih model sementara.
 for f in sorted(glob.glob(D + '/../art/guides/*.json')):
-    g = json.load(open(f)); src = f'{A}/{g["fail"]}'
+    g = json.load(open(f))
+    if g.get('helaian'): continue
+    src = f'{A}/{g["fail"]}'
     if not os.path.exists(src): continue
     im = kunci(Image.open(src)); assert im.size == (g['lebar'], g['tinggi']), f'{src}: saiz {im.size}'; r = K / g['px_seunit']; w, h = round(im.width * r), round(im.height * r); im = tajam(prakali(im, w, h), 30); ax, ay = g['pusat'][0] * r, g['pusat'][1] * r; hw = g['petak'] * 32 * K * .84
     F[g['sprite']] = potong(bayang(im, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60); print('dipasang', g['id'])
+# 2c. helaian ramai aset: setiap objek diselaraskan ikut kotak panduan (lebar, tengah, tapak), jadi lukisan yang lari sikit masih jatuh betul
+for f in sorted(glob.glob(D + '/../art/guides/*.json')):
+    g = json.load(open(f)); src = f'{A}/{g["id"]}.png'
+    if not g.get('helaian') or not os.path.exists(src): continue
+    im = Image.open(src).convert('RGB'); im = kunci(im if im.size == (1536, 1024) else im.resize((1536, 1024), Image.LANCZOS)); n = 0
+    for c in g['sel']:
+        nama = c['sprite']
+        if nama not in F: continue   # belum dipakai dalam game
+        x, y, w, h = c['sel']; q = im.crop((x, y, x + w, y + h)); bb = q.getchannel('A').point(lambda v: 255 * (v > 90)).getbbox()
+        if not bb: print('KOSONG', nama); continue
+        q = q.crop(bb)
+        if g['ikon']: lama = F[nama][0]; z = min(300 / q.width, 230 / q.height); F[nama] = (tajam(prakali(q, round(q.width * z), round(q.height * z)), 30), F[nama][1], F[nama][2]); n += 1; continue
+        e = c['kotak']; r = K / c['px_seunit']; z = (e[2] - e[0]) / q.width * r; q = tajam(prakali(q, round(q.width * z), round(q.height * z)), 30); ax = q.width / 2 - ((e[0] + e[2]) / 2 - c['pusat'][0]) * r; ay = q.height - (e[3] - c['pusat'][1]) * r
+        if nama[:5] in ('sawah', 'jeti'): F[nama] = potong(q, ax, ay)
+        else: hw = c['petak'] * 32 * K * .84; F[nama] = potong(bayang(q, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60)
+        n += 1
+    print('dipasang', g['id'], n)
 # 3. penduduk berjalan dari kebun: baris 0 hadap depan, 1 hadap belakang; 5 bingkai
 for o in ['abu', 'aina', 'lelaki', 'perempuan', 'senah']:
     im = Q('jalan_' + o)

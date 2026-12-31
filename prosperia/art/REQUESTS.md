@@ -3,11 +3,38 @@
 Only Claude changes a status here. ChatGPT draws a request only when its status is exactly `APPROVED_FOR_CHATGPT`.
 Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_NEEDED`.
 
-| ID | Asset | Status |
+| ID | File to save in `prosperia/art/sumber/` | Status |
 | --- | --- | --- |
-| PRS-001 | `pondok_0`, nipah hut (starter home) | **APPROVED_FOR_CHATGPT** (pilot, the only one) |
+| PRS-001 | `pondok_0.png` | INTEGRATED (2026-12-31, commit e180178) |
+| PRS-002 | `H1_kampung.png` | **APPROVED_FOR_CHATGPT** |
+| PRS-003 | `H2_besar.png` | **APPROVED_FOR_CHATGPT** |
+| PRS-004 | `H3_ikon.png` | **APPROVED_FOR_CHATGPT** |
+| PRS-005 | `H4_industri.png` | **APPROVED_FOR_CHATGPT** |
+| PRS-006 | `H5_menara.png` | **APPROVED_FOR_CHATGPT** |
+| PRS-007 | `H6_metropolis.png` | **APPROVED_FOR_CHATGPT** |
 
-Nothing else is approved. Do not draw piers, mills, boats, carts, bridges, trees or later city buildings yet.
+The pilot worked in the game, so these six sheets (54 assets) are approved together. Draw them in this order without waiting for approval between sheets, and commit each one as soon as it is done. PRS-002 to PRS-004 replace artwork that is in the game today. PRS-005 to PRS-007 are for the next two city stages.
+
+## Rules for all six sheets
+
+- PNG, 1536 x 1024. Paint over `prosperia/art/guides/<file name>_guide.png`. Order is left to right, then top to bottom.
+- Each asset stays inside its own cell, at the guide's position, width and height, with clean background all round. Claude's packer corrects small shifts, but not objects that cross into another cell.
+- True 2:1 isometric, no perspective. Light from the upper left, right-hand walls darker. Same painter as `pekan.png` and `pondok_0.png`.
+- Background is flat #FF00FF everywhere, including gaps and see-through parts. White diamonds are guide marks and must not remain. No cast shadow, glow, people, animals, text, logos or flags. No magenta, pink or purple objects.
+- Grey blocks show mass only: replace them with real architecture. Walls must meet the roof cleanly, with no stepped gaps.
+
+| Sheet | Grid | Cells in order |
+| --- | --- | --- |
+| `H1_kampung` | 4 x 2 | second nipah hut (blue shutters, ridge turned the other way); rice mill; sawmill; logging camp; stone quarry; food stall; small village surau; village clinic (red crescent) |
+| `H2_besar` | 3 x 2 | trading pier with shed and wooden crane; two-storey school; paddy just planted; paddy young green; paddy tall green; paddy ripe gold |
+| `H3_ikon` | 6 x 4 | fish crate; unhusked rice sacks; white rice sacks; logs; planks; stone; gold coins; hammer with planks; map with pin; balance scale; cotton; cloth rolls; folded clothes; rubber sheets; tyre; iron ore; steel bars; oil barrel; fuel can; circuit board; small car; vegetables; bread; two villagers' heads |
+| `H4_industri` | 3 x 2 | textile mill; steelworks; rubber and tyre factory; electronics factory; container yard with gantry crane; hospital (red crescent) |
+| `H5_menara` | 4 x 1 | low-cost flats; condominium; office tower; landmark glass skyscraper with spire |
+| `H6_metropolis` | 3 x 2 | shopping mall; elevated MRT station; seafront hotel; university; solar farm; city park with fountain |
+
+Carts, boats and ships stay as code-rendered 3D because they need many matching directions. Do not draw them.
+
+Claude checks every sheet with `python3 prosperia/alat/helaian.py --semak` and installs it with `python3 prosperia/alat/pek.py`.
 
 ---
 

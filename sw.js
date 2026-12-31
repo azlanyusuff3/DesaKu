@@ -1,6 +1,6 @@
 /* Prosperia. Naikkan VERSI setiap kali fail berubah; gambar dan skrip ber-?v= dibaca dari cache dulu.
    Cache app lain pada domain yang sama tak disentuh. Data localStorage langsung tak disentuh. */
-const VERSI = 'prosperia-0.1.0', V = '?v=1', P = 'prosperia/';
+const VERSI = 'prosperia-0.1.1', V = '?v=2', P = 'prosperia/';
 const FAIL = ['./', 'index.html', 'manifest.json', 'ikon-192.png', 'ikon-512.png', P, P + 'gaya.css' + V, ...['peta', 'data', 'sim', 'lukis', 'utama', 'gambar/atlas'].map(f => P + f + '.js' + V), ...['atlas_0', 'atlas_1', 'jalan', 'mini'].map(f => P + 'gambar/' + f + '.webp' + V), P + 'fon/marcellus.woff2', P + 'fon/figtree.woff2'];
 for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) FAIL.push(`${P}gambar/tanah_${i}_${j}.webp${V}`);
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSI).then(c => c.addAll(FAIL.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });

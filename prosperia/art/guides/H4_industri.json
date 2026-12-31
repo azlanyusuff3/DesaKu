@@ -1,0 +1,134 @@
+{
+"id": "H4_industri",
+"helaian": 1,
+"nanti": 1,
+"ikon": 0,
+"sel": [
+{
+"sprite": "kilangkain",
+"sel": [
+0,
+0,
+512,
+512
+],
+"kotak": [
+102,
+113,
+433,
+445
+],
+"pusat": [
+256,
+372
+],
+"petak": 3,
+"px_seunit": 2.4
+},
+{
+"sprite": "kilangkeluli",
+"sel": [
+512,
+0,
+512,
+512
+],
+"kotak": [
+94,
+113,
+429,
+453
+],
+"pusat": [
+256,
+372
+],
+"petak": 3,
+"px_seunit": 2.4
+},
+{
+"sprite": "kilanggetah",
+"sel": [
+1024,
+0,
+512,
+512
+],
+"kotak": [
+87,
+170,
+433,
+434
+],
+"pusat": [
+256,
+372
+],
+"petak": 3,
+"px_seunit": 2.4
+},
+{
+"sprite": "kilangelektronik",
+"sel": [
+0,
+512,
+512,
+512
+],
+"kotak": [
+90,
+148,
+437,
+453
+],
+"pusat": [
+256,
+372
+],
+"petak": 3,
+"px_seunit": 2.4
+},
+{
+"sprite": "limbungkontena",
+"sel": [
+512,
+512,
+512,
+512
+],
+"kotak": [
+87,
+147,
+441,
+461
+],
+"pusat": [
+256,
+372
+],
+"petak": 3,
+"px_seunit": 2.4
+},
+{
+"sprite": "hospital",
+"sel": [
+1024,
+512,
+512,
+512
+],
+"kotak": [
+87,
+76,
+425,
+419
+],
+"pusat": [
+256,
+372
+],
+"petak": 3,
+"px_seunit": 2.4
+}
+]
+}
