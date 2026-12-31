@@ -5,7 +5,7 @@ const P = G.PETA, D = G.DATA, M = G.SIM, N = P.N, K = G.ATLAS_K, A = G.ATLAS, B 
 let cv, c, W = 0, H = 0, dpr = 1, cam = { x: -330, y: 900, z: 1 }, jimat = false; const hal = [], tanah = {}; let gJalan;
 const kx = (x, y) => (x - y) * 32, ky = (x, y) => (x + y) * 16;
 const muatG = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u; });
-async function mula(canvas, maju) { cv = canvas; c = cv.getContext('2d', { alpha: false }); const L = []; for (let i = 0; i < G.ATLAS_N; i++) L.push(muatG(`gambar/atlas_${i}.webp?v=${V}`).then(g => hal[i] = g)); L.push(muatG('gambar/jalan.webp?v=' + V).then(g => gJalan = g)); for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) L.push(muatG(`gambar/tanah_${i}_${j}.webp?v=${V}`).then(g => tanah[i + '_' + j] = g)); L.push(muatG('gambar/warga.webp?v=1').then(g => pasangWarga(g))); L.push(muatG('gambar/pokok.webp?v=1').then(pasangRimba)); let n = 0; for (const p of L) p.then(() => maju(++n / L.length)); await Promise.all(L); siapOrang(); siapLuar(); saiz(); }
+async function mula(canvas, maju) { cv = canvas; c = cv.getContext('2d', { alpha: false }); const L = []; for (let i = 0; i < G.ATLAS_N; i++) L.push(muatG(`gambar/atlas_${i}.webp?v=${V}`).then(g => hal[i] = g)); L.push(muatG('gambar/jalan.webp?v=' + V).then(g => gJalan = g)); for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) L.push(muatG(`gambar/tanah_${i}_${j}.webp?v=${V}`).then(g => tanah[i + '_' + j] = g)); L.push(muatG('gambar/warga.webp?v=1').then(g => pasangWarga(g))); L.push(muatG('gambar/pokok.webp?v=1').then(pasangRimba)); L.push(muatG("gambar/kediaman.webp?v=1").then(pasangRumah)); let n = 0; for (const p of L) p.then(() => maju(++n / L.length)); await Promise.all(L); siapOrang(); siapLuar(); saiz(); }
 function saiz() { W = innerWidth; H = innerHeight; dpr = Math.min(G.devicePixelRatio || 1, jimat ? 1.5 : 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); kunciKam(); gc = null; }
 const zmin = () => Math.max(W / (R.x1 - R.x0 - 40), H / (R.y1 - R.y0 - 40), Math.min(W, H) < 500 ? .42 : .5);
 function kunciKam() { cam.z = Math.max(zmin(), Math.min(2.4, cam.z)); const w = W / 2 / cam.z, h = H / 2 / cam.z; cam.x = Math.max(R.x0 + w, Math.min(R.x1 - w, cam.x)); cam.y = Math.max(R.y0 + h, Math.min(R.y1 - h, cam.y)); }
@@ -41,7 +41,23 @@ function rupaPokok(x,y,p) {
 }
 function pokokItem(x, y, p) { const r = P.h2(x * 3 + 1, y * 7 + 2), q = P.h2(x * 11 + 5, y * 5 + 9); return p == 9 ? item('batu_' + (r * 3 | 0), x + .5, y + .5, .85 + q * .4) : item(rupaPokok(x,y,p), x + .5 + (r - .5) * .4, y + .5 + (q - .5) * .4, .84 + r * .34); }
 function siapLuar() { luar = []; for (let y = -30; y < 95; y++) for (let x = -30; x < 95; x++) { if (M.dalam(x, y)) continue; const X = kx(x, y), Y = ky(x, y); if (X < R.x0 - 60 || X > R.x1 + 60 || Y < R.y0 - 40 || Y > R.y1 + 90) continue; const p = P.pokokDi(x, y, P.jenis(x, y)); if (p) luar.push(pokokItem(x, y, p)); } }
-const spr = b => b.k == 'rumah' ? (b.lv == 0 ? 'pondok_' + (b.rp || 0) : b.lv == 1 ? 'rumah' : 'rukedai') : b.k == 'sawah' ? 'sawah_' + (b.jln ? Math.min(3, b.u * 4 | 0) : (b.o.padi || 0) > 4 ? 3 : 0) : b.k;
+// Enam pilihan tambahan bagi setiap tahap. ID bangunan stabil apabila dipindah.
+const rekaRumah = [['pondok_0','pondok_1'],['rumah'],['rukedai']].map((asal,lv)=>
+  asal.concat(Array.from({length:6},(_,i)=>'kediaman_'+(6*lv+i))));
+function pasangRumah(g) {
+  const page = G.ATLAS_N + 2;
+  hal[page] = g;
+  for(let i=0;i<18;i++){
+    const lv=Math.floor(i/6), h=[230,269,306][lv], w=[242,282,270][lv];
+    A['kediaman_'+i]=[page,300*(i%3)+(300-w)/2,320*Math.floor(i/3)+314-h,w,h,-w/(2*K),-(h-w/5)/K];
+  }
+}
+function reka(b) {
+  const pilihan=rekaRumah[b.lv], jumlah=pilihan.length;
+  const indeks=Number.isInteger(b.reka) && b.reka>=0 ? b.reka%jumlah : ((b.id||0)*3+b.lv)%jumlah;
+  return {indeks,jumlah,nama:pilihan[indeks]};
+}
+const spr = b => b.k == 'rumah' ? reka(b).nama : b.k == 'sawah' ? 'sawah_' + (b.jln ? Math.min(3, b.u * 4 | 0) : (b.o.padi || 0) > 4 ? 3 : 0) : b.k;
 function susun() { const S = M.S, pk = M.pokok, sibuk = new Uint8Array(N * N); vjS = M.vj; statik = []; dalamHutan = luar.slice(); const tanda = i => { const x = i % N, y = i / N | 0; for (let b = Math.max(0, y - 4); b <= Math.min(N - 1, y + 4); b++) for (let a = Math.max(0, x - 4); a <= Math.min(N - 1, x + 4); a++) sibuk[b * N + a] = 1; };
   for (const i of S.jl) tanda(i); for (const b of S.b) for (const i of M.petak(b)) tanda(i);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, p = pk[i]; if (p) (sibuk[i] || M.T[i] == P.PASIR && y > 36 ? statik : dalamHutan).push(pokokItem(x, y, p)); }
@@ -188,5 +204,5 @@ function tandaan(X, Y, k, j) { c.fillStyle = 'rgba(20,14,6,.35)'; c.beginPath();
 function camar() { c.lineWidth = 1.7; for (let k = 0; k < 5; k++) { const a = masa * .11 + k * 1.31, X = -620 + Math.cos(a) * (260 + k * 46), Y = 940 + Math.sin(a) * 120 + k * 12, s = 5.5, f = Math.sin(masa * 7 + k * 2) * (Math.sin(masa * .7 + k) > -.2 ? 3 : .6); c.fillStyle = 'rgba(8,36,46,.16)'; c.beginPath(); c.ellipse(X + 26, Y + 78, 4, 1.6, 0, 0, 7); c.fill(); c.strokeStyle = '#fbf8ee'; c.beginPath(); c.moveTo(X - s, Y - f); c.quadraticCurveTo(X - s * .4, Y - 2 - f * .4, X, Y); c.quadraticCurveTo(X + s * .4, Y - 2 - f * .4, X + s, Y - f); c.stroke(); } }
 // bangunan di bawah jari, termasuk badan yang tinggi
 function pilihDi(px, py) { const [X, Y] = keDunia(px, py), kp = posKapal(); if (kp) { const a = X - kx(kp.x, kp.y), b = Y - ky(kp.x, kp.y); if (Math.abs(a) < 46 && b < 14 && b > -80) return { kapal: 1 }; } for (let h = 96; h >= 0; h -= 6) { const x = Math.floor((X / 32 + (Y + h) / 16) / 2), y = Math.floor(((Y + h) / 16 - X / 32) / 2); if (!M.dalam(x, y)) continue; const id = M.isi[M.idx(x, y)]; if (!id) continue; const b = M.dgn(id), s = B[b.k].s, a = A[spr(b)], t = -a[6] - s * 8; if (h <= Math.max(0, t)) return { b }; } return null; }
-G.LUKIS = { mula, saiz, lukis, hidup, cam, kunciKam, keDunia, keGrid, keSkrin, pilihDi, posKapal, spr, kx, ky, cap, set jimat(v) { jimat = v; saiz(); }, get jimat() { return jimat; }, terapung: (x, y, s, w) => teks.push({ X: kx(x, y), Y: ky(x, y), s, w, t: performance.now() }), adaTeks: () => teks.length > 0, hal, get statik() { return statik; } };
+G.LUKIS = { reka, mula, saiz, lukis, hidup, cam, kunciKam, keDunia, keGrid, keSkrin, pilihDi, posKapal, spr, kx, ky, cap, set jimat(v) { jimat = v; saiz(); }, get jimat() { return jimat; }, terapung: (x, y, s, w) => teks.push({ X: kx(x, y), Y: ky(x, y), s, w, t: performance.now() }), adaTeks: () => teks.length > 0, hal, get statik() { return statik; } };
 })(self);
