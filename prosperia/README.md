@@ -7,6 +7,7 @@ Game bina bandar, pengeluaran dan dagang isometrik. Reka bentuk penuh dalam `../
 | `data.js` | Semua nombor: barang, bangunan, rumah, tahap, harga |
 | `peta.js` | Bentuk Teluk Bayu. Tukar di sini kena jalankan `alat/tanah.py` semula |
 | `sim.js` | Simulasi tanpa DOM: jalan, kereta muatan, penduduk, kapal, misi, simpanan |
+| `sembang.js` | Group chat penduduk: watak, ayat, soalan, janji. Tambah topik baru dalam senarai `T`. Suka hati dikira oleh `suasana()` dalam `sim.js` |
 | `lukis.js` | Kamera dan lukisan. Tanah, jalan dan hutan dalam dicache; yang bergerak disusun ikut kedalaman |
 | `utama.js`, `index.html`, `gaya.css` | Gelung, sentuhan, panel, bunyi |
 | `gambar/` | Hasil alat, jangan sunting terus |
@@ -17,7 +18,7 @@ Simpanan: `prosperia_v1`, sandaran `prosperia_v1_sandaran`, tetapan `prosperia_t
 Lepas ubah apa-apa: naikkan `VERSI` dan `V` dalam `../sw.js`, dan `?v=` yang sama dalam `index.html` serta `V` dalam `lukis.js`.
 
 ## Uji
-`node prosperia/uji/sim.test.js` dan `python3 prosperia/uji/main.py /tmp/gambar`
+`node prosperia/uji/sim.test.js`, `node prosperia/uji/sembang.test.js` dan `python3 prosperia/uji/main.py /tmp/gambar`
 
 ## Jana gambar
 ```
