@@ -1,9 +1,17 @@
-const VERSION = 'desaku-0.17.0';
-const FILES = ['./', 'index.html', 'manifest.json', 'icon.svg', 
-  'kebun/', 'kebun/index.html', 'kebun/kebun.css', 'kebun/data.js', 'kebun/sembang.js', 'kebun/ikon.js', 'kebun/lukis.js', 'kebun/kebun.js', 'kebun/art/air.webp?v=2', 'kebun/art/ayam.webp?v=2', 'kebun/art/buluh.webp?v=2', 'kebun/art/durian.webp?v=2', 'kebun/art/hutan_alat.webp?v=2', 'kebun/art/ikan.webp?v=2', 'kebun/art/jalan_abu.webp?v=4', 'kebun/art/jalan_aina.webp?v=4', 'kebun/art/jalan_lelaki.webp?v=4', 'kebun/art/jalan_perempuan.webp?v=4', 'kebun/art/jalan_senah.webp?v=4', 'kebun/art/kedai.webp?v=2', 'kebun/art/kelapa.webp?v=2', 'kebun/art/masakan.webp?v=2', 'kebun/art/muka_abu_0.webp?v=2', 'kebun/art/muka_abu_1.webp?v=2', 'kebun/art/muka_abu_2.webp?v=2', 'kebun/art/muka_aina_0.webp?v=2', 'kebun/art/muka_aina_1.webp?v=2', 'kebun/art/muka_aina_2.webp?v=2', 'kebun/art/muka_senah_0.webp?v=2', 'kebun/art/muka_senah_1.webp?v=2', 'kebun/art/muka_senah_2.webp?v=2', 'kebun/art/pasar.webp?v=2', 'kebun/art/pisang.webp?v=2', 'kebun/art/reban.webp?v=2', 'kebun/art/rimbun.webp?v=2', 'kebun/art/rumah_0.webp?v=2', 'kebun/art/rumah_1.webp?v=2', 'kebun/art/rumah_2.webp?v=2', 'kebun/art/rumah_abu.webp?v=2', 'kebun/art/rumah_aina.webp?v=2', 'kebun/art/rumah_senah.webp?v=2', 'kebun/art/sekolah.webp?v=2', 'kebun/art/semak.webp?v=2', 'kebun/art/surau.webp?v=2', 'kebun/art/tanah.webp?v=2', 'kebun/art/tanaman.webp?v=2', 'kebun/art/ternak.webp?v=2', 'kebun/art/warung.webp?v=2'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))); self.clients.claim(); });
+/* Prosperia. Naikkan VERSI setiap kali fail berubah; gambar dan skrip ber-?v= dibaca dari cache dulu.
+   Cache app lain pada domain yang sama tak disentuh. Data localStorage langsung tak disentuh. */
+const VERSI = 'prosperia-0.1.0', V = '?v=1', P = 'prosperia/';
+const FAIL = ['./', 'index.html', 'manifest.json', 'ikon-192.png', 'ikon-512.png', P, P + 'gaya.css' + V, ...['peta', 'data', 'sim', 'lukis', 'utama', 'gambar/atlas'].map(f => P + f + '.js' + V), ...['atlas_0', 'atlas_1', 'jalan', 'mini'].map(f => P + 'gambar/' + f + '.webp' + V), P + 'fon/marcellus.woff2', P + 'fon/figtree.woff2'];
+for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) FAIL.push(`${P}gambar/tanah_${i}_${j}.webp${V}`);
+self.addEventListener('install', e => { e.waitUntil(caches.open(VERSI).then(c => c.addAll(FAIL.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil((async () => {
+  const ks = await caches.keys(), lama = ks.some(k => k.startsWith('desaku-')); await Promise.all(ks.filter(k => /^(desaku|prosperia)-/.test(k) && k !== VERSI).map(k => caches.delete(k))); await self.clients.claim();
+  // app DesaKu yang dah dipasang: pindahkan sekali sahaja dari Kebun ke Prosperia
+  if (lama) for (const c of await self.clients.matchAll({ type: 'window' })) if (new URL(c.url).pathname.endsWith('/kebun/')) c.navigate(new URL(P, self.registration.scope).href).catch(() => {});   // jangan await: laman baru tunggu SW ni siap aktif dulu
+})()); });
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(VERSION).then(ca => ca.put(e.request, c)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+  const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.origin !== location.origin) return;
+  const simpan = s => { if (s.ok) { const c = s.clone(); caches.open(VERSI).then(k => k.put(r, c)); } return s; };
+  if (u.search.startsWith('?v=') || /\.(woff2|png)$/.test(u.pathname)) { e.respondWith(caches.open(VERSI).then(c => c.match(r)).then(m => m || fetch(r).then(simpan))); return; }
+  e.respondWith(fetch(r.mode === 'navigate' ? new Request(r.url, { cache: 'no-cache' }) : r).then(simpan).catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match(P) : Response.error()))));
 });

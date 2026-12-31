@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#23201c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prosperia">
+<meta name="description" content="Bina kampung nelayan jadi bandar pelabuhan. Hasilkan, dagang dan kembangkan Teluk Bayu.">
+<title>Prosperia</title>
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../ikon-192.png">
+<link rel="apple-touch-icon" href="../ikon-192.png">
+<link rel="stylesheet" href="gaya.css?v=1">
+</head>
+<body>
+<canvas id="cv" aria-label="Peta Teluk Bayu"></canvas>
+<div id="muat"><h1>Prosperia</h1><p>Teluk Bayu</p><i><b id="muatBar"></b></i></div>
+
+<header class="nama"><h1>Prosperia</h1><p id="hTahap">Teluk Bayu</p></header>
+<section class="misi" id="misi" aria-live="polite"></section>
+
+<div class="stat">
+  <div class="cip"><canvas class="ik" data-ik="ikon_duit"></canvas><span><small>RM</small><b id="hWang">0</b></span></div>
+  <div class="cip"><svg class="ik" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.6"/><circle cx="16.4" cy="9" r="2.9"/><path d="M1.8 20c0-4 2.9-6.6 6.7-6.6s6.7 2.6 6.7 6.6zM16.6 20h5.7c0-3.5-2.3-6-5.6-6-.8 0-1.5.1-2.1.4 1.3 1.4 2 3.3 2 5.6z"/></svg><span><small>Penduduk</small><b id="hPop">0</b></span></div>
+  <div class="cip"><canvas class="ik" data-ik="ikon_papan"></canvas><span><small>Papan</small><b id="hPapan">0</b></span></div>
+  <div class="cip"><canvas class="ik" data-ik="ikon_beras"></canvas><span><small>Beras</small><b id="hBeras">0</b></span></div>
+  <div class="laju" id="laju" role="group" aria-label="Kelajuan">
+    <button data-l="0" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><button data-l="1">1×</button><button data-l="2">2×</button><button data-l="5">5×</button>
+  </div>
+  <button class="gear" id="bMenu" aria-label="Tetapan"><svg viewBox="0 0 24 24"><path d="M4 6h16v2.200H4zM4 10.900h16v2.200H4zM4 15.800h16V18H4z"/></svg></button>
+</div>
+
+<nav class="bar" id="bar">
+  <button data-p="bina"><canvas data-ik="ikon_bina"></canvas>Bina</button>
+  <button data-p="hasil"><canvas data-ik="ikon_padi"></canvas>Hasil</button>
+  <button data-p="dagang"><canvas data-ik="ikon_dagang"></canvas>Dagang</button>
+  <button data-p="kapal"><canvas data-ik="kapal_0"></canvas>Kapal</button>
+  <button data-p="peta"><canvas data-ik="ikon_peta"></canvas>Peta</button>
+</nav>
+
+<aside class="panel" id="panel" aria-hidden="true"><header><h2 id="pT"></h2><button id="pX" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="isi" id="pI"></div></aside>
+<section class="letak" id="letak" aria-live="polite"></section>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+<script src="peta.js?v=1"></script><script src="data.js?v=1"></script><script src="sim.js?v=1"></script><script src="gambar/atlas.js?v=1"></script><script src="lukis.js?v=1"></script><script src="utama.js?v=1"></script>
+</body>
+</html>

@@ -1,6 +1,14 @@
+# Prosperia
+
+Game utama di alamat ini ialah **Prosperia** (`prosperia/`): bina kampung nelayan Teluk Bayu jadi bandar pelabuhan. Reka bentuk dalam `PROSPERIA.md`, cara kerja dalam `prosperia/README.md`.
+
+Dua game lama masih ada dan save lama tak disentuh, cuma tak dipautkan dari game: `kebun/` (DesaKu Kebun) dan `bina.html` (kampung builder asal).
+
+---
+
 # DesaKu 🛖
 
-> Game utama sekarang ialah kebun (`/kebun/`); `index.html` terus buka ke situ. Kampung builder asal disimpan sebagai arkib dalam `bina.html` + `game.js` + `style.css`, tak dipautkan dari game.
+> Arkib. Kampung builder asal disimpan sebagai arkib dalam `bina.html` + `game.js` + `style.css`, tak dipautkan dari game.
 
 Cozy kampung builder (PWA). Bina jalan, rumah, warung, surau, sekolah… penduduk datang, kampung jadi Pekan → Bandar → Bandaraya.
 
