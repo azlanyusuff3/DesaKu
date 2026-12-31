@@ -17,7 +17,12 @@ function kamMula() { cam.z = Math.min(1.15, Math.max(.62, innerWidth / 1000)); c
 /* ---------- bunyi ---------- */
 let AC = null; function nada(f, d = .12, j = 'triangle', v = .07, tunda = 0) { if (!tet.bunyi) return; try { AC ??= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state == 'suspended') AC.resume(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + tunda; o.type = j; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .02); } catch (e) { } }
 const bunyi = { ketik: () => nada(520, .06, 'triangle', .035), bina: () => { nada(150, .14, 'square', .045); nada(210, .12, 'square', .035, .1); }, duit: () => { nada(988, .1); nada(1319, .22, 'triangle', .07, .08); }, tolak: () => nada(170, .16, 'sawtooth', .03), loceng: () => { nada(660, .8, 'sine', .08); nada(1320, .5, 'sine', .03); nada(660, .9, 'sine', .06, .45); }, jaya: () => [523, 659, 784, 1047].forEach((f, i) => nada(f, .3, 'triangle', .07, i * .11)) };
-let tT; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 2800); }
+// Dalam potret, kawalan kelajuan berada di luar kotak .stat.
+function bawahHUD(){
+  return Math.ceil(Math.max(...[document.querySelector('.stat'),document.querySelector('.nama'),$('laju')]
+    .map(el=>el.getBoundingClientRect().bottom)))+12;
+}
+let tT; function toast(m) { const t = $('toast'); t.textContent = m; t.style.top=bawahHUD()+'px'; t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 2800); }
 
 /* ---------- gambar dalam UI ---------- */
 function ikon(k) { const n = k.dataset.ik, a = ATLAS[n]; if (!a) return; const r = k.getBoundingClientRect(), w = (r.width || 44) * 2, h = (r.height || 40) * 2; k.width = w; k.height = h; const s = Math.min(w / a[3], h / a[4]), g = k.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(L.hal[a[0]], a[1], a[2], a[3], a[4], (w - a[3] * s) / 2, (h - a[4] * s) / 2, a[3] * s, a[4] * s); }
@@ -126,7 +131,7 @@ document.addEventListener('change', e => { const d = e.target.dataset; if(e.targ
 document.addEventListener('pointerdown', e => { if (e.target.id == 'mini') { const r = e.target.getBoundingClientRect(), R = PETA.RANTAU; terbang = { x: R.x0 + (e.clientX - r.left) / r.width * (R.x1 - R.x0), y: R.y0 + (e.clientY - r.top) / r.height * (R.y1 - R.y0), z: cam.z, t: 0, a: { x: cam.x, y: cam.y, z: cam.z } }; } });
 let yaF = null; function tanya(t, m, y, f) { const d = $('dlg'); yaF = f; d.innerHTML = `<h2>${esc(t)}</h2><p>${esc(m)}</p><div class="btns"><button class="btn" data-act="tutup">Batal</button><button class="btn m" id="ya">${y}</button></div>`; d.showModal(); $('ya').onclick = () => { d.close(); yaF && yaF(); yaF = null; }; }
 // Versi yang dimuat kekal sama walaupun worker baharu sudah mengambil alih.
-const versiMain = '0.5.0', utama = $('utama');
+const versiMain = '0.5.1', utama = $('utama');
 let pertama = false, sibukVer = false;
 $('versi').textContent = 'Versi ' + versiMain;
 function menuUtama() {
@@ -287,9 +292,10 @@ function letakG(){
   if(!bebas() || t>=gel.tamat || gel.soalan && gel.soalan!==C.kini().tanya)return tutupG();
   if(gel.pasangan && !gel.sisi && t-gel.t>=3500){gel.sisi=1;cakapJalan();isiG();}
   const W=innerWidth,H=innerHeight,w=gelembung.offsetWidth,h=gelembung.offsetHeight;
-  const tepi=$('bar').getBoundingClientRect(), stat=document.querySelector('.stat').getBoundingClientRect();
+  const tepi=$('bar').getBoundingClientRect();
   const m=$('misi').getBoundingClientRect(), ark=$('bSembang').getBoundingClientRect();
-  const atas=stat.bottom+9, bawah=tepi.top-12-h;
+  const mesej=$('toast');
+  const atas=Math.max(bawahHUD(),mesej.classList.contains('on')?mesej.offsetTop+mesej.offsetHeight+10:0), bawah=tepi.top-12-h;
   const muat=(x,y)=>x>=8 && x+w<=W-8 && y>=atas && y<=bawah &&
     [m,ark].every(r=>!r.width || x>r.right+6 || x+w<r.left-6 || y>r.bottom+8 || y+h<r.top-8);
   let x=(W-w)/2,y=atas,p=null;
@@ -302,7 +308,7 @@ function letakG(){
     const a=p[0]-w/2,b=p[1]-h-10;
     if(muat(a,b)){x=a;y=b;}else if(gel.pasangan)return tutupG();else p=null;
   }
-  if(!p && !muat(x,y)){x=Math.min(W-w-12,Math.max(x,m.right+10));if(!muat(x,y)){x=(W-w)/2;y=m.bottom+10;}}
+  if(!p && !muat(x,y)){x=Math.min(W-w-12,Math.max(x,m.right+10));if(!muat(x,y)){x=(W-w)/2;y=Math.max(atas,m.bottom+10);}}
   if(!muat(x,y))return tutupG();
   gelembung.classList.toggle('jauh',!p);
   gelembung.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
