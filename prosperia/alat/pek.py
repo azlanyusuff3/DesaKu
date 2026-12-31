@@ -21,8 +21,15 @@ for n, (px, by) in S.items():
     p[..., 3] = np.where(gelap, np.clip((a - 34) * 1.05, 0, 255), a); im = Image.fromarray(p.clip(0, 255).astype('uint8'), 'RGBA')
     im = tajam(prakali(im, px // 2, px // 2)); F[n] = potong(im, px / 4, px / 2 * by)
 # 2. art berlatar magenta
+def bintik(p):   # magenta terpencil di dalam objek ialah cat, bukan latar: ganti dengan warna sekeliling
+    from scipy import ndimage as nd
+    m = np.minimum(p[..., 0], p[..., 2]) - p[..., 1]; l, n = nd.label(m > 120, np.ones((3, 3))); z = np.bincount(l.ravel()); inti = np.bincount(l.ravel(), (m > 235).ravel(), n + 1)
+    latar = (z > 60) & (inti > z * .55); latar[0] = False; bg = nd.binary_dilation(latar[l], iterations=3); bad = (m > 60) & ~bg
+    if not bad.any(): return p
+    baik = ~bad & ~bg; w = nd.gaussian_filter(baik.astype(np.float32), 2.5) + 1e-4; isi = np.dstack([nd.gaussian_filter(p[..., i] * baik, 2.5) / w for i in range(3)]); kuat = np.clip((m - 60) / 90, 0, 1)[..., None] * bad[..., None]; lum = p.max(2, keepdims=True) / np.maximum(isi.max(2, keepdims=True), 1)
+    return p * (1 - kuat) + isi * np.clip(lum, .75, 1.15) * kuat
 def kunci(im):
-    p = np.asarray(im.convert('RGB')).astype(np.float32); m = np.minimum(p[..., 0], p[..., 2]) - p[..., 1]; M = np.array([252, 2, 250.]); t = np.clip((m - 26) / 210, 0, 1); a = 1 - t
+    p = bintik(np.asarray(im.convert('RGB')).astype(np.float32)); m = np.minimum(p[..., 0], p[..., 2]) - p[..., 1]; M = np.array([252, 2, 250.]); t = np.clip((m - 26) / 210, 0, 1); a = 1 - t
     c = (p - M * t[..., None]) / np.maximum(a[..., None], .04); lb = np.maximum(c[..., 1], np.minimum(c[..., 0], c[..., 2]) - 26); s = np.minimum(c[..., 0], c[..., 2]) - lb
     c[..., 0] -= np.clip(s, 0, 255); c[..., 2] -= np.clip(s, 0, 255); return Image.fromarray(np.dstack([c.clip(0, 255), a * 255 * (a > .06)]).astype('uint8'), 'RGBA')
 def bayang(im, x, y, poli, kuat, kabur):   # im diletak pada (x,y) atas kanvas berbayang
@@ -55,6 +62,7 @@ for f in sorted(glob.glob(D + '/../art/guides/*.json')):
     if not os.path.exists(src): continue
     im = kunci(Image.open(src)); assert im.size == (g['lebar'], g['tinggi']), f'{src}: saiz {im.size}'; r = K / g['px_seunit']; w, h = round(im.width * r), round(im.height * r); im = tajam(prakali(im, w, h), 30); ax, ay = g['pusat'][0] * r, g['pusat'][1] * r; hw = g['petak'] * 32 * K * .84
     F[g['sprite']] = potong(bayang(im, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60); print('dipasang', g['id'])
+BARU = {'klinik', 'ikon_penduduk'}   # nama baru dalam helaian yang game dah guna
 # 2c. helaian ramai aset: setiap objek diselaraskan ikut kotak panduan (lebar, tengah, tapak), jadi lukisan yang lari sikit masih jatuh betul
 for f in sorted(glob.glob(D + '/../art/guides/*.json')):
     g = json.load(open(f)); src = f'{A}/{g["id"]}.png'
@@ -62,11 +70,11 @@ for f in sorted(glob.glob(D + '/../art/guides/*.json')):
     im = Image.open(src).convert('RGB'); im = kunci(im if im.size == (1536, 1024) else im.resize((1536, 1024), Image.LANCZOS)); n = 0
     for c in g['sel']:
         nama = c['sprite']
-        if nama not in F: continue   # belum dipakai dalam game
+        if nama not in F and nama not in BARU: continue   # belum dipakai dalam game
         x, y, w, h = c['sel']; q = im.crop((x, y, x + w, y + h)); bb = q.getchannel('A').point(lambda v: 255 * (v > 90)).getbbox()
         if not bb: print('KOSONG', nama); continue
         q = q.crop(bb)
-        if g['ikon']: lama = F[nama][0]; z = min(300 / q.width, 230 / q.height); F[nama] = (tajam(prakali(q, round(q.width * z), round(q.height * z)), 30), F[nama][1], F[nama][2]); n += 1; continue
+        if g['ikon']: lama = F.get(nama, (0, 0, 0)); z = min(300 / q.width, 230 / q.height); F[nama] = (tajam(prakali(q, round(q.width * z), round(q.height * z)), 30), lama[1], lama[2]); n += 1; continue
         e = c['kotak']; r = K / c['px_seunit']; z = (e[2] - e[0]) / q.width * r; q = tajam(prakali(q, round(q.width * z), round(q.height * z)), 30); ax = q.width / 2 - ((e[0] + e[2]) / 2 - c['pusat'][0]) * r; ay = q.height - (e[3] - c['pusat'][1]) * r
         if nama[:5] in ('sawah', 'jeti'): F[nama] = potong(q, ax, ay)
         else: hw = c['petak'] * 32 * K * .84; F[nama] = potong(bayang(q, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60)

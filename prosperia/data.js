@@ -25,6 +25,7 @@ const BANGUNAN = {
   warung: { nama: 'Warung', s: 2, kos: 800, papan: 6, kerja: 2, kat: 'awam', jejari: 10, d: 'Tempat lepak. Perlu untuk rumah kedai.' },
   surau: { nama: 'Surau', s: 2, kos: 1200, papan: 8, batu: 8, kerja: 1, kat: 'awam', jejari: 12, perlu: { pop: 40 }, d: 'Pusat komuniti untuk rumah sekeliling.' },
   menara: { nama: 'Menara Air', s: 2, kos: 900, papan: 4, batu: 8, kerja: 1, kat: 'awam', jejari: 10, perlu: { tahap: 1 }, d: 'Bekal air bersih. Perlu untuk rumah kedai.' },
+  klinik: { nama: 'Klinik', s: 2, kos: 1500, papan: 10, batu: 10, kerja: 2, kat: 'awam', jejari: 12, perlu: { tahap: 1 }, d: 'Penduduk baru pindah masuk dua kali lebih laju.' },
   sekolah: { nama: 'Sekolah', s: 3, kos: 2200, papan: 14, batu: 12, kerja: 3, kat: 'awam', jejari: 14, perlu: { tahap: 1 }, d: 'Rumah sekeliling bayar cukai lebih 25%.' },
   hujan: { nama: 'Pokok Hujan', s: 1, kos: 40, kat: 'hias', pokok: 1, d: 'Teduhkan jalan dan taman.' },
   kelapa: { nama: 'Pokok Kelapa', s: 1, kos: 40, kat: 'hias', pokok: 8, d: 'Cantik tepi pantai.' },

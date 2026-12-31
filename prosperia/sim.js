@@ -127,7 +127,7 @@ function keperluan(b) { // keperluan rumah untuk naik ke tahap seterusnya
 function rumah(b, dt) { const L = D.RUMAH[b.lv]; b.lap += b.p * D.MAKAN * dt;
   if (b.lap >= 1) { b.lap -= 1; const g1 = S.t - b.mb > S.t - b.mi ? 'beras' : 'ikan', g2 = g1 == 'beras' ? 'ikan' : 'beras'; let ok = 0; for (const g of [g1, g2]) { const q = S.b.find(q => q.k == 'pasar' && (q.s[g] || 0) >= 1 && sambung(b, q)); if (q) { q.s[g]--; S.wang += D.BARANG[g].runcit; S.statistik.makan++; b[g == 'beras' ? 'mb' : 'mi'] = S.t; ok = 1; break; } } b.kny = ok ? Math.min(1, b.kny + .2) : Math.max(0, b.kny - .2); }
   if (b.kny > .2) S.wang += b.p * L.cukai * (b.skl ? 1.25 : 1) * dt / 60; b.tm += dt;
-  if (b.kny >= .5 && b.p < L.muat && b.tm > 5 && kerja.guna >= kerja.ada * .5) { b.p++; b.tm = 0; } else if (b.kny < .15 && b.p > 2 && b.tm > 10) { b.p--; b.tm = 0; } if (b.tm > 30) b.tm = 30; }
+  if (b.kny >= .5 && b.p < L.muat && b.tm > (b.kln ? 2.5 : 5) && kerja.guna >= kerja.ada * .5) { b.p++; b.tm = 0; } else if (b.kny < .15 && b.p > 2 && b.tm > 10) { b.p--; b.tm = 0; } if (b.tm > 30) b.tm = 30; }
 const bolehNaik = b => { const n = D.RUMAH[b.lv + 1]; return !!n && b.sd >= 20 && !b.waris; };
 function naik(b) { const n = D.RUMAH[b.lv + 1]; if (!n) return { ok: false, sebab: 'Dah tahap tertinggi' }; if (b.sd < 20) return { ok: false, sebab: 'Keperluan belum cukup' }; if (S.wang < n.kos) return { ok: false, sebab: 'Duit tak cukup, perlu RM' + n.kos }; for (const g of ['papan', 'batu']) if (jumlah(g) < n[g]) return { ok: false, sebab: D.BARANG[g].nama + ' tak cukup, perlu ' + n[g] }; S.wang -= n.kos; ambilStok('papan', n.papan); ambilStok('batu', n.batu); b.lv++; b.sd = 0; beri('naik', { x: b.x, y: b.y, lv: b.lv }); return { ok: true }; }
 
@@ -168,7 +168,7 @@ const MISI = [
 let kira = 0;
 function langkah() { const dt = D.LANGKAH; S.t += dt; for (const b of S.b) b.k == 'rumah' ? rumah(b, dt) : keluar(b, dt); for (const k of S.k) jalanKereta(k, dt); if (S.k.some(k => k.mati)) S.k = S.k.filter(k => !k.mati); kapal(dt); if (S.sejuk > 0) S.sejuk -= dt;
   if (S.bantu > 0 && (S.bantu -= dt) <= 0) { S.bantu = 0; const b = cari('pasar') || cari('jeti'); if (b) { b.s.beras = (b.s.beras || 0) + 20; if (jumlah('papan') < 10) b.s.papan = (b.s.papan || 0) + 15; beri('bantuan', {}); } }
-  if (Math.round(S.t / dt) % 4 == 0) { kerahan(); for (const b of S.b) if (b.k == 'rumah') { const L = keperluan(b); b.sd = L.length && L.every(q => q.ok) ? Math.min(60, b.sd + 1) : Math.max(0, b.sd - 2); if (Math.round(S.t) % 5 == 0) b.skl = dekat(b, 'sekolah') ? 1 : 0; } else hantar(b); const n = D.TAHAP[S.tahap + 1]; if (n && !n.nanti && pop() >= n.pop && S.jualan >= n.jualan) { S.tahap++; beri('tahap', { n: S.tahap }); } const m = MISI[S.misi]; if (m && m.ok()) { S.misi++; S.wang += m.h; beri('misi', { m }); } } }
+  if (Math.round(S.t / dt) % 4 == 0) { kerahan(); for (const b of S.b) if (b.k == 'rumah') { const L = keperluan(b); b.sd = L.length && L.every(q => q.ok) ? Math.min(60, b.sd + 1) : Math.max(0, b.sd - 2); if (Math.round(S.t) % 5 == 0) { b.skl = dekat(b, 'sekolah') ? 1 : 0; b.kln = dekat(b, 'klinik') ? 1 : 0; } } else hantar(b); const n = D.TAHAP[S.tahap + 1]; if (n && !n.nanti && pop() >= n.pop && S.jualan >= n.jualan) { S.tahap++; beri('tahap', { n: S.tahap }); } const m = MISI[S.misi]; if (m && m.ok()) { S.misi++; S.wang += m.h; beri('misi', { m }); } } }
 let lebih = 0;
 function maju(saat) { lebih += saat; let n = 0; while (lebih >= D.LANGKAH && n < 400) { langkah(); lebih -= D.LANGKAH; n++; } if (n >= 400) lebih = 0; return n; }
 

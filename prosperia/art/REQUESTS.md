@@ -6,14 +6,16 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 | ID | File to save in `prosperia/art/sumber/` | Status |
 | --- | --- | --- |
 | PRS-001 | `pondok_0.png` | INTEGRATED (2026-12-31, commit e180178) |
-| PRS-002 | `H1_kampung.png` | **APPROVED_FOR_CHATGPT** |
-| PRS-003 | `H2_besar.png` | **APPROVED_FOR_CHATGPT** |
-| PRS-004 | `H3_ikon.png` | **APPROVED_FOR_CHATGPT** |
-| PRS-005 | `H4_industri.png` | **APPROVED_FOR_CHATGPT** |
-| PRS-006 | `H5_menara.png` | **APPROVED_FOR_CHATGPT** |
-| PRS-007 | `H6_metropolis.png` | **APPROVED_FOR_CHATGPT** |
+| PRS-002 | `H1_kampung.png` | INTEGRATED (2026-12-31) |
+| PRS-003 | `H2_besar.png` | INTEGRATED (2026-12-31) |
+| PRS-004 | `H3_ikon.png` | INTEGRATED (2026-12-31) |
+| PRS-005 | `H4_industri.png` | RECEIVED, checked and accepted. Waiting for its city stage |
+| PRS-006 | `H5_menara.png` | RECEIVED, checked and accepted. Waiting for its city stage |
+| PRS-007 | `H6_metropolis.png` | RECEIVED, checked and accepted. Waiting for its city stage |
 
-The pilot worked in the game, so these six sheets (54 assets) are approved together. Draw them in this order without waiting for approval between sheets, and commit each one as soon as it is done. PRS-002 to PRS-004 replace artwork that is in the game today. PRS-005 to PRS-007 are for the next two city stages.
+The pilot worked in the game, so these six sheets (54 assets) were approved together. All have arrived; nothing is open for drawing now. Draw them in this order without waiting for approval between sheets, and commit each one as soon as it is done. PRS-002 to PRS-004 replace artwork that is in the game today. PRS-005 to PRS-007 are for the next two city stages.
+
+Known cleanup before use: the red cloth in `ikon_kain` and the roof of `ikon_kereta` contain larger patches of key colour that still turn transparent. Fix them in `pek.py` when those goods enter the game; no redraw needed.
 
 ## Rules for all six sheets
 
@@ -85,8 +87,9 @@ Claude checks every sheet with `python3 prosperia/alat/helaian.py --semak` and i
 | --- | --- |
 | `pekan.png` (from Gempur, branch `gempur-upgrade`) | `rumah`, `rukedai`, `gudang`, `pasar`, `menara`, `nelayan` |
 | `rimba.png` (from Gempur, branch `gempur-upgrade`) | Rain tree, bamboo, banana, mangrove, oil palm, torch ginger, reeds |
-| `kebun/art/` (DesaKu) | `surau`, `warung`, `sekolah`, coconut palm, five villagers |
-| `alat/model.js` (code) | Temporary: huts, pier, rice mill, sawmill, logging camp, quarry, paddy, bridge, carts, sampans, trading ship, rocks, goods and command icons |
+| ChatGPT sheets PRS-001 to PRS-004 | Both huts, rice mill, sawmill, logging camp, quarry, food stall, surau, clinic, pier, school, paddy, goods and command icons |
+| `kebun/art/` (DesaKu) | Coconut palm, five villagers |
+| `alat/model.js` (code) | Bridge, carts, sampans, trading ship, rocks |
 | `alat/tanah.js`, `alat/jalan.py` (code) | Terrain and roads |
 
 The builder sprites in `sprites/` were tested and not used, because each one has its own grass tile baked in and shows a hard diamond edge on the painted terrain.
