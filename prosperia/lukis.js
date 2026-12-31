@@ -183,9 +183,23 @@ function posKereta(k) {
 }
 function posKapal() { const k = M.S.kapal; if (k.f == 'laut') return null; const j = M.cari('jeti'), dx = j ? j.x - 13 : 0, dy = j ? j.y - 39 : 0; const gerakU = Math.min(1, k.u + M.lebih / (k.f == 'masuk' ? 22 : 20)); const u = k.f == 'masuk' ? 3 * (1 - Math.pow(1 - gerakU, 1.7)) : k.f == 'sauh' ? 3 : 3 + 3 * Math.pow(gerakU, 1.6), a = titikKapal(u), b = titikKapal(Math.min(6, u + .03)), g = Math.min(1, Math.max(0, 1 - Math.abs(u - 3) / 3)); return { x: a[0] + dx * g, y: a[1] + dy * g, h: k.f == 'sauh' ? 0 : Math.atan2(b[1] - a[1], b[0] - a[0]), gerak: k.f != 'sauh' }; }
 const arah8 = h => (Math.round(h / (Math.PI / 4)) + 8) % 8;
+function posisiOrang(o) {
+  const i=Math.floor(o.i), a=o.l[i], b=o.l[i+1] ?? a, f=o.i-i;
+  const dx=b%N-a%N, dy=(b/N|0)-(a/N|0);
+  return {a,dx,dy,x:a%N+.5+dx*f+Math.abs(dy)*o.s,y:(a/N|0)+.5+dy*f+Math.abs(dx)*o.s};
+}
+function jumpa(boleh) {
+  const senarai = orang.map(o=>({o,...posisiOrang(o)})).filter(p=>boleh(p.x,p.y));
+  for (let i=0;i<senarai.length;i++) for(const b of senarai.slice(i+1)){
+    const a=senarai[i], dx=kx(a.x,a.y)-kx(b.x,b.y), dy=ky(a.x,a.y)-ky(b.x,b.y);
+    if(Math.abs(dx)<10 || Math.abs(dx)>43 || Math.abs(dy)>14 || a.o.nama===b.o.nama) continue;
+    a.o.bual=dx<0?1:-1; b.o.bual=-a.o.bual;
+    return [a,b];
+  }
+}
 function hidup(dt, sim) { masa += dt; if (!sim) return; const S = M.S; const had = Math.min(jimat ? 6 : 22, Math.ceil(M.pop() / 5));
   if (orang.length < had && Math.random() < .12) { const L = S.b.filter(b => M.pintu(b).length), rm = L.filter(b => b.k == 'rumah'), a = rm[Math.random() * rm.length | 0], b = L[Math.random() * L.length | 0]; if (a && b && a != b) { const l = M.laluan(M.pintu(a), M.pintu(b)); if (l && l.length > 2) orang.push({ ...pilihOrang(l), l, i: 0, v: rnd(.45, .62), s: rnd(.2, .3) * (Math.random() < .5 ? 1 : -1), f: Math.random() * 4 }); } }
-  for (let k = orang.length - 1; k >= 0; k--) { const o = orang[k]; o.i += o.v * dt; o.f += dt * 11 * o.v / o.saiz; if (o.i >= o.l.length - 1 || !M.jalan[o.l[Math.floor(o.i)]]) orang.splice(k, 1); }
+  for (let k = orang.length - 1; k >= 0; k--) { const o = orang[k]; if (o.bual && M.jalan[o.l[Math.floor(o.i)]]) continue; o.i += o.v * dt; o.f += dt * 11 * o.v / o.saiz; if (o.i >= o.l.length - 1 || !M.jalan[o.l[Math.floor(o.i)]]) orang.splice(k, 1); }
   for (const b of S.b) { if (b.k == 'nelayan' && b.w > 0 && !b.rehat) { let s = sampan.get(b.id); if (!s || s.bx != b.x || s.by != b.y) { s = tapakSampan(b); sampan.set(b.id, s); } if (s.ok) s.t += dt / 26; } if (b.jln && b.w && (b.k == 'kilangpadi') && Math.random() < dt * 2.6) asap.push({ X: kx(b.x + 1, b.y + 1) + 40, Y: ky(b.x + 1, b.y + 1) - 79, t: 0, a: rnd(-.3, .3) }); }
   for (const id of sampan.keys()) if (!M.dgn(id)) sampan.delete(id); for (let i = asap.length - 1; i >= 0; i--) if ((asap[i].t += dt) > 4) asap.splice(i, 1); }
 function tapakSampan(b) { const s = { bx: b.x, by: b.y, t: Math.random(), ok: false }; let m = null, bd = 9; for (let y = b.y - 2; y < b.y + 4; y++) for (let x = b.x - 2; x < b.x + 4; x++) if (M.dalam(x, y) && (M.T[M.idx(x, y)] == P.LAUT || M.T[M.idx(x, y)] == P.SUNGAI)) { const d = Math.hypot(x - b.x - .5, y - b.y - .5); if (d < bd) { bd = d; m = [x + .5, y + .5]; } } if (!m) return s; s.ok = true; s.sungai = P.laut(m[0], m[1]) < -.5; if (s.sungai) { const q = m[1] > 30 ? -6 : 6; s.p = [[P.sungaiX(m[1]), m[1]], [P.sungaiX(m[1] + q / 2), m[1] + q / 2], [P.sungaiX(m[1] + q), m[1] + q]]; } else { const r = P.h2(b.x, b.y); s.p = [[m[0], m[1] + .7], [m[0] + 1.5 + r * 2, m[1] + 3.2], [m[0] + 4 + r * 3, m[1] + 4.6 + r * 2]]; } return s; }
@@ -210,7 +224,7 @@ function lukis(ui) {
     din.push({ n: 'kereta_' + (k.n ? k.g : 'kosong') + '_' + arah, X, Y, d: x + y, s: 1,
       l: X - 40, r: X + 40, t: Y - 40, w: Y + 30, putus: k.f == 'putus' });
   }
-  for (const o of orang) { const i = Math.floor(o.i), a = o.l[i], b = o.l[i + 1]; if (b == null) continue; const f = o.i - i, dx = b % N - a % N, dy = (b / N | 0) - (a / N | 0), x = a % N + .5 + dx * f + Math.abs(dy) * o.s, y = (a / N | 0) + .5 + dy * f + Math.abs(dx) * o.s; din.push({ n: `or_${o.nama}_${dx + dy > 0 ? 0 : 1}_${(o.f | 0) % 4}${o.gaya ? "_"+o.gaya : ""}`, X: kx(x, y), Y: ky(x, y) - (M.T[a] == P.SUNGAI ? 5 : 0), d: x + y, s: o.saiz, bl: dx - dy < 0, l: kx(x, y) - 10, r: kx(x, y) + 10, t: ky(x, y) - 24, w: ky(x, y) + 4, bay: 1 }); }
+  for (const o of orang) { const {a,x,y,dx,dy} = posisiOrang(o); din.push({ n: `or_${o.nama}_${dx + dy > 0 ? 0 : 1}_${(o.f | 0) % 4}${o.gaya ? "_"+o.gaya : ""}`, X: kx(x, y), Y: ky(x, y) - (M.T[a] == P.SUNGAI ? 5 : 0), d: x + y, s: o.saiz, bl: o.bual ? o.bual < 0 : dx - dy < 0, l: kx(x, y) - 10, r: kx(x, y) + 10, t: ky(x, y) - 24, w: ky(x, y) + 4, bay: 1 }); }
   for (const p of sampan.values()) if (p.ok) { const q = posSampan(p), X = kx(q.x, q.y), Y = ky(q.x, q.y) + Math.sin(masa * 1.6 + p.bx) * .8; if (q.gerak) buih(X, Y, q.h, 13); din.push({ n: `sampan_${q.isi ? 1 : 0}_${arah8(q.h)}`, X, Y, d: q.x + q.y, s: 1, l: X - 30, r: X + 30, t: Y - 30, w: Y + 20 }); }
   const kp = posKapal(); if (kp) { const X = kx(kp.x, kp.y), Y = ky(kp.x, kp.y) + Math.sin(masa * 1.1) * 1.2; if (kp.gerak) buih(X, Y, kp.h, 44); c.fillStyle = 'rgba(8,48,66,.28)'; c.beginPath(); c.ellipse(X + 8, Y + 1, 56, 20, kp.gerak ? 0 : .4, 0, 7); c.fill(); din.push({ n: 'kapal_' + arah8(kp.h), X, Y, d: kp.x + kp.y, s: 1, l: X - 90, r: X + 90, t: Y - 110, w: Y + 40 }); }
   din.sort((a, b) => a.d - b.d); let j = 0; const satu = t => { if (t.r < x0 || t.l > x1 || t.w < y0 || t.t > y1) return; if (t.b) { const n = spr(t.b); if (t.b.id == ui.pilih) { const s = B[t.b.k].s; c.fillStyle = 'rgba(255,205,90,.34)'; c.strokeStyle = '#ffd36b'; c.lineWidth = 2; berlian(t.b.x, t.b.y, s); c.fill(); c.stroke(); } if (t.b.id == ui.sorok) return; cap(c, n, t.X, t.Y); return; } if (t.bay) { c.fillStyle = 'rgba(30,30,10,.3)'; c.beginPath(); c.ellipse(t.X + 1.5, t.Y, 4.5, 2, 0, 0, 7); c.fill(); } if (t.bl) { c.save(); c.translate(t.X, t.Y); c.scale(-1, 1); cap(c, t.n, 0, 0, t.s); c.restore(); } else cap(c, t.n, t.X, t.Y, t.s); };
@@ -225,5 +239,5 @@ function tandaan(X, Y, k, j) { c.fillStyle = 'rgba(20,14,6,.35)'; c.beginPath();
 function camar() { c.lineWidth = 1.7; for (let k = 0; k < 5; k++) { const a = masa * .11 + k * 1.31, X = -620 + Math.cos(a) * (260 + k * 46), Y = 940 + Math.sin(a) * 120 + k * 12, s = 5.5, f = Math.sin(masa * 7 + k * 2) * (Math.sin(masa * .7 + k) > -.2 ? 3 : .6); c.fillStyle = 'rgba(8,36,46,.16)'; c.beginPath(); c.ellipse(X + 26, Y + 78, 4, 1.6, 0, 0, 7); c.fill(); c.strokeStyle = '#fbf8ee'; c.beginPath(); c.moveTo(X - s, Y - f); c.quadraticCurveTo(X - s * .4, Y - 2 - f * .4, X, Y); c.quadraticCurveTo(X + s * .4, Y - 2 - f * .4, X + s, Y - f); c.stroke(); } }
 // bangunan di bawah jari, termasuk badan yang tinggi
 function pilihDi(px, py) { const [X, Y] = keDunia(px, py), kp = posKapal(); if (kp) { const a = X - kx(kp.x, kp.y), b = Y - ky(kp.x, kp.y); if (Math.abs(a) < 46 && b < 14 && b > -80) return { kapal: 1 }; } for (let h = 96; h >= 0; h -= 6) { const x = Math.floor((X / 32 + (Y + h) / 16) / 2), y = Math.floor(((Y + h) / 16 - X / 32) / 2); if (!M.dalam(x, y)) continue; const id = M.isi[M.idx(x, y)]; if (!id) continue; const b = M.dgn(id), s = B[b.k].s, a = A[spr(b)], t = -a[6] - s * 8; if (h <= Math.max(0, t)) return { b }; } return null; }
-G.LUKIS = { reka, mula, saiz, lukis, hidup, cam, kunciKam, keDunia, keGrid, keSkrin, pilihDi, posKapal, spr, kx, ky, cap, set jimat(v) { jimat = v; saiz(); }, get jimat() { return jimat; }, terapung: (x, y, s, w) => teks.push({ X: kx(x, y), Y: ky(x, y), s, w, t: performance.now() }), adaTeks: () => teks.length > 0, hal, get statik() { return statik; } };
+G.LUKIS = { jumpa, reka, mula, saiz, lukis, hidup, cam, kunciKam, keDunia, keGrid, keSkrin, pilihDi, posKapal, spr, kx, ky, cap, set jimat(v) { jimat = v; saiz(); }, get jimat() { return jimat; }, terapung: (x, y, s, w) => teks.push({ X: kx(x, y), Y: ky(x, y), s, w, t: performance.now() }), adaTeks: () => teks.length > 0, hal, get statik() { return statik; } };
 })(self);

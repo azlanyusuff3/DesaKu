@@ -122,7 +122,9 @@ function acara(a) { const s = kini(), S = M.S; let k = a.n; if (a.n == 'bina') {
 function tunai(k) { const s = kini(), i = s.janji.findIndex(j => j.k == k); if (i < 0) return; s.janji.splice(i, 1); s.bonus = Math.min(15, s.bonus + 6); s.q.push([...TUNAI[k], 5]); s.lalu['e_' + k] = s.u; }
 // satu detik masa sebenar bermain (bukan masa simulasi, supaya 5x tak jadi spam). Pulang mesej baru atau null
 function detik(dt) { const s = kini(); s.u += dt; s.bonus *= Math.exp(-dt / 420); if (!s.mula) { s.mula = 1; s.q = SALAM.map((m, i) => [...m, i ? 3.2 : 2]); }
-  if (s.q.length) { const m = s.q[0]; if ((m[3] -= dt) > 0) return null; s.q.shift(); return hantar(m[0], m[1], m[2]); }
+  if (s.q.length) { const m = s.q[0]; if ((m[3] -= dt) > 0) return null; s.q.shift(); const g=hantar(m[0], m[1], m[2]);
+    if(s.tanya && !s.tanya.asal && g.w!='kau') s.tanya.asal=g;
+    return g; }
   if (s.tanya && s.u - s.tanya.u > 240) s.tanya = null; if ((s.tidur -= dt) > 0 && !(s.ac.length && s.tidur < 40)) return null;
   const c = rujuk(), d = t => s.u - (s.lalu[t.id] ?? -1e9) > t.r; s.ac = s.ac.filter(a => s.u - a.u < 90);
   const j = s.janji.find(j => s.u - j.u > 280 && !j.tagih); if (j && !s.ac.length) { j.tagih = 1; s.bonus = Math.max(-15, s.bonus - 3); s.tidur = 40; s.q = [[...TAGIH[j.k], 1]]; return null; }

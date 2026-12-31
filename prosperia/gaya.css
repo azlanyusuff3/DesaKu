@@ -156,3 +156,17 @@ dialog::backdrop{background:rgba(20,14,6,.55)}dialog h2{color:var(--emas2);font-
 @media (orientation:portrait) and (max-width:700px){.sembang{left:auto;right:var(--r);bottom:calc(var(--b) + 76px)}.misi{width:min(300px,calc(100vw - 90px))}}
 @media (prefers-reduced-motion:reduce){.taip u{animation:none}}
 @media (orientation:landscape) and (max-width:780px){.adaP .bar,.adaP .sembang{opacity:0;pointer-events:none}}
+
+.gelem[hidden]{display:none}
+.gelem{width:max-content;min-height:44px;max-width:min(256px,calc(100vw - var(--l) - var(--r) - 16px))}
+.gelem>span>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gelem.minta,.gelem.berita{background:#20201cf5;color:var(--gading);box-shadow:0 0 0 1px var(--emas),0 3px 12px #0005;border-radius:24px;padding:6px 14px 6px 7px}
+.gelem.minta b,.gelem.berita b{color:var(--emas2)!important}
+.gelem.minta .mk{width:40px;height:40px}
+.bintang{font-style:normal;color:var(--emas2);font-size:22px;margin-left:5px}
+#dlg{max-height:calc(100dvh - var(--t) - var(--b) - 14px);overflow:auto;touch-action:pan-y}
+#dlg .mk{display:inline-block;vertical-align:middle;margin-right:10px}
+#dlg .balas{display:block;width:100%;margin-top:9px;text-align:left;box-shadow:inset 0 0 0 1px var(--emas)}
+#kekerapan{background:var(--arang3);color:var(--gading);border:1px solid var(--emas);border-radius:9px;padding:7px;font:inherit;min-height:44px}
+.catat{font-size:13px;color:var(--malap);margin:6px 0 6px 10px;padding-left:10px;border-left:2px solid var(--emas)}
+@media(max-height:430px){.gelem{max-width:222px;font-size:12px}.gelem.minta .mk{width:34px;height:34px}}

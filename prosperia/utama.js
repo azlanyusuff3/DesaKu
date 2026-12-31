@@ -25,7 +25,7 @@ const semuaIkon = e => e.querySelectorAll('canvas[data-ik]').forEach(ikon), ik =
 
 /* ---------- panel ---------- */
 const TAB = [['rumah', 'Rumah'], ['hasil', 'Hasil'], ['awam', 'Awam'], ['hias', 'Hiasan']]; let tab = 'hasil', kini = '';
-function bukaP(p, b) { if (alat) tamat(); document.body.classList.add('adaP'); panel = p; pilih = p == 'bangunan' ? b : null; ui.pilih = pilih ? pilih.id : 0; kini = ''; segarP(true); $('panel').classList.add('buka'); $('panel').setAttribute('aria-hidden', 'false'); document.body.classList.toggle('sibuk', matchMedia('(orientation:portrait) and (max-width:700px)').matches); document.querySelectorAll('.bar button').forEach(q => q.classList.toggle('on', q.dataset.p == p)); }
+function bukaP(p, b) { tutupG(); if (alat) tamat(); document.body.classList.add('adaP'); panel = p; pilih = p == 'bangunan' ? b : null; ui.pilih = pilih ? pilih.id : 0; kini = ''; segarP(true); $('panel').classList.add('buka'); $('panel').setAttribute('aria-hidden', 'false'); document.body.classList.toggle('sibuk', matchMedia('(orientation:portrait) and (max-width:700px)').matches); document.querySelectorAll('.bar button').forEach(q => q.classList.toggle('on', q.dataset.p == p)); }
 function tutupP() { panel = pilih = null; ui.pilih = 0; document.body.classList.remove('adaP'); $('panel').classList.remove('buka'); $('panel').setAttribute('aria-hidden', 'true'); if (!alat) document.body.classList.remove('sibuk'); document.querySelectorAll('.bar button').forEach(q => q.classList.remove('on')); }
 function segarP(atas) { if (!panel) return; if (pilih && !M.dgn(pilih.id)) { tutupP(); return; } const [t, h] = PANEL[panel](); if (h === kini) return; kini = h; $('pT').textContent = t; const i = $('pI'), y = i.scrollTop, bawah = panel == 'sembang' && (atas === true || i.scrollHeight - y - i.clientHeight < 60); i.innerHTML = h; i.scrollTop = bawah ? 1e6 : atas ? 0 : y; semuaIkon(i); if (panel == 'peta') mini(); }
 const kosT = d => 'RM' + rm(d.kos) + (d.papan ? ', ' + d.papan + ' papan' : '') + (d.batu ? ', ' + d.batu + ' batu' : '');
@@ -39,10 +39,10 @@ const PANEL = {
   dagang() { const j = M.cari('jeti'), r = S.dagang.log[0]; return ['Dagang', `<p><b>${D.RAKAN.nama}</b>. ${D.RAKAN.d}</p><p class="malap">${j ? kapalT() : 'Bina Jeti Dagang dulu.'}</p>${r ? `<p style="margin-top:6px">Kunjungan lepas: <b style="color:${r.untung >= 0 ? 'var(--hijau)' : 'var(--merah)'}">${r.untung >= 0 ? '+' : '-'}RM${rm(Math.abs(r.untung))}</b></p>` : ''}<h3>Pesanan tetap</h3>${Object.keys(G).map(g => { const p = S.dagang.pesan[g], st = Math.floor(M.jumlah(g)), nj = j ? Math.floor(j.s[g] || 0) : 0; return `<div class="brg"><div>${ik('ikon_' + g)}<span><b>${G[g].nama}</b><small>Stok ${st}, di jeti ${nj}</small><small>Jual RM${M.hargaJual(g)}, beli RM${M.hargaBeli(g)}</small></span><div class="pilih3"><button data-pes="${g}:jual" class="${p.m == 'jual' ? 'on' : ''}">Jual</button><button data-pes="${g}:beli" class="${p.m == 'beli' ? 'on' : ''}">Beli</button></div></div>${p.m ? `<div class="langkah"><span>${p.m == 'jual' ? 'Simpan untuk bandar' : 'Beli sampai cukup'}</span><div><button data-had="${g}:-5" aria-label="Kurang">−</button><b>${p.simpan}</b><button data-had="${g}:5" aria-label="Tambah">+</button></div></div>` : ''}</div>`; }).join('')}<p class="malap" style="margin-top:10px">Pesanan berulang setiap kali kapal datang. Harga turun sikit bila jual banyak, lepas tu pulih.</p>`]; },
   kapal() { const j = M.cari('jeti'), isi = j ? Object.keys(G).filter(g => (j.s[g] || 0) >= 1) : []; return ['Kapal', `<div class="kapalK">${ik('kapal_0')}</div><p><b>Bayu Selatan</b>, kapal dagang dari ${D.RAKAN.nama}.</p><p class="malap">${j ? kapalT() : 'Tiada tempat berlabuh. Bina Jeti Dagang.'}</p><h3>Menunggu di jeti</h3>${isi.length ? isi.map(g => `<div class="baris">${ik('ikon_' + g)}<span><b>${G[g].nama}</b></span><b>${Math.floor(j.s[g])}</b></div>`).join('') : '<p class="malap">Kosong. Buka Dagang untuk tetapkan apa nak dijual.</p>'}<div class="btns"><button class="btn u" data-act="fokuskapal">Lihat kapal</button><button class="btn" data-p2="dagang">Atur dagangan</button><button class="btn p" data-act="bantu" ${S.bantu > 0 || S.sejuk > 0 ? 'disabled' : ''}>${S.bantu > 0 ? 'Bot bantuan sampai dalam ' + sampai(S.bantu) : S.sejuk > 0 ? 'Bantuan sedia dalam ' + sampai(S.sejuk) : 'Minta bekalan kecemasan (RM' + Math.min(150, Math.floor(S.wang)) + ')'}</button></div><p class="malap" style="margin-top:8px">Bot bantuan bawa 20 beras, dan papan kalau stok hampir habis.</p><h3>Rekod kunjungan</h3>${S.dagang.log.length ? S.dagang.log.slice(0, 6).map(r => `<div class="baris"><span><b>Hari ${1 + Math.floor(r.t / 120)}</b><small>${[...Object.entries(r.jual).map(([g, v]) => 'Jual ' + v[0] + ' ' + G[g].nama.toLowerCase()), ...Object.entries(r.beli).map(([g, v]) => 'Beli ' + v[0] + ' ' + G[g].nama.toLowerCase())].join(', ')}</small></span><b style="color:${r.untung >= 0 ? 'var(--hijau)' : 'var(--merah)'}">${r.untung >= 0 ? '+' : '-'}RM${rm(Math.abs(r.untung))}</b></div>`).join('') : '<p class="malap">Belum ada jualan.</p>'}`]; },
   sembang() { const s = C.kini(), h = S.hati ?? 60, su = M.suasana(), P = C.pilihan(), tp = C.menaip(); s.belum = 0; let lw = '';
-    const mesej = s.log.map((g, i) => { const w = C.WATAK[g.w], baru = g.w != lw; lw = g.w; if (g.w == 'kau') return `<div class="ms kau"><p>${esc(g.x)}</p></div>`; return `<div class="ms ${baru ? 'b' : ''}">${baru ? muka(g.w, g.m) : '<i class="mk"></i>'}<p>${baru ? `<b style="color:${w.w}">${w.nama}</b>` : ''}${esc(g.x)}</p></div>`; }).join('');
-    return ['Group Teluk Bayu', `<button class="hati" data-act="sebab"><span><b>${h >= 80 ? 'Sangat suka hati' : h >= 60 ? 'Suka hati' : h >= 40 ? 'Biasa-biasa' : h >= 25 ? 'Tak puas hati' : 'Marah'}</b> ${h}%</span><span class="prog"><i style="width:${h}%;background:${h >= 60 ? 'var(--hijau)' : h >= 40 ? 'var(--emas)' : 'var(--merah)'}"></i></span></button>${sebab ? `<div class="sebab">${su.map(q => `<div class="baris"><i class="bul ${q.ok ? 'ok' : 'merah'}"></i><span><b>${q.nama}</b></span><small>${q.mata}/${q.had}</small></div>`).join('')}<p class="malap">${h >= 80 ? 'Orang gembira, cukai lebih 10%.' : h < 35 ? 'Orang luar teragak-agak nak pindah masuk.' : 'Cecah 80% untuk cukai lebih 10%.'}</p></div>` : ''}${s.janji.length ? `<p class="janji">Janji kau: ${s.janji.map(j => C.NAMAJ[j.k] || B[j.k].nama).join(', ')}</p>` : ''}<div class="log">${mesej}${tp ? `<div class="ms b">${muka(tp, 0)}<p class="taip" aria-label="${C.WATAK[tp].nama} sedang menaip"><u></u><u></u><u></u></p></div>` : ''}</div>${P ? `<div class="jawab">${P.map((x, i) => `<button class="btn" data-jawab="${i}">${esc(x)}</button>`).join('')}</div>` : ''}`]; },
+    const mesej = s.log.map((g, i) => { if(g.w==='jalan'){lw='';return '<p class="catat"><b>'+esc(g.nama)+'</b> · '+esc(g.x)+'</p>';} const w = C.WATAK[g.w], baru = g.w != lw; lw = g.w; if (g.w == 'kau') return `<div class="ms kau"><p>${esc(g.x)}</p></div>`; return `<div class="ms ${baru ? 'b' : ''}">${baru ? muka(g.w, g.m) : '<i class="mk"></i>'}<p>${baru ? `<b style="color:${w.w}">${w.nama}</b>` : ''}${esc(g.x)}</p></div>`; }).join('');
+    return ['Arkib Teluk Bayu', `<button class="hati" data-act="sebab"><span><b>${h >= 80 ? 'Sangat suka hati' : h >= 60 ? 'Suka hati' : h >= 40 ? 'Biasa-biasa' : h >= 25 ? 'Tak puas hati' : 'Marah'}</b> ${h}%</span><span class="prog"><i style="width:${h}%;background:${h >= 60 ? 'var(--hijau)' : h >= 40 ? 'var(--emas)' : 'var(--merah)'}"></i></span></button>${sebab ? `<div class="sebab">${su.map(q => `<div class="baris"><i class="bul ${q.ok ? 'ok' : 'merah'}"></i><span><b>${q.nama}</b></span><small>${q.mata}/${q.had}</small></div>`).join('')}<p class="malap">${h >= 80 ? 'Orang gembira, cukai lebih 10%.' : h < 35 ? 'Orang luar teragak-agak nak pindah masuk.' : 'Cecah 80% untuk cukai lebih 10%.'}</p></div>` : ''}${s.janji.length ? `<p class="janji">Janji kau: ${s.janji.map(j => C.NAMAJ[j.k] || B[j.k].nama).join(', ')}</p>` : ''}<div class="log">${mesej}${tp ? `<div class="ms b">${muka(tp, 0)}<p class="taip" aria-label="${C.WATAK[tp].nama} sedang menaip"><u></u><u></u><u></u></p></div>` : ''}</div>${P ? `<div class="jawab">${P.map((x, i) => `<button class="btn" data-jawab="${i}">${esc(x)}</button>`).join('')}</div>` : ''}`]; },
   peta() { const n = D.TAHAP[S.tahap + 1], p = M.pop(); return ['Peta', `<canvas class="mini" id="mini" width="640" height="363"></canvas><p class="malap" style="margin-top:7px">Tekan peta untuk pergi ke situ.</p><h3>${D.TAHAP[S.tahap].nama}</h3><p>${D.TAHAP[S.tahap].d}</p>${n && !n.nanti ? `<p style="margin-top:8px">Menuju <b>${n.nama}</b></p><p class="malap">Penduduk ${p} / ${n.pop}</p><div class="prog"><i style="width:${Math.min(100, p / n.pop * 100)}%"></i></div><p class="malap">Jualan RM${rm(S.jualan)} / RM${rm(n.jualan)}</p><div class="prog"><i style="width:${Math.min(100, S.jualan / n.jualan * 100)}%"></i></div>` : ''}<h3>Masa depan Teluk Bayu</h3>${D.TAHAP.map((t, i) => `<div class="baris"><i class="bul ${i <= S.tahap ? 'ok' : t.nanti ? '' : 'kuning'}"></i><span><b>${t.nama}</b><small>${t.d}${t.nanti ? ' Belum dibuka dalam versi ini.' : ''}</small></span></div>`).join('')}`]; },
-  menu() { return ['Tetapan', `<label class="suis"><span>Bunyi</span><input type="checkbox" data-tet="bunyi" ${tet.bunyi ? 'checked' : ''}></label><label class="suis"><span>Mod jimat bateri<small>Kurang gerakan dan ketajaman</small></span><input type="checkbox" data-tet="jimat" ${tet.jimat ? 'checked' : ''}></label><label class="suis"><span>Gelembung cakap<small>Mesej penduduk muncul atas bangunan</small></span><input type="checkbox" data-tet="gelem" ${tet.gelem ? 'checked' : ''}></label><p class="malap" style="margin-top:12px">Permainan disimpan sendiri dalam telefon ini dan berhenti bila kau tutup. Takde apa berlaku masa kau tiada.</p><div class="btns"><button class="btn p" data-act="simpan">Simpan sekarang</button><button class="btn m p" data-act="semula">Mula permainan baru</button></div>`]; },
+  menu() { return ['Tetapan', `<label class="suis"><span>Bunyi</span><input type="checkbox" data-tet="bunyi" ${tet.bunyi ? 'checked' : ''}></label><label class="suis"><span>Mod jimat bateri<small>Kurang gerakan dan ketajaman</small></span><input type="checkbox" data-tet="jimat" ${tet.jimat ? 'checked' : ''}></label><label class="suis"><span>Interaksi penduduk<small>Arkib sentiasa tersedia</small></span><select id="kekerapan">${['senyap','rendah','normal','aktif'].map(v=>'<option value="'+v+'" '+(v===(!tet.gelem?'senyap':tet.kekerapan||'normal')?'selected':'')+'>'+v[0].toUpperCase()+v.slice(1)+'</option>').join('')}</select></label><p class="malap" style="margin-top:12px">Permainan disimpan sendiri dalam telefon ini dan berhenti bila kau tutup. Takde apa berlaku masa kau tiada.</p><div class="btns"><button class="btn p" data-act="simpan">Simpan sekarang</button><button class="btn m p" data-act="semula">Mula permainan baru</button></div>`]; },
   bangunan() { const b = pilih, d = B[b.k], [sk, st] = M.status(b); let h = `<div class="stt"><i class="bul ${sk}"></i>${st}</div>`;
     if (b.k == 'rumah') { const R = D.RUMAH[b.lv], n = D.RUMAH[b.lv + 1], K = M.keperluan(b); h += `<p>${b.p} daripada ${R.muat} penduduk. Cukai RM${(b.p * R.cukai * (b.skl ? 1.25 : 1)).toFixed(0)} seminit.</p><div class="prog"><i style="width:${b.kny * 100}%"></i></div><p class="malap">Kepuasan makanan</p><div class="btns"><button class="btn p" data-act="reka">Tukar reka bentuk · ${L.reka(b).indeks+1}/${L.reka(b).jumlah}</button></div>`; { const q = C.kata(b); h += `<div class="ms b kata">${muka(q.w, q.m)}<p>${esc(q.x)}</p></div>`; } if (n) { const sedia = b.sd >= 20, btn = `<div class="btns"><button class="btn u p" data-act="naik" ${sedia ? '' : 'disabled'}>${sedia ? 'Naik taraf: ' + kosT(n) : K.every(q => q.ok) ? 'Sedang bersedia ' + Math.min(99, b.sd * 5) + '%' : 'Cukupkan keperluan dulu'}</button></div>`; if (sedia) h += btn; h += `<h3>Naik taraf ke ${n.nama}</h3>${K.map(q => `<div class="baris"><i class="bul ${q.ok ? 'ok' : 'merah'}"></i><span><b>${q.t}</b></span>${!q.ok && q.baiki ? `<button class="btn k" data-baiki="${q.baiki}">Baiki</button>` : ''}</div>`).join('')}`; if (!sedia) h += btn; h += `<label class="suis"><span>Kekalkan sebagai warisan<small>Sembunyikan tanda naik taraf</small></span><input type="checkbox" data-waris ${b.waris ? 'checked' : ''}></label>`; } }
     else { if (d.kerja) h += `<p>Pekerja ${b.w} daripada ${d.kerja}.</p>`; if (d.kitar) h += `<div class="prog"><i style="width:${(b.u * 100).toFixed(0)}%"></i></div><p class="malap">${d.masuk ? Object.entries(d.masuk).map(([g, n]) => n + ' ' + G[g].nama.toLowerCase()).join(', ') + ' jadi ' : ''}${Object.entries(d.keluar).map(([g, n]) => n + ' ' + G[g].nama.toLowerCase()).join(', ')} setiap ${d.kitar} saat.</p>`; const isi = []; for (const g in G) { const m = Math.floor(b.s[g] || 0), o = Math.floor(b.o[g] || 0), a = M.datang(b.id, g); if (m || o || a || (d.masuk && d.masuk[g]) || (d.keluar && d.keluar[g])) isi.push(`<div class="baris">${ik('ikon_' + g)}<span><b>${G[g].nama}</b><small>${[d.stor ? 'Dalam stor' : d.masuk && d.masuk[g] ? 'Bahan masuk' : 'Siap dihantar', a ? a + ' dalam perjalanan' : ''].filter(Boolean).join(', ')}</small></span><b>${m + o}${d.stor ? '/' + (b.k == 'jeti' ? 60 : d.stor) : '/12'}</b></div>`); } if (isi.length) h += '<h3>Muatan</h3>' + isi.join(''); if (d.jejari) h += `<p class="malap" style="margin-top:6px">Meliputi rumah dalam ${d.jejari} petak.</p>`; if (!M.pintu(b).length) h += `<div class="btns"><button class="btn u p" data-alat="jalan">Sambung jalan</button></div>`; }
@@ -107,7 +107,7 @@ document.addEventListener('click', e => { const b = e.target.closest('button'); 
   if (d.p) return panel == d.p ? tutupP() : bukaP(d.p); if (d.p2) return bukaP(d.p2); if (b.id == 'bMenu') return menuUtama(); if (b.id == 'pX') return tutupP();
   if (d.l != null) return laju(+d.l); if (d.tab) { tab = d.tab; return segarP(true); } if (d.bina) return mulaLetak(d.bina); if (d.alat) return mulaAlat(d.alat);
   if (d.lihat) { const q = M.dgn(+d.lihat); if (q) { fokus(q.x + 1, q.y + 1, Math.max(cam.z, 1)); bukaP('bangunan', q); } return; }
-  if (d.jawab != null) { const k = C.jawab(+d.jawab); if (k && k.buat == 'bantu') { const c = M.kecemasan(); if (!c.ok) toast(c.sebab); } kini = ''; segarP(true); return simpan(); }
+  if (d.jawab != null) { if ($('dlg').open) $('dlg').close(); const k = C.jawab(+d.jawab); if (k && k.buat == 'bantu') { const c = M.kecemasan(); if (!c.ok) toast(c.sebab); } kini = ''; segarP(true); return simpan(); }
   if (d.pes) { const [g, m] = d.pes.split(':'), p = S.dagang.pesan[g]; p.m = p.m == m ? '' : m; segarP(); return simpan(); }
   if (d.had) { const [g, n] = d.had.split(':'), p = S.dagang.pesan[g]; p.simpan = Math.max(0, Math.min(100, p.simpan + +n)); return segarP(); }
   if (d.baiki) return d.baiki == 'jalan' ? mulaAlat('jalan') : mulaLetak(d.baiki); if (d.misi != null) return $('misi').classList.toggle('kecil'); if (d.tunjuk) return d.tunjuk == 'dagang' ? bukaP('dagang') : mulaLetak(d.tunjuk);
@@ -122,14 +122,15 @@ document.addEventListener('click', e => { const b = e.target.closest('button'); 
     rehat: () => { pilih.rehat = !pilih.rehat; segarP(); }, pindah: () => mulaAlat('pindah', pilih), naik: () => { const q = pilih, c = M.naik(q); if (!c.ok) { bunyi.tolak(); return toast(c.sebab); } bunyi.jaya(); segarP(); simpan(); },
     roboh: () => tanya('Robohkan ' + (pilih.k == 'rumah' ? D.RUMAH[pilih.lv].nama : B[pilih.k].nama) + '?', 'Kau dapat balik RM' + rm(B[pilih.k].kos / 2) + ' dan separuh bahan asas.' + (pilih.k == 'rumah' ? ' ' + pilih.p + ' penduduk akan pindah keluar.' : ''), 'Robohkan', () => { const q = pilih; tutupP(); M.roboh(q); bunyi.bina(); simpan(); }),
     semula: () => tanya('Mula permainan baru?', 'Teluk Bayu yang sekarang akan diganti. Kau tak boleh undur lepas ni.', 'Mula baru', () => { tutupP(); M.baru(); S = M.S; ui.kotor = true; mkey = ''; kamMula(); simpan(); laju(1); aluan(); }), tutup: () => $('dlg').close() }; if (A[d.act]) A[d.act](); });
-document.addEventListener('change', e => { const d = e.target.dataset; if (d.tet) { tet[d.tet] = e.target.checked; tulis(TET, JSON.stringify(tet)); if (d.tet == 'jimat') L.jimat = tet.jimat; if (d.tet == 'gelem' && !tet.gelem) tutupG(); } if (d.waris != null && pilih) pilih.waris = e.target.checked; });
+document.addEventListener('change', e => { const d = e.target.dataset; if(e.target.id==='kekerapan'){tet.kekerapan=e.target.value;tet.gelem=tet.kekerapan!=='senyap';rehatBual=0;tutupG();tulis(TET,JSON.stringify(tet));} if (d.tet) { tet[d.tet] = e.target.checked; tulis(TET, JSON.stringify(tet)); if (d.tet == 'jimat') L.jimat = tet.jimat; if (d.tet == 'gelem' && !tet.gelem) tutupG(); } if (d.waris != null && pilih) pilih.waris = e.target.checked; });
 document.addEventListener('pointerdown', e => { if (e.target.id == 'mini') { const r = e.target.getBoundingClientRect(), R = PETA.RANTAU; terbang = { x: R.x0 + (e.clientX - r.left) / r.width * (R.x1 - R.x0), y: R.y0 + (e.clientY - r.top) / r.height * (R.y1 - R.y0), z: cam.z, t: 0, a: { x: cam.x, y: cam.y, z: cam.z } }; } });
 let yaF = null; function tanya(t, m, y, f) { const d = $('dlg'); yaF = f; d.innerHTML = `<h2>${esc(t)}</h2><p>${esc(m)}</p><div class="btns"><button class="btn" data-act="tutup">Batal</button><button class="btn m" id="ya">${y}</button></div>`; d.showModal(); $('ya').onclick = () => { d.close(); yaF && yaF(); yaF = null; }; }
 // Versi yang dimuat kekal sama walaupun worker baharu sudah mengambil alih.
-const versiMain = '0.4.2', utama = $('utama');
+const versiMain = '0.5.0', utama = $('utama');
 let pertama = false, sibukVer = false;
 $('versi').textContent = 'Versi ' + versiMain;
 function menuUtama() {
+  giliran=[]; tutupG();
   if (alat) tamat();
   tutupP();
   $('ringkas').textContent = 'Teluk Bayu · ' + M.pop() + ' penduduk';
@@ -199,11 +200,125 @@ let mkey = ''; const set = (id, v) => { const e = $(id); if (e.textContent !== v
 function hud() { set('hWang', rm(S.wang)); set('hPop', rm(M.pop())); set('hPapan', rm(M.jumlah('papan'))); const br = M.jumlah('beras'), mk = br + M.jumlah('ikan'); set('hBeras', rm(br)); $('hBeras').className = mk < 5 ? 'kurang' : ''; set('hTahap', 'Teluk Bayu, ' + D.TAHAP[S.tahap].nama);
   stc.clear(); for (const b of S.b) if (B[b.k].kitar || B[b.k].kerja || b.k == 'rumah') { const q = M.status(b)[0]; if (!(b.waris && q == 'emas')) stc.set(b.id, q); }
   const m = M.MISI[S.misi], k = m ? 'm' + S.misi : 'tamat'; if (k != mkey) { mkey = k; $('misi').classList.remove('kecil'); $('misi').innerHTML = m ? `<button data-misi><b>${m.t}</b><p>${m.d}</p></button>${m.k ? `<button class="aksi" data-tunjuk="${m.k}">${m.k == 'dagang' ? 'Buka Dagang' : 'Bina ' + B[m.k].nama}</button>` : ''}` : ''; } segarP(); }
-/* ---------- gelembung cakap ---------- */
-let gel = null; const tutupG = () => { gel = null; $('gelem').classList.remove('on'); };
-function bualan(dt) { const g = C.detik(dt), n = C.kini(), k = $('bSembang'), b = panel == 'sembang' ? 0 : n.belum; set('kiraS', b > 9 ? '9+' : String(b)); k.classList.toggle('ada', b > 0); if (g && g.w != 'kau') { k.querySelector('span').innerHTML = muka(g.w, g.m); if (panel != 'sembang' && tet.gelem && !alat) { gel = { b: C.tempat(g.w), t: performance.now(), l: 2600 + g.x.length * 55 }; $('gelem').innerHTML = `${muka(g.w, g.m)}<span><b style="color:${C.WATAK[g.w].w}">${C.WATAK[g.w].nama}</b>${esc(g.x)}</span>`; $('gelem').classList.add('on'); gel.w = $('gelem').offsetWidth; gel.h = $('gelem').offsetHeight; if (performance.now() - (bualan.b || 0) > 9000) { nada(720, .07, 'sine', .04); nada(960, .09, 'sine', .035, .07); } bualan.b = performance.now(); } } if (panel == 'sembang') segarP(); }
-function letakG() { if (!gel) return; if (performance.now() - gel.t > gel.l || panel == 'sembang' || alat) return tutupG(); const e = $('gelem'), W = innerWidth, H = innerHeight; let x = -1, y = -1; const kn = panel && W > H ? W - 350 : W; if (gel.b && M.dgn(gel.b.id)) { const s = B[gel.b.k].s, p = L.keSkrin(gel.b.x + s / 2, gel.b.y + s / 2); x = p[0]; y = p[1] - 62 * cam.z; } const ok = x > 60 && x < kn - 60 && y > 128 && y < H - 90; e.classList.toggle('jauh', !ok); if (!ok) { const r = $('bSembang').getBoundingClientRect(); x = r.left < W / 2 ? r.left + gel.w / 2 : r.right - gel.w / 2; y = r.top - 4; } x = Math.max(gel.w / 2 + 8, Math.min(kn - gel.w / 2 - 8, x)); e.style.transform = `translate(${Math.round(x - gel.w / 2)}px,${Math.round(y - gel.h - 8)}px)`; }
-function acara() { for (const a of M.ambilAcara()) { C.acara(a); if (a.n == 'niaga') { const j = M.cari('jeti'); if (j) L.terapung(j.x + 1.5, j.y + 1.5, (a.untung >= 0 ? '+' : '-') + 'RM' + rm(Math.abs(a.untung)), a.untung >= 0 ? '#ffe08a' : '#ffb59e'); if (a.untung > 0) bunyi.duit(); } else if (a.n == 'kapal') bunyi.loceng(); else if (a.n == 'misi') { bunyi.jaya(); toast('Siap: ' + a.m.t + '. Ganjaran RM' + a.m.h); simpan(); } else if (a.n == 'naik') { L.terapung(a.x + 1, a.y + 1, D.RUMAH[a.lv].nama); ui.kotor = true; } else if (a.n == 'bantuan') toast('Bot bantuan sampai dengan 20 beras'); else if (a.n == 'tahap') { ui.kotor = true; bunyi.jaya(); const t = D.TAHAP[S.tahap]; const d = $('dlg'); d.innerHTML = `<h2>Teluk Bayu kini ${t.nama}</h2><p>${t.d}</p><div class="btns"><button class="btn u p" data-act="tutup">Teruskan</button></div>`; if (!d.open) d.showModal(); simpan(); } } }
+/* Satu ruang untuk semua interaksi. Masa paparan ikut saat sebenar. */
+let gel=null, duniaBual=null, rehatBual=0, cubaBual=0, soalanLalu=null, topikLalu='', giliran=[];
+const gelembung=$('gelem');
+function tutupG(){
+  if(gel?.pasangan) for(const p of gel.pasangan) delete p.o.bual;
+  gel=null; gelembung.hidden=true; gelembung.classList.remove('on');
+}
+function bebas(){
+  return tet.gelem && !panel && !alat && !utama.open && !$('dlg').open && !document.hidden &&
+    !jari.size && !$('toast').classList.contains('on');
+}
+function maklum(tajuk,x,b){
+  const log=C.kini().log; log.push({w:'jalan',nama:tajuk,x,t:S.t}); if(log.length>70)log.shift();
+  if(!tet.gelem) return toast(x);
+  giliran.push({tajuk,x,b,jenis:'berita',luput:performance.now()+30000});
+  if(giliran.length>3) giliran.shift();
+}
+function isiG(){
+  const a=gel, w=a.w && C.WATAK[a.w];
+  const tajuk=a.tajuk || w?.nama || 'Teluk Bayu';
+  gelembung.className='gelem on '+a.jenis;
+  gelembung.innerHTML=(w?muka(a.w,a.m):a.jenis==='berita'?'<i class="bintang">★</i>':'')+
+    '<span><b>'+esc(tajuk)+(a.jenis==='minta'?' · Balas':'')+'</b><span>'+esc(a.x)+'</span></span>';
+  gelembung.hidden=false;
+}
+function paparG(a){
+  const kini=performance.now();
+  gel={...a,t:kini,tamat:kini+(a.jenis==='minta'?8500:a.pasangan?7200:4600)};
+  isiG();
+  rehatBual=gel.tamat+({rendah:44000,aktif:6500}[tet.kekerapan]||18000);
+}
+const panggilan={murid:'Murid',abu:'Pak Abu',senah:'Mak Cik Senah',aina:'Cikgu Aina',nelayan:'Nelayan',petani:'Petani',operator:'Pekerja kilang',datuk:'Atuk',eksekutif:'Pekerja pejabat'};
+function dialogJalan(){
+  const ada=k=>S.b.some(b=>b.k===k);
+  const topik=[
+    ['Pasar dah buka ke?', 'Dah. Jom singgah sebelum balik.'],
+    ['Kau nak ke mana lepas ni?', 'Nak tengok sampan dekat jeti.'],
+    ['Petang ni nak lepak tepi sungai?', 'Boleh. Jumpa lepas kerja!']
+  ];
+  if(M.jumlah('ikan')+M.jumlah('beras')<5) topik.push(['Bekalan makanan tinggal sikit.', 'Harap bot bantuan cepat sampai.']);
+  if(ada('sekolah')) topik.push(['Dah nampak sekolah kita?', 'Ya, budak-budak mesti seronok.']);
+  if(ada('warung')) topik.push(['Dah sarapan?', 'Belum. Jom ke warung!']);
+  if(ada('sawah')) topik.push(['Ada sawah kat sini rupanya.', 'Cantik bila padi dah kuning nanti.']);
+  if(S.kapal.f==='sauh') topik.push(['Kapal dah berlabuh!', 'Jom tengok apa yang dibawa.']);
+  if(ada('klinik')) topik.push(['Syukurlah dah ada klinik.', 'Senang sikit nak dapatkan ubat.']);
+  const pilihan=topik.filter(t=>t[0]!==topikLalu);
+  const kumpulan=pilihan.length>2 && Math.random()<.7?pilihan.slice(2):pilihan;
+  const t=kumpulan[Math.floor(Math.random()*kumpulan.length)]; topikLalu=t[0]; return t;
+}
+function cakapJalan(){
+  const p=gel.pasangan[gel.sisi];
+  gel.tajuk=panggilan[p.o.nama]||'Penduduk'; gel.x=gel.ayat[gel.sisi];
+  const s=C.kini(); s.log.push({w:'jalan',nama:gel.tajuk,x:gel.x,t:S.t});
+  if(s.log.length>70)s.log.shift();
+}
+function bualan(dt) {
+  const g=C.detik(dt), s=C.kini(), k=$('bSembang'), t=performance.now();
+  if(duniaBual!==S){duniaBual=S;tutupG();soalanLalu=null;rehatBual=t+3000;cubaBual=t+12000;}
+  if(g && g.w!=='kau' && tet.gelem) k.querySelector('span').innerHTML=muka(g.w,g.m);
+  const bolehJawab=C.pilihan();
+  set('kiraS','!'); k.classList.toggle('ada',!!bolehJawab && tet.gelem && panel!=='sembang');
+  if(panel==='sembang') segarP();
+  if(!bebas())return;
+  if(bolehJawab && soalanLalu!==s.tanya && gel?.jenis!=='berita'){
+    const asal=s.tanya.asal || s.log.slice().reverse().find(m=>C.WATAK[m.w]);
+    if(asal){tutupG();soalanLalu=s.tanya;paparG({...asal,jenis:'minta',b:C.tempat(asal.w),soalan:s.tanya});return;}
+  }
+  if(giliran.length && gel?.jenis!=='minta' && gel?.jenis!=='berita'){
+    const a=giliran.shift();if(a.luput>t){tutupG();paparG(a);return;}
+  }
+  if(gel || t<rehatBual || t<sentuh+600)return;
+  if(t>=cubaBual && (!s.tanya || soalanLalu===s.tanya)){
+    cubaBual=t+1800;
+    const pasangan=L.jumpa((x,y)=>{const [a,b]=L.keSkrin(x,y);return a>80 && a<innerWidth-80 && b>130 && b<innerHeight-85;});
+    if(pasangan){
+      const ayat=dialogJalan();
+      paparG({jenis:'jalan',pasangan,ayat,sisi:0,x:ayat[0]}); cakapJalan(); isiG(); return;
+    }
+  }
+  if(g && g.w!=='kau' && (!s.tanya || s.tanya===soalanLalu)) paparG({...g,jenis:'biasa',b:C.tempat(g.w)});
+}
+function letakG(){
+  if(!gel)return;
+  const t=performance.now();
+  if(!bebas() || t>=gel.tamat || gel.soalan && gel.soalan!==C.kini().tanya)return tutupG();
+  if(gel.pasangan && !gel.sisi && t-gel.t>=3500){gel.sisi=1;cakapJalan();isiG();}
+  const W=innerWidth,H=innerHeight,w=gelembung.offsetWidth,h=gelembung.offsetHeight;
+  const tepi=$('bar').getBoundingClientRect(), stat=document.querySelector('.stat').getBoundingClientRect();
+  const m=$('misi').getBoundingClientRect(), ark=$('bSembang').getBoundingClientRect();
+  const atas=stat.bottom+9, bawah=tepi.top-12-h;
+  const muat=(x,y)=>x>=8 && x+w<=W-8 && y>=atas && y<=bawah &&
+    [m,ark].every(r=>!r.width || x>r.right+6 || x+w<r.left-6 || y>r.bottom+8 || y+h<r.top-8);
+  let x=(W-w)/2,y=atas,p=null;
+  if(gel.pasangan){
+    const a=gel.pasangan[gel.sisi];p=L.keSkrin(a.x,a.y);p[1]-=22*cam.z;
+  }else if(gel.jenis==='biasa' && gel.b && M.dgn(gel.b.id)){
+    const b=gel.b,r=B[b.k].s/2;p=L.keSkrin(b.x+r,b.y+r);p[1]-=58*cam.z;
+  }
+  if(p){
+    const a=p[0]-w/2,b=p[1]-h-10;
+    if(muat(a,b)){x=a;y=b;}else if(gel.pasangan)return tutupG();else p=null;
+  }
+  if(!p && !muat(x,y)){x=Math.min(W-w-12,Math.max(x,m.right+10));if(!muat(x,y)){x=(W-w)/2;y=m.bottom+10;}}
+  if(!muat(x,y))return tutupG();
+  gelembung.classList.toggle('jauh',!p);
+  gelembung.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+}
+gelembung.onclick=()=>{
+  if(!gel)return;
+  const a=gel,d=$('dlg'),b=a.b && M.dgn(a.b.id);
+  const pilih=a.soalan && a.soalan===C.kini().tanya && C.pilihan();
+  tutupG();
+  d.innerHTML='<h2>'+(a.w?muka(a.w,a.m):'')+esc(a.tajuk||C.WATAK[a.w]?.nama||'Teluk Bayu')+'</h2><p>'+esc(a.x)+'</p>'+
+    (pilih?pilih.map((x,i)=>'<button class="btn balas" data-jawab="'+i+'">'+esc(x)+'</button>').join(''):'')+
+    '<div class="btns">'+(b?'<button class="btn p" id="pergiBual">Lihat lokasi</button>':'')+'<button class="btn p" data-act="tutup">Tutup</button></div>';
+  if(b)$('pergiBual').onclick=()=>{d.close();const r=B[b.k].s/2;fokus(b.x+r,b.y+r);};
+  d.showModal();
+};
+function acara() { for (const a of M.ambilAcara()) { C.acara(a); if (a.n == 'niaga') { const j = M.cari('jeti'); if (j) L.terapung(j.x + 1.5, j.y + 1.5, (a.untung >= 0 ? '+' : '-') + 'RM' + rm(Math.abs(a.untung)), a.untung >= 0 ? '#ffe08a' : '#ffb59e'); if (a.untung > 0) bunyi.duit(); } else if (a.n == 'kapal') bunyi.loceng(); else if (a.n == 'misi') { bunyi.jaya(); maklum('Misi selesai', a.m.t + ' · +RM' + a.m.h); simpan(); } else if (a.n == 'naik') { L.terapung(a.x + 1, a.y + 1, D.RUMAH[a.lv].nama); ui.kotor = true; } else if (a.n == 'bantuan') maklum('Jeti dagang','Bot bantuan sampai dengan 20 beras', M.cari('jeti')); else if (a.n == 'tahap') { ui.kotor = true; bunyi.jaya(); const t = D.TAHAP[S.tahap]; maklum('Teluk Bayu kini '+t.nama,t.d); simpan(); } } }
 
 /* ---------- gelung ---------- */
 let akhir = 0, lukisT = 0, hudT = 0, simpanT = 0, rafId = 0; const ukur = { n: 0, ms: 0 };
