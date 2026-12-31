@@ -5,7 +5,7 @@ const P = G.PETA, D = G.DATA, M = G.SIM, N = P.N, K = G.ATLAS_K, A = G.ATLAS, B 
 let cv, c, W = 0, H = 0, dpr = 1, cam = { x: -330, y: 900, z: 1 }, jimat = false; const hal = [], tanah = {}; let gJalan;
 const kx = (x, y) => (x - y) * 32, ky = (x, y) => (x + y) * 16;
 const muatG = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u; });
-async function mula(canvas, maju) { cv = canvas; c = cv.getContext('2d', { alpha: false }); const L = []; for (let i = 0; i < G.ATLAS_N; i++) L.push(muatG(`gambar/atlas_${i}.webp?v=${V}`).then(g => hal[i] = g)); L.push(muatG('gambar/jalan.webp?v=' + V).then(g => gJalan = g)); for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) L.push(muatG(`gambar/tanah_${i}_${j}.webp?v=${V}`).then(g => tanah[i + '_' + j] = g)); L.push(muatG('gambar/warga.webp?v=1').then(g => pasangWarga(g))); let n = 0; for (const p of L) p.then(() => maju(++n / L.length)); await Promise.all(L); siapOrang(); siapLuar(); saiz(); }
+async function mula(canvas, maju) { cv = canvas; c = cv.getContext('2d', { alpha: false }); const L = []; for (let i = 0; i < G.ATLAS_N; i++) L.push(muatG(`gambar/atlas_${i}.webp?v=${V}`).then(g => hal[i] = g)); L.push(muatG('gambar/jalan.webp?v=' + V).then(g => gJalan = g)); for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) L.push(muatG(`gambar/tanah_${i}_${j}.webp?v=${V}`).then(g => tanah[i + '_' + j] = g)); L.push(muatG('gambar/warga.webp?v=1').then(g => pasangWarga(g))); L.push(muatG('gambar/pokok.webp?v=1').then(pasangRimba)); let n = 0; for (const p of L) p.then(() => maju(++n / L.length)); await Promise.all(L); siapOrang(); siapLuar(); saiz(); }
 function saiz() { W = innerWidth; H = innerHeight; dpr = Math.min(G.devicePixelRatio || 1, jimat ? 1.5 : 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); kunciKam(); gc = null; }
 const zmin = () => Math.max(W / (R.x1 - R.x0 - 40), H / (R.y1 - R.y0 - 40), Math.min(W, H) < 500 ? .42 : .5);
 function kunciKam() { cam.z = Math.max(zmin(), Math.min(2.4, cam.z)); const w = W / 2 / cam.z, h = H / 2 / cam.z; cam.x = Math.max(R.x0 + w, Math.min(R.x1 - w, cam.x)); cam.y = Math.max(R.y0 + h, Math.min(R.y1 - h, cam.y)); }
@@ -16,7 +16,30 @@ const cap = (g, n, X, Y, s = 1) => { const a = A[n]; if (a) g.drawImage(hal[a[0]
 const JP = ['', 'hujan', 'buluh', 'pisang', 'bakau', 'sawit', 'halia', 'lalang', 'kelapa'];
 let luar = [], statik = [], dalamHutan = [], vjS = -1, vS = 0;
 const item = (n, x, y, s = 1, b) => { const a = A[n], X = kx(x, y), Y = ky(x, y); return { n, X, Y, s, d: x + y, b, l: X + a[5] * s, t: Y + a[6] * s, r: X + (a[5] + a[3] / K) * s, w: Y + (a[6] + a[4] / K) * s }; };
-function pokokItem(x, y, p) { const r = P.h2(x * 3 + 1, y * 7 + 2), q = P.h2(x * 11 + 5, y * 5 + 9); return p == 9 ? item('batu_' + (r * 3 | 0), x + .5, y + .5, .85 + q * .4) : item(JP[p], x + .5 + (r - .5) * .4, y + .5 + (q - .5) * .4, .84 + r * .34); }
+// Variasi visual sahaja. Kekalkan ID pokok untuk save, kos tebang dan hasil kayu.
+const jenisRimba = ['mangga','meranti','semarak','getah','betik','ketapang','nipah','kemboja'];
+function pasangRimba(g) {
+  const page = G.ATLAS_N + 1;
+  hal[page] = g;
+  jenisRimba.forEach((nama,i) => {
+    A[nama] = [page, i%4*240, (i>>2)*256, 240, 256, -120/K, -240/K];
+  });
+}
+function rupaPokok(x,y,p) {
+  const u = P.h2(37*x+91, 29*y-47);
+  if (p===8 && u<.32) return 'ketapang';
+  if (p===4 && u<.46) return 'nipah';
+  if (p===2 && P.sungai(x+.5,y+.5)>-1.1 && u<.5) return 'nipah';
+  if (p===3 && u<.48) return 'betik';
+  if (p===5 && u<.33) return 'getah';
+  if (p===1) {
+    if (P.hutan(x+.5,y+.5)>.12)
+      return u<.33?'meranti':u<.51?'getah':u<.64?'mangga':u<.70?'semarak':JP[p];
+    return u<.3?'mangga':u<.5?'kemboja':u<.72?'semarak':JP[p];
+  }
+  return JP[p];
+}
+function pokokItem(x, y, p) { const r = P.h2(x * 3 + 1, y * 7 + 2), q = P.h2(x * 11 + 5, y * 5 + 9); return p == 9 ? item('batu_' + (r * 3 | 0), x + .5, y + .5, .85 + q * .4) : item(rupaPokok(x,y,p), x + .5 + (r - .5) * .4, y + .5 + (q - .5) * .4, .84 + r * .34); }
 function siapLuar() { luar = []; for (let y = -30; y < 95; y++) for (let x = -30; x < 95; x++) { if (M.dalam(x, y)) continue; const X = kx(x, y), Y = ky(x, y); if (X < R.x0 - 60 || X > R.x1 + 60 || Y < R.y0 - 40 || Y > R.y1 + 90) continue; const p = P.pokokDi(x, y, P.jenis(x, y)); if (p) luar.push(pokokItem(x, y, p)); } }
 const spr = b => b.k == 'rumah' ? (b.lv == 0 ? 'pondok_' + (b.rp || 0) : b.lv == 1 ? 'rumah' : 'rukedai') : b.k == 'sawah' ? 'sawah_' + (b.jln ? Math.min(3, b.u * 4 | 0) : (b.o.padi || 0) > 4 ? 3 : 0) : b.k;
 function susun() { const S = M.S, pk = M.pokok, sibuk = new Uint8Array(N * N); vjS = M.vj; statik = []; dalamHutan = luar.slice(); const tanda = i => { const x = i % N, y = i / N | 0; for (let b = Math.max(0, y - 4); b <= Math.min(N - 1, y + 4); b++) for (let a = Math.max(0, x - 4); a <= Math.min(N - 1, x + 4); a++) sibuk[b * N + a] = 1; };
