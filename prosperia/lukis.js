@@ -5,7 +5,7 @@ const P = G.PETA, D = G.DATA, M = G.SIM, N = P.N, K = G.ATLAS_K, A = G.ATLAS, B 
 let cv, c, W = 0, H = 0, dpr = 1, cam = { x: -330, y: 900, z: 1 }, jimat = false; const hal = [], tanah = {}; let gJalan;
 const kx = (x, y) => (x - y) * 32, ky = (x, y) => (x + y) * 16;
 const muatG = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u; });
-async function mula(canvas, maju) { cv = canvas; c = cv.getContext('2d', { alpha: false }); const L = []; for (let i = 0; i < G.ATLAS_N; i++) L.push(muatG(`gambar/atlas_${i}.webp?v=${V}`).then(g => hal[i] = g)); L.push(muatG('gambar/jalan.webp?v=' + V).then(g => gJalan = g)); for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) L.push(muatG(`gambar/tanah_${i}_${j}.webp?v=${V}`).then(g => tanah[i + '_' + j] = g)); let n = 0; for (const p of L) p.then(() => maju(++n / L.length)); await Promise.all(L); siapOrang(); siapLuar(); saiz(); }
+async function mula(canvas, maju) { cv = canvas; c = cv.getContext('2d', { alpha: false }); const L = []; for (let i = 0; i < G.ATLAS_N; i++) L.push(muatG(`gambar/atlas_${i}.webp?v=${V}`).then(g => hal[i] = g)); L.push(muatG('gambar/jalan.webp?v=' + V).then(g => gJalan = g)); for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) L.push(muatG(`gambar/tanah_${i}_${j}.webp?v=${V}`).then(g => tanah[i + '_' + j] = g)); L.push(muatG('gambar/warga.webp?v=1').then(g => pasangWarga(g))); let n = 0; for (const p of L) p.then(() => maju(++n / L.length)); await Promise.all(L); siapOrang(); siapLuar(); saiz(); }
 function saiz() { W = innerWidth; H = innerHeight; dpr = Math.min(G.devicePixelRatio || 1, jimat ? 1.5 : 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); kunciKam(); gc = null; }
 const zmin = () => Math.max(W / (R.x1 - R.x0 - 40), H / (R.y1 - R.y0 - 40), Math.min(W, H) < 500 ? .42 : .5);
 function kunciKam() { cam.z = Math.max(zmin(), Math.min(2.4, cam.z)); const w = W / 2 / cam.z, h = H / 2 / cam.z; cam.x = Math.max(R.x0 + w, Math.min(R.x1 - w, cam.x)); cam.y = Math.max(R.y0 + h, Math.min(R.y1 - h, cam.y)); }
@@ -87,20 +87,36 @@ function siapOrang() {
   });
   hal.push(sheet);
 }
+// Empat langkah bagi setiap arah. Kaki kekal pada paksi yang sama semasa dicerminkan.
+const warga = { murid:.79, petani:1, nelayan:1, operator:1.04, datuk:.95, eksekutif:1 };
+function pasangWarga(g) {
+  const page = G.ATLAS_N;
+  hal[page] = g;
+  Object.keys(warga).forEach((nama,j)=>{
+    for(let d=0;d<2;d++) for(let f=0;f<4;f++)
+      A['or_'+nama+'_'+d+'_'+f]=[page,48*f,52*(2*j+d),48,52,-24/K,-49/K];
+  });
+}
 const baruLalu=[];
 function pilihOrang(l) {
   const calon=[];
-  for(const nama of asasOrang) for(let v=0;v<=5;v++){
+  for(const nama of [...asasOrang,...Object.keys(warga)]) {
+    const variasi = warga[nama] ? 1 : 6;
+    const mula = Math.floor(Math.random()*variasi);
+    for(let j=0;j<variasi;j++){
+    const v=(mula+j)%variasi;
     const o=nama+(v?'_'+v:'');
     if(orang.some(q=>q.o===o)||baruLalu.includes(o)) continue;
     let skor=Math.random();
     for(const q of orang) if(q.nama===nama) skor+=2+(q.l[0]===l[0] && q.i<4?10:0);
     if(baruLalu.slice(-2).some(q=>q.split('_')[0]===nama)) skor+=6;
     calon.push({o,nama,v,skor});
+    break;
+    }
   }
   const a=calon.sort((a,b)=>a.skor-b.skor)[0];
   baruLalu.push(a.o); if(baruLalu.length>6) baruLalu.shift();
-  return {o:a.o,nama:a.nama,gaya:a.v,saiz:[1,.88,1.08,.95,1.03,.82][a.v]};
+  return {o:a.o,nama:a.nama,gaya:a.v,saiz:warga[a.nama] || [1,.88,1.08,.95,1.03,.82][a.v]};
 }
 const orang = [], sampan = new Map(), asap = [], teks = [], kilau = []; let masa = 0; const rnd = (a, b) => a + Math.random() * (b - a);
 for (let k = 0; k < 260; k++) { const x = P.h2(k, 3) * 90 - 12, y = 38 + P.h2(k, 9) * 50; if (P.laut(x, y) > .7) kilau.push([kx(x, y), ky(x, y), P.h2(k, 5) * 9, 5 + P.h2(k, 7) * 9]); }
