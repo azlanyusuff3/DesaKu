@@ -126,7 +126,7 @@ document.addEventListener('change', e => { const d = e.target.dataset; if (d.tet
 document.addEventListener('pointerdown', e => { if (e.target.id == 'mini') { const r = e.target.getBoundingClientRect(), R = PETA.RANTAU; terbang = { x: R.x0 + (e.clientX - r.left) / r.width * (R.x1 - R.x0), y: R.y0 + (e.clientY - r.top) / r.height * (R.y1 - R.y0), z: cam.z, t: 0, a: { x: cam.x, y: cam.y, z: cam.z } }; } });
 let yaF = null; function tanya(t, m, y, f) { const d = $('dlg'); yaF = f; d.innerHTML = `<h2>${esc(t)}</h2><p>${esc(m)}</p><div class="btns"><button class="btn" data-act="tutup">Batal</button><button class="btn m" id="ya">${y}</button></div>`; d.showModal(); $('ya').onclick = () => { d.close(); yaF && yaF(); yaF = null; }; }
 // Versi yang dimuat kekal sama walaupun worker baharu sudah mengambil alih.
-const versiMain = '0.4.1', utama = $('utama');
+const versiMain = '0.4.2', utama = $('utama');
 let pertama = false, sibukVer = false;
 $('versi').textContent = 'Versi ' + versiMain;
 function menuUtama() {

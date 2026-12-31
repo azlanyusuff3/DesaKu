@@ -164,7 +164,24 @@ const pulau = []; for (let i = 0; i <= 26; i++) { const t = i / 26 * Math.PI * 2
 const JK = [[-9, 56], [2, 49.5], [9, 45.6], [14.6, 43.7], [21, 46], [31, 53], [44, 66]];   // laluan kapal: masuk 0..3, keluar 3..6
 const cr = (p0, p1, p2, p3, t) => .5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t * t * t);
 function titikKapal(u) { const i = Math.min(JK.length - 2, Math.floor(u)), t = u - i, q = k => JK[Math.max(0, Math.min(JK.length - 1, k))]; return [cr(q(i - 1)[0], q(i)[0], q(i + 1)[0], q(i + 2)[0], t), cr(q(i - 1)[1], q(i)[1], q(i + 1)[1], q(i + 2)[1], t)]; }
-function posKapal() { const k = M.S.kapal; if (k.f == 'laut') return null; const j = M.cari('jeti'), dx = j ? j.x - 13 : 0, dy = j ? j.y - 39 : 0; const u = k.f == 'masuk' ? 3 * (1 - Math.pow(1 - k.u, 1.7)) : k.f == 'sauh' ? 3 : 3 + 3 * Math.pow(k.u, 1.6), a = titikKapal(u), b = titikKapal(Math.min(5.99, u + .03)), g = Math.min(1, Math.max(0, 1 - Math.abs(u - 3) / 3)); return { x: a[0] + dx * g, y: a[1] + dy * g, h: k.f == 'sauh' ? 0 : Math.atan2(b[1] - a[1], b[0] - a[0]), gerak: k.f != 'sauh' }; }
+// Simulasi bergerak setiap 250 ms. Gunakan baki masa untuk lukisan sahaja.
+// Offset lorong dikongsi oleh kedua-dua segmen di selekoh dan sifar di hentian.
+function posKereta(k) {
+  const L = k.jl, akhir = L.length - 1;
+  const gerak = k.f === 'pergi' || k.f === 'balik';
+  const u = Math.min(akhir, k.i + (gerak ? M.lebih * D.LAJU : 0));
+  const i = Math.max(0, Math.min(akhir - 1, Math.floor(u))), f = u - i;
+  const a = L[i], b = L[Math.min(i + 1, akhir)];
+  const p = L[Math.max(0, i - 1)], q = L[Math.min(akhir, i + 2)];
+  const ax = a % N, ay = a / N | 0, bx = b % N, by = b / N | 0;
+  const dx = bx - ax, dy = by - ay;
+  const mula = i > 0 ? .085 * (1 - f) : 0, hujung = i + 1 < akhir ? .085 * f : 0;
+  const x = ax + .5 + dx*f - mula*(by - (p/N|0)) - hujung*((q/N|0) - ay);
+  const y = ay + .5 + dy*f + mula*(bx - p%N) + hujung*(q%N - ax);
+  const tinggi = (M.T[a] === P.SUNGAI ? 5*(1-f) : 0) + (M.T[b] === P.SUNGAI ? 5*f : 0);
+  return { x, y, tinggi, arah: arah8(Math.atan2(dy, dx)) };
+}
+function posKapal() { const k = M.S.kapal; if (k.f == 'laut') return null; const j = M.cari('jeti'), dx = j ? j.x - 13 : 0, dy = j ? j.y - 39 : 0; const gerakU = Math.min(1, k.u + M.lebih / (k.f == 'masuk' ? 22 : 20)); const u = k.f == 'masuk' ? 3 * (1 - Math.pow(1 - gerakU, 1.7)) : k.f == 'sauh' ? 3 : 3 + 3 * Math.pow(gerakU, 1.6), a = titikKapal(u), b = titikKapal(Math.min(6, u + .03)), g = Math.min(1, Math.max(0, 1 - Math.abs(u - 3) / 3)); return { x: a[0] + dx * g, y: a[1] + dy * g, h: k.f == 'sauh' ? 0 : Math.atan2(b[1] - a[1], b[0] - a[0]), gerak: k.f != 'sauh' }; }
 const arah8 = h => (Math.round(h / (Math.PI / 4)) + 8) % 8;
 function hidup(dt, sim) { masa += dt; if (!sim) return; const S = M.S; const had = Math.min(jimat ? 6 : 22, Math.ceil(M.pop() / 5));
   if (orang.length < had && Math.random() < .12) { const L = S.b.filter(b => M.pintu(b).length), rm = L.filter(b => b.k == 'rumah'), a = rm[Math.random() * rm.length | 0], b = L[Math.random() * L.length | 0]; if (a && b && a != b) { const l = M.laluan(M.pintu(a), M.pintu(b)); if (l && l.length > 2) orang.push({ ...pilihOrang(l), l, i: 0, v: rnd(.45, .62), s: rnd(.2, .3) * (Math.random() < .5 ? 1 : -1), f: Math.random() * 4 }); } }
@@ -188,7 +205,11 @@ function lukis(ui) {
   if (ui.sebelum) ui.sebelum(c);
   // benda bergerak
   const din = []; const buih = (X, Y, h, l) => { const dx = Math.cos(h) - Math.sin(h), dy = (Math.cos(h) + Math.sin(h)) / 2; c.strokeStyle = 'rgba(240,255,252,.4)'; c.lineWidth = 1.6; for (const e of [-1, 1]) { c.beginPath(); c.moveTo(X + dx * l * .4, Y + dy * l * .4); c.quadraticCurveTo(X - dx * l * .4 - dy * e * l * .3, Y - dy * l * .4 + dx * e * l * .12, X - dx * l * 1.2 - dy * e * l * .7, Y - dy * l * 1.2 + dx * e * l * .3); c.stroke(); } };
-  for (const k of S.k) { const L = k.jl, i = Math.min(L.length - 1, Math.floor(k.i)), f = k.i - i, a = L[i], b = L[Math.min(L.length - 1, i + 1)], p = a == b ? L[Math.max(0, i - 1)] : a, e = a == b ? a : b; let dx = e % N - p % N, dy = (e / N | 0) - (p / N | 0); if (Math.abs(dx) + Math.abs(dy) != 1) { dx = 1; dy = 0; } const x = a % N + .5 + (b % N - a % N) * f - dy * .17, y = (a / N | 0) + .5 + ((b / N | 0) - (a / N | 0)) * f + dx * .17; din.push({ n: 'kereta_' + (k.n ? k.g : 'kosong') + '_' + arah8(Math.atan2(dy, dx)), X: kx(x, y), Y: ky(x, y) - (M.T[a] == P.SUNGAI ? 5 : 0) + (k.f == 'pergi' || k.f == 'balik' ? Math.sin(masa * 9 + k.id) * .25 : 0), d: x + y, s: 1, l: kx(x, y) - 40, r: kx(x, y) + 40, t: ky(x, y) - 40, w: ky(x, y) + 30, putus: k.f == 'putus' }); }
+  for (const k of S.k) {
+    const { x, y, tinggi, arah } = posKereta(k), X = kx(x, y), Y = ky(x, y) - tinggi;
+    din.push({ n: 'kereta_' + (k.n ? k.g : 'kosong') + '_' + arah, X, Y, d: x + y, s: 1,
+      l: X - 40, r: X + 40, t: Y - 40, w: Y + 30, putus: k.f == 'putus' });
+  }
   for (const o of orang) { const i = Math.floor(o.i), a = o.l[i], b = o.l[i + 1]; if (b == null) continue; const f = o.i - i, dx = b % N - a % N, dy = (b / N | 0) - (a / N | 0), x = a % N + .5 + dx * f + Math.abs(dy) * o.s, y = (a / N | 0) + .5 + dy * f + Math.abs(dx) * o.s; din.push({ n: `or_${o.nama}_${dx + dy > 0 ? 0 : 1}_${(o.f | 0) % 4}${o.gaya ? "_"+o.gaya : ""}`, X: kx(x, y), Y: ky(x, y) - (M.T[a] == P.SUNGAI ? 5 : 0), d: x + y, s: o.saiz, bl: dx - dy < 0, l: kx(x, y) - 10, r: kx(x, y) + 10, t: ky(x, y) - 24, w: ky(x, y) + 4, bay: 1 }); }
   for (const p of sampan.values()) if (p.ok) { const q = posSampan(p), X = kx(q.x, q.y), Y = ky(q.x, q.y) + Math.sin(masa * 1.6 + p.bx) * .8; if (q.gerak) buih(X, Y, q.h, 13); din.push({ n: `sampan_${q.isi ? 1 : 0}_${arah8(q.h)}`, X, Y, d: q.x + q.y, s: 1, l: X - 30, r: X + 30, t: Y - 30, w: Y + 20 }); }
   const kp = posKapal(); if (kp) { const X = kx(kp.x, kp.y), Y = ky(kp.x, kp.y) + Math.sin(masa * 1.1) * 1.2; if (kp.gerak) buih(X, Y, kp.h, 44); c.fillStyle = 'rgba(8,48,66,.28)'; c.beginPath(); c.ellipse(X + 8, Y + 1, 56, 20, kp.gerak ? 0 : .4, 0, 7); c.fill(); din.push({ n: 'kapal_' + arah8(kp.h), X, Y, d: kp.x + kp.y, s: 1, l: X - 90, r: X + 90, t: Y - 110, w: Y + 40 }); }
