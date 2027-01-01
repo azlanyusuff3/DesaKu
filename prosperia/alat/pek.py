@@ -57,7 +57,7 @@ pokok('kelapa', pekat(Q('kelapa')), 82, .26); bangunan('surau', pekat(Q('surau')
 # 2b. lukisan ChatGPT yang diluluskan: spesifikasi dalam art/guides/<id>.json, gambar dalam art/sumber/. Menindih model sementara.
 for f in sorted(glob.glob(D + '/../art/guides/*.json')):
     g = json.load(open(f))
-    if g.get('helaian'): continue
+    if g.get('helaian') or g.get('era'): continue
     src = f'{A}/{g["fail"]}'
     if not os.path.exists(src): continue
     im = kunci(Image.open(src)); assert im.size == (g['lebar'], g['tinggi']), f'{src}: saiz {im.size}'; r = K / g['px_seunit']; w, h = round(im.width * r), round(im.height * r); im = tajam(prakali(im, w, h), 30); ax, ay = g['pusat'][0] * r, g['pusat'][1] * r; hw = g['petak'] * 32 * K * .84
@@ -66,7 +66,7 @@ BARU = {'klinik', 'ikon_penduduk'}   # nama baru dalam helaian yang game dah gun
 # 2c. helaian ramai aset: setiap objek diselaraskan ikut kotak panduan (lebar, tengah, tapak), jadi lukisan yang lari sikit masih jatuh betul
 for f in sorted(glob.glob(D + '/../art/guides/*.json')):
     g = json.load(open(f)); src = f'{A}/{g["id"]}.png'
-    if not g.get('helaian') or not os.path.exists(src): continue
+    if not g.get('helaian') or g.get('era') or not os.path.exists(src): continue   # helaian DAULAT dipek oleh pek_daulat.py
     im = Image.open(src).convert('RGB'); im = kunci(im if im.size == (1536, 1024) else im.resize((1536, 1024), Image.LANCZOS)); n = 0
     for c in g['sel']:
         nama = c['sprite']

@@ -11,6 +11,8 @@ def senarai():
     L += [(f'batu_{i}', [0], 420, .62, 1) for i in range(3)] + [(n, [0], 460, .6, 0) for n in ['jam_x', 'jam_xd', 'jam_y', 'jam_yd']] + [('lampu', [0], 300, .85, 1)]
     L += [('kereta_' + g, range(0, 8, 2), 400, .62, 1) for g in ['kosong', 'ikan', 'padi', 'beras', 'balak', 'papan', 'batu']]
     L += [(f'sampan_{i}', range(8), 460, .62, 0) for i in (0, 1)] + [('kapal', range(8), 1100, .8, 0)] + [('ikon_' + g, [0], 460, .68, 0) for g in ['ikan', 'padi', 'beras', 'balak', 'papan', 'batu', 'duit', 'peta', 'dagang', 'bina']]
+    # DAULAT: panduan DLT dan sprite sementara
+    L += [(n, [0], 1100, .7, 1) for n in [f'dr_{i}' for i in range(6)] + 'd_nelayan d_gerbang d_serambi d_menara d_lesung d_bengkel d_gerai d_surau'.split()] + [(n, [0], 1500, .66, int(n != 'd_pengkalan')) for n in 'd_pengkalan d_gudang d_pasar d_balai d_pintu_x d_pintu_y'.split()] + [('d_istana', [0], 1900, .66, 1)] + [(n, [0], 600, .7, 1) for n in ['d_pagar_x', 'd_pagar_y', 'd_bucu']]
     return [(n if len(a) == 1 else f'{n}_{i}', n, -i * math.pi / 4, px, by, s) for n, a, px, by, s in L for i in a]
 def kerja(L):
     with sync_playwright() as p:

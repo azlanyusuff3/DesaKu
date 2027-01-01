@@ -3,6 +3,111 @@
 Only Claude changes a status here. ChatGPT draws a request only when its status is exactly `APPROVED_FOR_CHATGPT`.
 Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_NEEDED`.
 
+## DAULAT - Empayar Melaka, batch D01 (approved 2027-01-01)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-001 | `D01_rumah.png` | `guides/D01_rumah_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-002 | `D01_muara.png` | `guides/D01_muara_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-003 | `D01_istana.png` | `guides/D01_istana_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-004 | `D01_kota.png` | `guides/D01_kota_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-005 | `D01_kerja.png` (rice pounding shed, sawing shed, food stall, village surau) | none yet | DRAFT, do not paint |
+
+Paint DLT-001 to DLT-004 in this order without waiting between sheets. Commit each one as soon as it is done. The game already runs with temporary models, so nothing breaks while a sheet is missing.
+H4, H5 and H6 stay archived and are never used in DAULAT.
+
+### Rules for all DLT sheets
+
+- PNG, exactly **1536 x 1024**. Cells read left to right, then top to bottom. Full detail is in the tables below and in `guides/<name>.json`.
+- Background is flat **#FF00FF** edge to edge, including under floors, between posts, through doors, gates and rails. No magenta, pink or purple on any object.
+- True 2:1 isometric orthographic, ground edges at 26.565 degrees, no perspective. Sun from the upper left: front-left faces bright, right faces darker.
+- Match `sumber/pondok_0.png` and `sumber/H1_kampung.png` for line weight, thatch and timber detail.
+- The grey blocks are mass only. Replace them with real hand-painted architecture, but keep position, ground contact, overall width, ridge direction and entrance side. Stay within 20 px of the object bounds (4 px for DLT-004 wall ends). At least 12 px of clean background at every cell edge.
+- Guide marks must not remain: white diamond = footprint, blue cross = ground anchor, green bar = where the road-side entrance or stair foot goes, cyan line = shoreline, red dots = exact wall ends.
+- Entrances face the **front-left** edge. In the game a road may touch any side, so leave no path or paving in the painting.
+- No ground plane, grass, soil, water, baked or cast shadow on the ground, people, animals, text, flags or logos. The packer adds the ground shadow.
+- All coordinates below are pixels on the full sheet.
+
+### DLT-001: `D01_rumah.png`, six stilt homes for a settlement around 1400
+
+1. Low nipah thatch, ridge left-back to right-front, steps at the left end, covered porch with rail, water jar or barrel at the right.
+2. Tall steep gable facing front-left, open veranda under the gable, rail beside the steps.
+3. Woven bamboo walls in a diagonal weave, fish drying on a wooden rack in front.
+4. Two roofs: tall main gable plus a lower lean-to kitchen on the right.
+5. Plank walls with a carved vent strip under the eaves, centred steps, two shuttered windows.
+6. Broad family house with a full-width shaded porch, two rail sections and centred steps.
+
+All roofs are honey nipah or rumbia thatch. No clay tiles, metal, glass, curtains, flower pots on concrete or colonial balustrades. Vary thatch tone and wall tone between the six so a street does not look cloned.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `dr_0` | 0, 0, 512, 512 | 2 x 2 | 3.2 | (256, 350) | (51, 350), (256, 248), (461, 350), (256, 452) | 100, 155, 428, 410 | entrance (117, 383) |
+| 2 | `dr_1` | 512, 0, 1024, 512 | 2 x 2 | 3.2 | (768, 350) | (563, 350), (768, 248), (973, 350), (768, 452) | 608, 107, 934, 414 | entrance (635, 386) |
+| 3 | `dr_2` | 1024, 0, 1536, 512 | 2 x 2 | 3.2 | (1280, 350) | (1075, 350), (1280, 248), (1485, 350), (1280, 452) | 1132, 135, 1444, 431 | entrance (1149, 387) |
+| 4 | `dr_3` | 0, 512, 512, 1024 | 2 x 2 | 3.2 | (256, 862) | (51, 862), (256, 760), (461, 862), (256, 964) | 108, 629, 410, 922 | entrance (125, 899) |
+| 5 | `dr_4` | 512, 512, 1024, 1024 | 2 x 2 | 3.2 | (768, 862) | (563, 862), (768, 760), (973, 862), (768, 964) | 605, 624, 944, 924 | entrance (666, 913) |
+| 6 | `dr_5` | 1024, 512, 1536, 1024 | 2 x 2 | 3.2 | (1280, 862) | (1075, 862), (1280, 760), (1485, 862), (1280, 964) | 1106, 604, 1475, 935 | entrance (1178, 913) |
+
+### DLT-002: `D01_muara.png`, fishing shed, landing, store and market
+
+1. Open fishing shed: nets hung on the front-left side, traps, baskets and floats, plank back wall.
+2. Timber landing: plank deck on round piles, eight rope-wrapped bollards, thatched cargo shelter at the back, a few crates and sacks. Leave most of the deck empty, carts and cargo are simulated. Piles continue below the deck and below the front corner of the footprint: keep that, they stand in the water. Do not paint water.
+3. Raised ventilated store: plank walls, rows of vent holes under the eaves, wide double door, sacks on the porch.
+4. Open market hall: two-tier thatched hip roof, ochre cloth awnings on both visible sides, counters with fruit, fish, baskets and rice.
+
+Boats and wakes are not on this sheet. They stay separate and code-rendered for now.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_nelayan` | 0, 0, 768, 512 | 2 x 2 | 3.2 | (384, 350) | (179, 350), (384, 248), (589, 350), (384, 452) | 205, 130, 568, 421 | entrance (251, 386) |
+| 2 | `d_pengkalan` | 768, 0, 1536, 512 | 3 x 3 | 2.8 | (1152, 296) | (883, 296), (1152, 162), (1421, 296), (1152, 430) | 896, 40, 1408, 471 | shoreline (1062, 206) to (1331, 341), sea on the front-left side |
+| 3 | `d_gudang` | 0, 512, 768, 1024 | 3 x 3 | 3 | (384, 842) | (96, 842), (384, 698), (672, 842), (384, 986) | 164, 539, 639, 942 | entrance (240, 914) |
+| 4 | `d_pasar` | 768, 512, 1536, 1024 | 3 x 3 | 3 | (1152, 842) | (864, 842), (1152, 698), (1440, 842), (1152, 986) | 881, 593, 1423, 954 | entrance (1008, 914) |
+
+### DLT-003: `D01_istana.png`, early royal compound in timber
+
+1. Early timber palace on posts: long tiered thatch roof with a raised upper tier, carved ridge ends, full front gallery, central stairs, deep red shutters.
+2. Open audience hall: two-tier thatched roof on carved posts, low rails, central stairs, a small raised dais with yellow cloth at the back.
+3. Carved gate: two heavy posts each side, open passage you can see through, small thatched roof, deep red carved panel.
+4. Raised pavilion: hip thatch roof, rails on all sides, steps on the left.
+
+Restrained ochre, ivory and deep red trim. No gold spires, onion domes, stone castles or tiles. The hill is a separate layer: paint no ground, slope or paving.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_istana` | 0, 0, 768, 512 | 4 x 4 | 2.3 | (384, 346) | (90, 346), (384, 199), (678, 346), (384, 493) | 154, 48, 639, 450 | entrance (237, 420) |
+| 2 | `d_balai` | 768, 0, 1536, 512 | 3 x 3 | 3 | (1152, 330) | (864, 330), (1152, 186), (1440, 330), (1152, 474) | 898, 38, 1412, 435 | entrance (1008, 402) |
+| 3 | `d_gerbang` | 0, 512, 768, 1024 | 2 x 2 | 3.2 | (384, 862) | (179, 862), (384, 760), (589, 862), (384, 964) | 235, 597, 530, 913 | entrance (282, 913) |
+| 4 | `d_serambi` | 768, 512, 1536, 1024 | 2 x 2 | 3.2 | (1152, 862) | (947, 862), (1152, 760), (1357, 862), (1152, 964) | 986, 658, 1329, 922 | entrance (1050, 913) |
+
+### DLT-004: `D01_kota.png`, timber defences
+
+1. Straight palisade along the axis that runs down to the right.
+2. Straight palisade along the axis that runs down to the left.
+3. **Junction post**, replacing the earlier "corner" idea: a free-standing bundle of four thick sharpened logs tied with rope. It covers the joint of any two straight pieces, so no left, right, front or back corner variants are needed.
+4. Closed double gate with small thatched roof, axis down to the right, palisade wings each side.
+5. The same gate on the axis down to the left.
+6. Watchtower: four splayed legs with cross bracing, ladder on the front-left side, railed platform, small hip thatch roof.
+
+**Endpoints must match.** Cells 1, 2, 4 and 5 are repeated edge to edge in the game. The wall must reach both red dots exactly, at the same ground height, log height (about 158 px above ground in cells 1 and 2, 101 px in cells 4 and 5) and rail height, and stop there. Tolerance 4 px. No end posts on cells 1 and 2.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_pagar_x` | 0, 0, 512, 512 | 1 x 1 | 5 | (256, 330) | (96, 330), (256, 250), (416, 330), (256, 410) | 157, 99, 341, 374 | wall ends (176, 290) and (336, 370) |
+| 2 | `d_pagar_y` | 512, 0, 1024, 512 | 1 x 1 | 5 | (768, 330) | (608, 330), (768, 250), (928, 330), (768, 410) | 683, 104, 867, 374 | wall ends (848, 290) and (688, 370) |
+| 3 | `d_bucu` | 1024, 0, 1536, 512 | 1 x 1 | 5 | (1280, 330) | (1120, 330), (1280, 250), (1440, 330), (1280, 410) | 1203, 81, 1356, 361 | none |
+| 4 | `d_pintu_x` | 0, 512, 512, 1024 | 3 x 1 | 3.2 | (256, 842) | (51, 791), (154, 740), (461, 893), (358, 944) | 90, 573, 413, 921 | wall ends (102, 765) and (410, 919) |
+| 5 | `d_pintu_y` | 512, 512, 1024, 1024 | 1 x 3 | 3.2 | (768, 842) | (563, 893), (870, 740), (973, 791), (666, 944) | 611, 574, 933, 921 | wall ends (922, 765) and (614, 919) |
+| 6 | `d_menara` | 1024, 512, 1536, 1024 | 2 x 2 | 3.2 | (1280, 892) | (1075, 892), (1280, 790), (1485, 892), (1280, 994) | 1107, 547, 1453, 956 | entrance (1157, 933) |
+
+### How Claude checks DLT sheets
+
+`python3 prosperia/alat/panduan_daulat.py --semak` checks size, flat background, clipping, width and ground line in every cell. Then `python3 prosperia/alat/pek_daulat.py` keys and packs them over the temporary models. Status becomes `INTEGRATED` or `REVISION_NEEDED` here.
+
+---
+
+## Prosperia history (PRS)
+
 | ID | File to save in `prosperia/art/sumber/` | Status |
 | --- | --- | --- |
 | PRS-001 | `pondok_0.png` | INTEGRATED (2026-12-31, commit e180178) |
@@ -17,7 +122,7 @@ The pilot worked in the game, so these six sheets (54 assets) were approved toge
 
 Known cleanup before use: the red cloth in `ikon_kain` and the roof of `ikon_kereta` contain larger patches of key colour that still turn transparent. Fix them in `pek.py` when those goods enter the game; no redraw needed.
 
-## Rules for all six sheets
+## PRS rules for all six sheets
 
 - PNG, 1536 x 1024. Paint over `prosperia/art/guides/<file name>_guide.png`. Order is left to right, then top to bottom.
 - Each asset stays inside its own cell, at the guide's position, width and height, with clean background all round. Claude's packer corrects small shifts, but not objects that cross into another cell.

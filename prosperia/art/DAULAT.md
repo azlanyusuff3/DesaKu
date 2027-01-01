@@ -1,6 +1,6 @@
 # DAULAT | ChatGPT art desk
 
-Read [the design](../../DAULAT.md) and REQUESTS.md. Claude owns guides, statuses, packing and integration. ChatGPT paints original source PNGs. Preserve all PRS entries and files. Reuse suitable village assets. Keep H4–H6 archived outside the DAULAT era progression. No DLT sheets painted yet. The following is the proposed queue. Live sizes, filenames and approval come from REQUESTS.md after Claude checks the map.
+Read [the design](../../DAULAT.md) and REQUESTS.md. Claude owns guides, statuses, packing and integration. ChatGPT paints original source PNGs. Preserve all PRS entries and files. Reuse suitable village assets. Keep H4–H6 archived outside the DAULAT era progression. **DLT-001 to DLT-004 are now APPROVED_FOR_CHATGPT** (2027-01-01) with guides in `guides/D01_*_guide.png`. REQUESTS.md holds the exact cells, anchors and sizes and wins over the summary below.
 
 ## Art direction
 
@@ -17,7 +17,7 @@ Each sheet 1536 × 1024 PNG, flat #FF00FF through all openings, no key-coloured 
 | DLT-001 / D01_rumah.png | 3 × 2 | Six 2×2 stilt homes. Low thatch with side steps, high gable with veranda, woven bamboo walls with drying rack, twin roof with lean-to, plank home with carved vents, broad family house with shaded porch. Keep entrance anchor consistent. |
 | DLT-002 / D01_muara.png | 2 × 2 | 2×2 fishing shed with nets, 3×3 timber landing with bollards, 3×3 ventilated store with sacks, 3×3 open market with ochre awnings. Separate boat and wake layers. |
 | DLT-003 / D01_istana.png | 2 × 2 | 4×4 early timber palace on posts, 3×3 open audience hall, 2×2 carved gate, 2×2 raised pavilion. Palace has a long tiered roof and central stairs. No terrain baked in. |
-| DLT-004 / D01_kota.png | 3 × 2 | Straight palisade on each axis, corner, gate on each axis, watchtower. Align endpoints to guide. Claude supplies required additional corner orientations before packing. |
+| DLT-004 / D01_kota.png | 3 × 2 | Straight palisade on each axis, junction post, gate on each axis, watchtower. Align endpoints to guide. The junction post covers every corner direction, so no extra corner orientations are needed. |
 
 ## Later batches
 

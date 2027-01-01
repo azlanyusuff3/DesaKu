@@ -1,0 +1,64 @@
+# Panduan helaian DAULAT (DLT-001..004): art/guides/<fail>_guide.png dan <fail>.json
+#   python3 prosperia/alat/bakar.py --panduan d_ dr_ ; python3 prosperia/alat/panduan_daulat.py     tulis panduan
+#   python3 prosperia/alat/panduan_daulat.py --semak [fail ...]                                      periksa lukisan yang sampai
+#   python3 prosperia/alat/panduan_daulat.py --jadual                                                cetak jadual untuk REQUESTS.md
+import json, os, sys
+import numpy as np
+from PIL import Image, ImageDraw
+D = os.path.dirname(os.path.abspath(__file__)); GD = D + '/../art/guides/'; SD = D + '/../art/sumber/'; B = '/tmp/bake'; W, H = 1536, 1024
+# sel: (sprite, tapak x, tapak y, piksel seunit dunia, y pusat, tanda). masuk = petak pintu di tepi kiri depan; laut = garis pantai pada y petak; hujung = hujung dinding
+S = lambda n, a, b, u, cy, **k: dict(sprite=n, tapak=[a, b], px_seunit=u, cy=cy, **k)
+HELAI = {
+ 'D01_rumah': dict(id='DLT-001', k=3, b=2, sel=[S('dr_0', 2, 2, 3.2, 350, masuk=-.36), S('dr_1', 2, 2, 3.2, 350, masuk=-.3), S('dr_2', 2, 2, 3.2, 350, masuk=-.28), S('dr_3', 2, 2, 3.2, 350, masuk=-.28), S('dr_4', 2, 2, 3.2, 350, masuk=0), S('dr_5', 2, 2, 3.2, 350, masuk=0)]),
+ 'D01_muara': dict(id='DLT-002', k=2, b=2, sel=[S('d_nelayan', 2, 2, 3.2, 350, masuk=-.3), S('d_pengkalan', 3, 3, 2.8, 296, laut=-.5), S('d_gudang', 3, 3, 3, 330, masuk=0), S('d_pasar', 3, 3, 3, 330, masuk=0)]),
+ 'D01_istana': dict(id='DLT-003', k=2, b=2, sel=[S('d_istana', 4, 4, 2.3, 346, masuk=0), S('d_balai', 3, 3, 3, 330, masuk=0), S('d_gerbang', 2, 2, 3.2, 350, masuk=0), S('d_serambi', 2, 2, 3.2, 350, masuk=0)]),
+ 'D01_kota': dict(id='DLT-004', k=3, b=2, sel=[S('d_pagar_x', 1, 1, 5, 330, hujung='x'), S('d_pagar_y', 1, 1, 5, 330, hujung='y'), S('d_bucu', 1, 1, 5, 330), S('d_pintu_x', 3, 1, 3.2, 330, hujung='x'), S('d_pintu_y', 1, 3, 3.2, 330, hujung='y'), S('d_menara', 2, 2, 3.2, 380, masuk=-.2)]),
+}
+def benda(a, had=90): a = np.asarray(a.convert('RGB')).astype(int); return (np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) < had
+def kotak(m): y, x = np.where(m); return [int(x.min()), int(y.min()), int(x.max()) + 1, int(y.max()) + 1]
+nak = [a for a in sys.argv[1:] if a[0] != '-'] or list(HELAI)
+if '--semak' in sys.argv:
+    rosak = 0
+    for n in nak:
+        f = SD + n + '.png'
+        if not os.path.exists(f): print(n, 'belum sampai'); continue
+        im = Image.open(f); g = json.load(open(GD + n + '.json')); r = []
+        if im.size != (W, H): r.append(f'saiz {im.size}')
+        else:
+            m = benda(im); tepi = np.asarray(im.convert('RGB')).astype(int)[::64, :4].reshape(-1, 3)
+            if np.abs(tepi - [255, 0, 255]).max() > 14: r.append('latar bukan #FF00FF rata')
+            for c in g['sel']:
+                x, y, w, h = c['sel']; q = m[y:y + h, x:x + w]
+                if q.sum() < 900: r.append(c['sprite'] + ' kosong'); continue
+                b = kotak(q); e = c['kotak']; lw = (b[2] - b[0]) / (e[2] - e[0]); had = .06 if g['id'] == 'DLT-004' else .18
+                if min(b[0], b[1], w - b[2], h - b[3]) < 8: r.append(f"{c['sprite']} terpotong atau rapat sangat {b}")
+                if abs(lw - 1) > had: r.append(f"{c['sprite']} lebar {lw:.2f}x panduan")
+                if abs(b[3] - e[3]) > 24: r.append(f"{c['sprite']} tapak lari {b[3] - e[3]} px")
+        rosak += bool(r); print(n, 'LULUS' if not r else 'REVISION_NEEDED: ' + '; '.join(r))
+    sys.exit(rosak)
+if '--jadual' in sys.argv:
+    for n in nak:
+        g = json.load(open(GD + n + '.json')); print(f"\n{g['id']} {n}\n\n| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for i, c in enumerate(g['sel']):
+            x, y, w, h = c['sel']; t = c['tapak']; A = lambda p: f"({round(p[0] + x)}, {round(p[1] + y)})"; k = c['kotak']; tanda = '; '.join(filter(None, ['entrance ' + A(c['pintu']) if 'pintu' in c else '', 'shoreline ' + A(c['pantai'][0]) + ' to ' + A(c['pantai'][1]) + ', sea on the front-left side' if 'pantai' in c else '', 'wall ends ' + A(c['hujung'][0]) + ' and ' + A(c['hujung'][1]) if 'hujung' in c else '']))
+            print(f"| {i + 1} | `{c['sprite']}` | {x}, {y}, {x + w}, {y + h} | {t[0]} x {t[1]} | {c['px_seunit']} | {A(c['pusat'])} | {', '.join(A(p) for p in c['berlian'])} | {k[0] + x}, {k[1] + y}, {k[2] + x}, {k[3] + y} | {tanda or 'none'} |")
+    sys.exit()
+baked = json.load(open(B + '/senarai.json'))
+for n in nak:
+    g = HELAI[n]; k, b = g['k'], g['b']; w, h = W // k, H // b; o = Image.new('RGB', (W, H), (255, 0, 255)); sel = []
+    for i, c in enumerate(g['sel']):
+        nm = c['sprite']; u = c['px_seunit']; cx, cy = w // 2, c['cy']; X, Y = i % k * w, i // k * h; a, d2 = c['tapak']; P = lambda x, y: (cx + (x - y) * 32 * u, cy + (x + y) * 16 * u)
+        cell = Image.new('RGBA', (w, h), (255, 0, 255, 0)); e = ImageDraw.Draw(cell); bl = [P(-a / 2, d2 / 2), P(-a / 2, -d2 / 2), P(a / 2, -d2 / 2), P(a / 2, d2 / 2)]
+        px, by = baked[nm][:2]; q = Image.open(f'{B}/pand/{nm}.png').convert('RGBA'); z = u / 5; q = q.resize((round(q.width * z), round(q.height * z)), Image.LANCZOS); p = np.asarray(q).astype(float).copy(); al = p[..., 3]
+        p[..., 3] = np.where((al < 190) & (p[..., :3].max(2) < 80), 0, al); p[..., 3] = np.where(p[..., 3] > 120, 255, 0); p[..., :3] = p[..., :3].mean(2, keepdims=True) * .6 + 78; isi = Image.new('RGBA', (w, h)); isi.paste(Image.fromarray(p.clip(0, 255).astype('uint8'), 'RGBA'), (round(cx - px / 2 * z), round(cy - px * by * z)))
+        from scipy import ndimage as nd
+        m = np.asarray(isi.getchannel('A')) > 0; l, j = nd.label(m, np.ones((3, 3))); s = np.bincount(l.ravel()); s[0] = 0; m = (s > 30)[l]; r = np.asarray(isi).copy(); r[..., 3] = m * 255; isi = Image.fromarray(r)
+        K0 = kotak(m); assert K0[0] > 20 and K0[1] > 20 and K0[2] < w - 20 and K0[3] < h - 20, (nm, K0, w, h)
+        e.polygon(bl, outline=(255, 255, 255, 255), width=3); cell.alpha_composite(isi); e = ImageDraw.Draw(cell); e.line([bl[0], bl[3], bl[2]], fill=(255, 255, 255, 255), width=2)
+        info = dict(sprite=nm, sel=[X, Y, w, h], kotak=K0, pusat=[cx, cy], tapak=[a, d2], petak=max(a, d2), px_seunit=u, berlian=[[round(v, 1) for v in t] for t in bl])
+        if 'masuk' in c: p0, p1, pc = P(c['masuk'] - .2, d2 / 2), P(c['masuk'] + .2, d2 / 2), P(c['masuk'], d2 / 2); e.line([p0, p1], fill=(0, 200, 60, 255), width=8); info['pintu'] = [round(pc[0]), round(pc[1])]
+        if 'laut' in c: p0, p1 = P(-a / 2, c['laut']), P(a / 2, c['laut']); e.line([p0, p1], fill=(0, 220, 255, 255), width=5); info['pantai'] = [[round(v) for v in p0], [round(v) for v in p1]]
+        if 'hujung' in c: pp = (P(-a / 2, 0), P(a / 2, 0)) if c['hujung'] == 'x' else (P(0, -d2 / 2), P(0, d2 / 2)); [e.ellipse((v[0] - 6, v[1] - 6, v[0] + 6, v[1] + 6), fill=(255, 60, 30, 255)) for v in pp]; info['hujung'] = [[round(v) for v in q] for q in pp]
+        for v in ((-14, 0, 14, 0), (0, -14, 0, 14)): e.line([cx + v[0], cy + v[1], cx + v[2], cy + v[3]], fill=(0, 90, 255, 255), width=4)
+        o.paste(cell, (X, Y), cell); sel.append(info)
+    o.save(GD + n + '_guide.png', optimize=True); json.dump(dict(id=g['id'], fail=n + '.png', era='daulat', helaian=1, ikon=0, sel=sel), open(GD + n + '.json', 'w')); print(n, len(sel))

@@ -3,6 +3,7 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { daulat } from './model_daulat.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 const PI = Math.PI, PPU = 32 * Math.SQRT2;
 const R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -122,6 +123,7 @@ Object.assign(MODEL, {
   ikon_dagang() { cy('kayug', 0, 0, 0, .26, .22, .07, { s: 24 }); cy('emas', 0, .07, 0, .035, .03, .95); sp('emas', 0, 1.05, 0, .06); bar('emas', [-.42, .98, .42], [.42, .86, -.42], .028); for (const [e, h, k] of [[-1, .98, 'beras'], [1, .86, 'duit']]) { const x = e * .42, z = -e * .42; for (let i = 0; i < 3; i++) { const a = i * 2.1; bar('emas', [x, h, z], [x + Math.cos(a) * .2, h - .55, z + Math.sin(a) * .2], .008, { g: 0 }); } cy('emas', x, h - .6, z, .12, .23, .06, { s: 22 }); if (k == 'duit') for (let i = 0; i < 3; i++) cy('emas', x, h - .55 + i * .05, z, .1, .1, .045, { s: 18 }); else karung('putih', x, h - .56, z, 1.5); } },
   ikon_bina() { bar('kayu', [-.42, .1, .42], [.2, .75, -.2], .055); const q = new T.Euler(0, PI / 4, 0); bx('besi', .24, .66, -.24, .2, .22, .62, { ry: PI / 4 + PI / 2, rx: .0 }); papanT(.1, 0, .35, .8, .3, 3); },
 });
+daulat(MODEL, { bx, cy, sp, bar, poli, kotakPapan, dinding, bumbung, tingkap, karung, peti, tong, longgok, papanT, tangga, semak, orang, balak, rn });
 const siap = {}, dir = new T.Vector3(1, Math.SQRT2 * Math.tan(PI / 6), 1).normalize().multiplyScalar(15);
 function bina(n) { P = {}; sd = [...n].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7); if (n.startsWith('sawah')) sd = 99; MODEL[n](); const g = new T.Group(), E = []; for (const k in P) { const q = mergeGeometries(P[k]), e = new T.Mesh(q, m[k]); e.castShadow = e.receiveShadow = true; g.add(e); for (const a of P[k]) if (!a.tg) E.push(new T.EdgesGeometry(a, 40)); } if (E.length) g.add(new T.LineSegments(mergeGeometries(E), new T.LineBasicMaterial({ color: 0x2a1608, transparent: true, opacity: .4 }))); return g; }
 const gnd = new T.Mesh(new T.PlaneGeometry(14, 14), new T.ShadowMaterial({ opacity: .46 })); gnd.rotation.x = -PI / 2; gnd.receiveShadow = true; S.add(gnd);
