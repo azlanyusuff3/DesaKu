@@ -15,15 +15,82 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D03: the wider world (approved 2027-01-01)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-010 | `D03_carta_selat.png` | `guides/D03_carta_selat_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-011 | `D03_carta_lautan.png` | `guides/D03_carta_lautan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-012 | `D03_utusan.png` | `guides/D03_utusan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-013 | `D03_jong.png` | `guides/D03_jong_guide.png` | APPROVED_FOR_CHATGPT |
+
+DLT-005 to DLT-009 passed with no revision. The lancang matched the guide within 1 px in every cell, please keep that standard for the jong.
+
+### DLT-010 and DLT-011: painted sea charts
+
+**Exception: opaque, full-bleed 1536 x 1024, no magenta.** One chart of the strait, one of the wider ocean, in the same hand. The game draws port dots, names, routes, ships and colours on top.
+
+- Warm aged-parchment land with hand-inked coastlines, soft turquoise sea, small painted relief (hills, forest, rice terraces, river lines) and light wave marks. Calm and low contrast so labels stay readable on a phone 360 px wide.
+- Grey areas are land, blue-grey is sea. Follow the black coastlines within **15 px**, but draw them naturally with bays and small islands instead of straight segments. Where land is missing in the guide, small islands may be added only away from the cyan lines.
+- Keep the **green circles quiet**: no mountains, buildings or ornaments there. Red dots mark port positions: each must end up on a coast or river mouth, not in open sea.
+- Keep the cyan shipping lanes in open water. Do not paint the lanes, dots or circles.
+- No text, names, compass lettering, flags, borders, modern boundaries, people or real historical map copied. One small unlettered compass rose is welcome in an empty sea corner.
+
+DLT-010, the strait:
+
+| Port | Centre on sheet |
+| --- | --- |
+| Pasai | (269, 147) |
+| Kedah | (467, 102) |
+| Pahang | (666, 243) |
+| Palembang | (749, 659) |
+| Majapahit (Tuban coast) | (1216, 922) |
+| Melaka | (592, 336) |
+
+DLT-011, the ocean:
+
+| Port | Centre on sheet |
+| --- | --- |
+| Pasai | (799, 637) |
+| Kedah | (878, 620) |
+| Pahang | (957, 676) |
+| Palembang | (991, 842) |
+| Majapahit (Tuban coast) | (1178, 947) |
+| Ayutthaya | (883, 402) |
+| Ming (southern coast) | (1213, 189) |
+| Gujarat (Cambay) | (166, 218) |
+| Melaka | (928, 713) |
+
+### DLT-012: `D03_utusan.png`, eight envoys (4 x 2, cells 384 x 512)
+
+Flat #FF00FF background. Half-length portraits, facing slightly right, calm and dignified, same painter as the building sheets but with soft facial detail. Each fills 80 to 95% of the grey box height and ends in a clean cut at the waist. Fictional envoys, not portraits of known people. Clothing should be plausible for around 1400 and not exaggerated. No weapons drawn, no flags, no text, no magenta, pink or purple cloth.
+
+1. `utus_pasai` Pasai: older man, white folded headcloth, cream and green robe. 2. `utus_kedah` Kedah: middle-aged man, dark red folded headcloth, ochre jacket, checked cloth over the shoulder. 3. `utus_pahang` Pahang: younger man, indigo headcloth, brown jacket, simple gold armband. 4. `utus_palembang` Palembang: woman merchant-envoy, hair in a bun with a gold pin, gold and deep red cloth. 5. `utus_jawa` Majapahit: noble, hair tied up, patterned brown and indigo cloth, gold ear ornaments, modest covered chest. 6. `utus_siam` Ayutthaya: official, tall pale conical court hat, cream and gold jacket. 7. `utus_cina` Ming: official, black gauze hat with side wings, plain blue round-collar robe without a badge. 8. `utus_gujarat` Gujarat: merchant, white turban, trimmed beard, ivory robe with a saffron sash.
+
+### DLT-013: `D03_jong.png`, large trading jong (3 x 2)
+
+Rules are the same as DLT-007, including cell order: 1 bow down-right, 2 toward the viewer, 3 right, 4 up-right, 5 away, 6 as cell 1 with sails furled. Cells 1, 3 and 4 are mirrored by the packer. No water, wake, people or flags.
+
+A much bigger ship than the lancang: tall broad hull of thick dark planks with visible plank seams, no red strake, ochre gunwale, **three masts** with tilted rectangular woven-mat sails, large thatched cabin at the stern, crates and sacks. No Chinese battened sails, no European rigging, no gun ports. Hull length, mast positions, colours and waterline must match between cells within 4 px of the guide.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Length guide | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_jong_0` | 0, 0, 512, 512 | 4 x 1 | 2.3 | (256, 390) | (72, 335), (146, 298), (440, 445), (366, 482) | 90, 156, 399, 459 | none |
+| 2 | `d_jong_1` | 512, 0, 1024, 512 | 4 x 1 | 2.3 | (768, 390) | (584, 335), (658, 298), (952, 445), (878, 482) | 703, 133, 833, 487 | none |
+| 3 | `d_jong_7` | 1024, 0, 1536, 512 | 4 x 1 | 2.3 | (1280, 390) | (1096, 335), (1170, 298), (1464, 445), (1390, 482) | 1084, 162, 1476, 408 | none |
+| 4 | `d_jong_6` | 0, 512, 512, 1024 | 4 x 1 | 2.3 | (256, 902) | (72, 847), (146, 810), (440, 957), (366, 994) | 90, 641, 399, 971 | none |
+| 5 | `d_jong_5` | 512, 512, 1024, 1024 | 4 x 1 | 2.3 | (768, 902) | (584, 847), (658, 810), (952, 957), (878, 994) | 703, 626, 833, 999 | none |
+| 6 | `d_jong_gulung` | 1024, 512, 1536, 1024 | 4 x 1 | 2.3 | (1280, 902) | (1096, 847), (1170, 810), (1464, 957), (1390, 994) | 1114, 684, 1423, 971 | none |
+
 ## DAULAT batch D02: working town and port (approved 2027-01-01)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-005 | `D01_kerja.png` | `guides/D01_kerja_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-006 | `D02_pelabuhan.png` | `guides/D02_pelabuhan_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-007 | `D02_lancang.png` | `guides/D02_lancang_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-008 | `D02_ikon.png` | `guides/D02_ikon_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-009 | `D02_lambang.png` | `guides/D02_lambang_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-005 | `D01_kerja.png` | `guides/D01_kerja_guide.png` | INTEGRATED (2027-01-01, version 1.2.0) |
+| DLT-006 | `D02_pelabuhan.png` | `guides/D02_pelabuhan_guide.png` | INTEGRATED (2027-01-01, version 1.2.0) |
+| DLT-007 | `D02_lancang.png` | `guides/D02_lancang_guide.png` | INTEGRATED (2027-01-01, version 1.2.0) |
+| DLT-008 | `D02_ikon.png` | `guides/D02_ikon_guide.png` | INTEGRATED (2027-01-01, version 1.2.0) |
+| DLT-009 | `D02_lambang.png` | `guides/D02_lambang_guide.png` | INTEGRATED (2027-01-01, version 1.2.0) |
 
 Paint in this order without waiting between sheets and commit each one separately. The game runs on temporary models until they arrive. All "Rules for all DLT sheets" below still apply, with the exceptions noted per sheet. **Style reference is now `sumber/D01_rumah.png`, `D01_muara.png` and `D01_istana.png`**: same thatch, ridge poles, timber and line weight.
 

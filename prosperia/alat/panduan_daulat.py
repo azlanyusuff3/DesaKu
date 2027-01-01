@@ -17,6 +17,8 @@ HELAI = {
  'D02_pelabuhan': dict(id='DLT-006', k=3, b=2, sel=[S('d_syahbandar', 2, 2, 3.2, 355, masuk=0), S('d_tumpangan', 2, 2, 3.2, 355, masuk=0), S('d_api', 2, 2, 2.8, 392, masuk=-.1), S('d_limbungan', 3, 3, 2.3, 330, laut=-.5), S('d_lombong', 2, 2, 3.2, 360)]),
  'D02_lancang': dict(id='DLT-007', k=3, b=2, sel=[S('d_lancang_0', 3, 1, 2.6, 395), S('d_lancang_1', 3, 1, 2.6, 395), S('d_lancang_7', 3, 1, 2.6, 395), S('d_lancang_6', 3, 1, 2.6, 395), S('d_lancang_5', 3, 1, 2.6, 395), S('d_lancang_gulung', 3, 1, 2.6, 395)]),
  'D02_ikon': dict(id='DLT-008', k=3, b=2, ikon=1, sel=[dict(sprite='ikon_' + n) for n in 'timah lada kain cengkih sutera tembikar'.split()]),
+ 'D03_utusan': dict(id='DLT-012', k=4, b=2, ikon=1, sel=[dict(sprite='utus_' + n) for n in 'pasai kedah pahang palembang jawa siam cina gujarat'.split()]),
+ 'D03_jong': dict(id='DLT-013', k=3, b=2, sel=[S('d_jong_0', 4, 1, 2.3, 390), S('d_jong_1', 4, 1, 2.3, 390), S('d_jong_7', 4, 1, 2.3, 390), S('d_jong_6', 4, 1, 2.3, 390), S('d_jong_5', 4, 1, 2.3, 390), S('d_jong_gulung', 4, 1, 2.3, 390)]),
 }
 def benda(a, had=90): a = np.asarray(a.convert('RGB')).astype(int); return (np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) < had
 def kotak(m): y, x = np.where(m); return [int(x.min()), int(y.min()), int(x.max()) + 1, int(y.max()) + 1]
@@ -67,7 +69,7 @@ for n in nak:
         from scipy import ndimage as nd
         m = np.asarray(isi.getchannel('A')) > 0; l, j = nd.label(m, np.ones((3, 3))); s = np.bincount(l.ravel()); s[0] = 0; m = (s > 30)[l]; r = np.asarray(isi).copy(); r[..., 3] = m * 255; isi = Image.fromarray(r)
         K0 = kotak(m); assert K0[0] > 20 and K0[1] > 20 and K0[2] < w - 20 and K0[3] < h - 20, (nm, K0, w, h)
-        kpl = nm.startswith('d_lancang')
+        kpl = nm.startswith(('d_lancang', 'd_jong'))
         if not kpl: e.polygon(bl, outline=(255, 255, 255, 255), width=3)
         cell.alpha_composite(isi); e = ImageDraw.Draw(cell); kpl or e.line([bl[0], bl[3], bl[2]], fill=(255, 255, 255, 255), width=2)
         info = dict(sprite=nm, sel=[X, Y, w, h], kotak=K0, pusat=[cx, cy], tapak=[a, d2], petak=max(a, d2), px_seunit=u, berlian=[[round(v, 1) for v in t] for t in bl])
