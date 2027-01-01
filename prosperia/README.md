@@ -9,6 +9,7 @@ Game bina bandar dan empayar maritim Melayu, latar sekitar 1400. Dibina atas enj
 | `peta.js` | Bentuk tanah. `binaPeta(true)` tambah Bukit Diraja dan dusun kelapa atas peta asal, jadi simpanan lama tak terjejas |
 | `sim.js` | Simulasi tanpa DOM. Bahagian DAULAT: `baruDaulat`, `MISI_D`, `syaratTahap`, `tempahBukit`, `jawabUtusan`, `amaranMakan`, `punca`, `masalah` (semakan simpanan) |
 | `pelabuhan.js` | Fasa 2: kapal, giliran, harga, duti, kejutan pasaran, lancang. Semua keadaan dalam `S.plb`. Setiap unit muatan berpindah satu demi satu, jadi simpan di tengah punggah selamat |
+| `alam.js`, `carta.js` | Fasa 3: lapan kuasa, hubungan, utusan, tuntutan (`S.alam`), dan carta dunia. `alam.js` mengubah pelabuhan hanya melalui `pel.luar` |
 | `sembang.js`, `sembang_daulat.js` | Enjin suara rakyat, dan ayat DAULAT. Topik baru masuk `T` dalam `sembang_daulat.js`. Jangan guna benda yang belum wujud sekitar 1400 |
 | `lukis.js` | Kamera dan lukisan. `SPRD` pilih sprite DAULAT, `rupaDaulat` pilih pokok |
 | `utama.js`, `index.html`, `gaya.css` | Gelung, sentuhan, panel, bunyi, simpanan |
@@ -29,6 +30,7 @@ node prosperia/uji/sim.test.js
 node prosperia/uji/sembang.test.js
 node prosperia/uji/daulat.test.js
 node prosperia/uji/pelabuhan.test.js
+node prosperia/uji/alam.test.js
 python3 prosperia/uji/main.py /tmp/daulat
 ```
 `main.py` ialah emulasi Chrome saiz iPhone dengan sentuhan, bukan ujian iPhone fizikal atau Safari. Ia perlukan sejarah git penuh (commit `ed17ecf`).
@@ -37,8 +39,10 @@ python3 prosperia/uji/main.py /tmp/daulat
 ```
 mkdir -p /tmp/bake && cd /tmp/bake && npm init -y && npm i three@0.160 esbuild
 python3 prosperia/alat/bakar.py d_ dr_                  # model sementara DAULAT
-python3 prosperia/alat/pek_daulat.py                    # gambar/daulat.webp, guna lukisan D01_* dan D02_* kalau ada
+python3 prosperia/alat/pek_daulat.py                    # gambar/daulat.webp, guna lukisan D0x_* kalau ada, termasuk carta D03
+python3 prosperia/alat/lambang.py                       # ikon app dari D02_lambang.png
 python3 prosperia/alat/panduan_daulat.py --semak        # periksa lukisan ChatGPT
+python3 prosperia/alat/panduan_carta.py                 # panduan carta bila carta.js berubah
 python3 prosperia/alat/bukit.py                         # Bukit Diraja, jalankan bila BUKIT dalam peta.js berubah
 python3 prosperia/alat/bakar.py --panduan d_ dr_ && python3 prosperia/alat/panduan_daulat.py   # panduan baru
 ```

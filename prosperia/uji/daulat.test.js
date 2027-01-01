@@ -1,5 +1,5 @@
 // node prosperia/uji/daulat.test.js
-const a = require('assert'), fs = require('fs'); require('../peta.js'); require('../data.js'); require('../data_daulat.js'); require('../pelabuhan.js'); require('../sim.js'); const M = SIM, D = DATA; let n = 0; const uji = (t, f) => { f(); n++; console.log('ok', t); };
+const a = require('assert'), fs = require('fs'); require('../peta.js'); require('../data.js'); require('../data_daulat.js'); require('../pelabuhan.js'); require('../alam.js'); require('../sim.js'); const M = SIM, D = DATA; let n = 0; const uji = (t, f) => { f(); n++; console.log('ok', t); };
 const B = (...q) => { const c = M.binaan(...q); a(c.ok, q + ': ' + c.sebab); return c.b; }, baru = () => { M.baru('daulat'); M.ambilAcara(); return M.S; };
 const ac = []; const main = (s, f) => { for (let i = 0; i < s * 4; i++) { M.langkah(); ac.push(...M.ambilAcara()); if (f && f()) return true; } return false; };
 const asas = () => { const S = baru(); B('nelayan', 17, 37); M.binaJalan([[15, 37], [16, 37]]); B('pasar', 15, 34); B('rumah', 17, 31); B('rumah', 10, 34); B('sawah', 30, 34); B('kilangpadi', 19, 31); return S; };

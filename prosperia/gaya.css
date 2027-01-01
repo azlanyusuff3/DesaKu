@@ -197,3 +197,8 @@ dialog::backdrop{background:rgba(20,14,6,.55)}dialog h2{color:var(--emas2);font-
 .langkah.tinggi{padding:7px 0;border-bottom:1px solid var(--arang3);font-weight:600}.langkah.tinggi b{min-width:48px}
 .pilih3 button{min-width:46px;padding:0 7px}.baris>small{text-align:right;color:var(--malap)}
 .tab button{padding:0 2px}
+.bahaya{box-shadow:inset 0 0 0 1.5px #c8402c}.pilihan1.mati{box-shadow:inset 0 0 0 1px var(--arang3)}
+.tab.kecil button{height:44px;font-size:13px}.tab.kecil{margin-bottom:8px}#carta{margin-bottom:6px;aspect-ratio:3/2}
+.jalur{display:block;position:relative;height:9px;border-radius:9px;margin:9px 0 8px;background:linear-gradient(90deg,#b8331f 0 20%,#d9743a 20% 40%,#c9a24a 40% 70%,#8fb35a 70% 90%,#5c9a4c 90%)}.jalur i{position:absolute;top:-4px;width:5px;height:17px;margin-left:-2px;border-radius:3px;background:#fff6df;box-shadow:0 0 0 1.5px #2a1d15}
+.cipp{display:flex;flex-wrap:wrap;gap:7px}.cipp button{min-height:44px;padding:0 13px;border-radius:22px;background:var(--arang2);font-weight:700;font-size:13.5px;color:var(--malap)}.cipp button.on{background:var(--emas);color:#2a1c08}
+.rupa{float:right;margin:-4px -6px 4px 8px}.rupa canvas{width:84px;height:104px}
