@@ -18,6 +18,9 @@ HELAI = {
  'D02_lancang': dict(id='DLT-007', k=3, b=2, sel=[S('d_lancang_0', 3, 1, 2.6, 395), S('d_lancang_1', 3, 1, 2.6, 395), S('d_lancang_7', 3, 1, 2.6, 395), S('d_lancang_6', 3, 1, 2.6, 395), S('d_lancang_5', 3, 1, 2.6, 395), S('d_lancang_gulung', 3, 1, 2.6, 395)]),
  'D02_ikon': dict(id='DLT-008', k=3, b=2, ikon=1, sel=[dict(sprite='ikon_' + n) for n in 'timah lada kain cengkih sutera tembikar'.split()]),
  'D03_utusan': dict(id='DLT-012', k=4, b=2, ikon=1, sel=[dict(sprite='utus_' + n) for n in 'pasai kedah pahang palembang jawa siam cina gujarat'.split()]),
+ 'D06_kubu': dict(id='DLT-020', k=2, b=2, sel=[S('d_berek', 3, 3, 2.9, 330, masuk=0), S('d_gelanggang', 3, 3, 2.9, 320), S('d_kandang', 3, 3, 2.7, 350), S('d_puing', 1, 1, 5, 330)]),
+ 'D06_pasukan': dict(id='DLT-021', k=6, b=4, orang=1, sel=[dict(sprite=f'ps_{n}_{a}_{f}', px_seunit=9.5, tinggi=17.5, lebar=8) for a in (0, 1) for f in (0, 1) for n in 'keris lembing panah perompak pemanah hulu'.split()]),
+ 'D06_berat': dict(id='DLT-022', k=4, b=2, orang=1, sel=[dict(sprite=f'ps_{n}_{a}_{f}', px_seunit=7, tinggi=t, lebar=l) for n, t, l in (('lela', 18, 30), ('gajah', 40, 38)) for a in (0, 1) for f in (0, 1)]),
  'D05_penjajap': dict(id='DLT-017', k=3, b=2, sel=[S('d_penjajap_' + a, 4, 1, 2.5, 395) for a in '0 1 7 6 5 gulung'.split()]),
  'D05_ketua': dict(id='DLT-018', k=4, b=2, ikon=1, sel=[dict(sprite=n) for n in 'kp_karang kp_bakau kp_teluk pj_keris pj_lembing pj_panah pj_lela pj_gajah'.split()]),
  'D05_kesan': dict(id='DLT-019', k=4, b=2, ikon=1, sel=[dict(sprite='ks_' + n) for n in 'percik percik_besar asap_kecil asap_besar api_kecil api_besar serpihan panah'.split()]),
@@ -45,9 +48,14 @@ if '--semak' in sys.argv:
                 b = kotak(q); e = c['kotak']
                 if g['ikon']:
                     if min(b[0], b[1], w - b[2], h - b[3]) < 16: r.append(f"{c['sprite']} rapat tepi {b}")
-                    if max(b[2] - b[0], b[3] - b[1]) < 300: r.append(f"{c['sprite']} terlalu kecil {b}")
+                    if max(b[2] - b[0], b[3] - b[1]) < (200 if c['sprite'][:3] == 'ks_' else 300): r.append(f"{c['sprite']} terlalu kecil {b}")
                     continue
                 lw = (b[2] - b[0]) / (e[2] - e[0]); had = .06 if g['id'] == 'DLT-004' else .18
+                if g.get('orang'):
+                    if min(b[0], b[1], w - b[2], h - b[3]) < 4: r.append(f"{c['sprite']} rapat tepi {b}")
+                    if abs((b[3] - b[1]) / (e[3] - e[1]) - 1) > .3: r.append(f"{c['sprite']} tinggi {(b[3] - b[1]) / (e[3] - e[1]):.2f}x panduan")
+                    if abs(b[3] - e[3]) > 12: r.append(f"{c['sprite']} kaki lari {b[3] - e[3]} px")
+                    continue
                 if min(b[0], b[1], w - b[2], h - b[3]) < 8: r.append(f"{c['sprite']} terpotong atau rapat sangat {b}")
                 if abs(lw - 1) > had: r.append(f"{c['sprite']} lebar {lw:.2f}x panduan")
                 if abs(b[3] - e[3]) > 24: r.append(f"{c['sprite']} tapak lari {b[3] - e[3]} px")
@@ -56,7 +64,7 @@ if '--semak' in sys.argv:
 if '--jadual' in sys.argv:
     for n in nak:
         g = json.load(open(GD + n + '.json'))
-        if g['ikon']: continue
+        if g['ikon'] or g.get('orang'): continue
         print(f"\n{g['id']} {n}\n\n| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
         for i, c in enumerate(g['sel']):
             x, y, w, h = c['sel']; t = c['tapak']; A = lambda p: f"({round(p[0] + x)}, {round(p[1] + y)})"; k = c['kotak']; tanda = '; '.join(filter(None, ['entrance ' + A(c['pintu']) if 'pintu' in c else '', 'shoreline ' + A(c['pantai'][0]) + ' to ' + A(c['pantai'][1]) + ', sea on the front-left side' if 'pantai' in c else '', 'wall ends ' + A(c['hujung'][0]) + ' and ' + A(c['hujung'][1]) if 'hujung' in c else '']))
@@ -68,6 +76,13 @@ for n in nak:
     for i, c in enumerate(g['sel']):
         nm = c['sprite']
         if g.get('ikon'): X, Y = i % k * w, i // k * h; ImageDraw.Draw(o).rounded_rectangle((X + 56, Y + 56, X + w - 56, Y + h - 56), 40, fill=(205, 205, 205)); sel.append(dict(sprite=nm, sel=[X, Y, w, h], kotak=[56, 56, w - 56, h - 56])); continue
+        if g.get('orang'):   # patung mudah: kotak badan, tapak kaki di sauh
+            X, Y = i % k * w, i // k * h; u = c['px_seunit']; t, l = c['tinggi'] * u, c['lebar'] * u; cx, cy = w // 2, round(h - (34 if h < 300 else 120)); e = ImageDraw.Draw(o); belakang = nm.split('_')[2] == '1'; langkah = nm[-1] == '1'; G1, G2 = (205,) * 3, (150,) * 3
+            if 'gajah' in nm or 'lela' in nm: e.rounded_rectangle((X + cx - l / 2, Y + cy - t * (.68 if 'gajah' in nm else .55), X + cx + l / 2, Y + cy), 24, fill=G1); hx = X + cx - (0 if 'gajah' in nm else l * .3); e.ellipse((hx - 5 * u / 2, Y + cy - t, hx + 5 * u / 2, Y + cy - t + 5 * u), fill=G2)
+            else: e.ellipse((X + cx - t * .15, Y + cy - t, X + cx + t * .15, Y + cy - t * .7), fill=G2); e.rounded_rectangle((X + cx - t * .17, Y + cy - t * .7, X + cx + t * .17, Y + cy - t * .3), 8, fill=G1); [e.line((X + cx + s * t * .08, Y + cy - t * .32, X + cx + s * t * (.16 if langkah else .07), Y + cy - (t * .05 if langkah and s > 0 else 0)), fill=G2, width=round(t * .1)) for s in (-1, 1)]
+            ax, ay = (1, .5) if not belakang else (1, -.5); e.line((X + cx, Y + cy - t * .5, X + cx + ax * 44, Y + cy - t * .5 + ay * 44), fill=(0, 200, 60), width=5)
+            for v in ((-9, 0, 9, 0), (0, -9, 0, 9)): e.line([X + cx + v[0], Y + cy + v[1], X + cx + v[2], Y + cy + v[3]], fill=(0, 90, 255), width=3)
+            sel.append(dict(sprite=nm, sel=[X, Y, w, h], kotak=[round(cx - l / 2), round(cy - t), round(cx + l / 2), cy], pusat=[cx, cy], px_seunit=u, petak=1)); continue
         u = c['px_seunit']; cx, cy = w // 2, c['cy']; X, Y = i % k * w, i // k * h; a, d2 = c['tapak']; P = lambda x, y: (cx + (x - y) * 32 * u, cy + (x + y) * 16 * u)
         cell = Image.new('RGBA', (w, h), (255, 0, 255, 0)); e = ImageDraw.Draw(cell); bl = [P(-a / 2, d2 / 2), P(-a / 2, -d2 / 2), P(a / 2, -d2 / 2), P(a / 2, d2 / 2)]
         px, by = baked[nm][:2]; q = Image.open(f'{B}/pand/{nm}.png').convert('RGBA'); z = u / 5; q = q.resize((round(q.width * z), round(q.height * z)), Image.LANCZOS); p = np.asarray(q).astype(float).copy(); al = p[..., 3]
@@ -84,4 +99,4 @@ for n in nak:
         if 'hujung' in c: pp = (P(-a / 2, 0), P(a / 2, 0)) if c['hujung'] == 'x' else (P(0, -d2 / 2), P(0, d2 / 2)); [e.ellipse((v[0] - 6, v[1] - 6, v[0] + 6, v[1] + 6), fill=(255, 60, 30, 255)) for v in pp]; info['hujung'] = [[round(v) for v in q] for q in pp]
         for v in ((-14, 0, 14, 0), (0, -14, 0, 14)): e.line([cx + v[0], cy + v[1], cx + v[2], cy + v[3]], fill=(0, 90, 255, 255), width=4)
         o.paste(cell, (X, Y), cell); sel.append(info)
-    o.save(GD + n + '_guide.png', optimize=True); json.dump(dict(id=g['id'], fail=n + '.png', era='daulat', helaian=1, ikon=g.get('ikon', 0), sel=sel), open(GD + n + '.json', 'w')); print(n, len(sel))
+    o.save(GD + n + '_guide.png', optimize=True); json.dump(dict(id=g['id'], fail=n + '.png', era='daulat', helaian=1, ikon=g.get('ikon', 0), **({'orang': 1} if g.get('orang') else {}), sel=sel), open(GD + n + '.json', 'w')); print(n, len(sel))

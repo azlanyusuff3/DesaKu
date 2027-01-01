@@ -15,13 +15,57 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D06: defending Melaka on land (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-018 | `D05_ketua.png`, **cell 3 only** | `guides/D05_ketua_guide.png` | REVISION_NEEDED |
+| DLT-020 | `D06_kubu.png` | `guides/D06_kubu_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-021 | `D06_pasukan.png` | `guides/D06_pasukan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-022 | `D06_berat.png` | `guides/D06_berat_guide.png` | APPROVED_FOR_CHATGPT |
+
+All sheets: exactly 1536 x 1024, opaque, flat #FF00FF background, no text, no flags, nothing crossing a cell edge, no flat single-colour patches, no pink or purple.
+
+### DLT-018 revision: `D05_ketua.png`, cell 3 (`kp_teluk`), bounds 768, 0, 1152, 512
+
+The front of the indigo jacket has a modern **metal zipper**, from about (1004, 300) at the collar down to (1022, 418) at the waist, with a pull tab near (1006, 318). Repaint that strip as a plain overlapping cloth front with a narrow woven edge, or two small cloth ties. No zip, teeth, pull tab or metal buttons. Keep her face, headcloth, earrings, pose, size and position, and leave the other seven cells pixel for pixel as they are.
+
+### DLT-020: `D06_kubu.png`, land defence buildings (2 x 2)
+
+Same painter, light, palette and thatch as `D01_kota.png` and `D01_istana.png`. Follow the guide shapes, white footprint and blue anchor. No soft ground shadow outside the footprint. No people or animals.
+
+1. `d_berek`, warrior barracks: long raised timber hall, plank walls, row of small windows, thatched roof, open veranda, with a swept earth yard in front holding a rack of spears and two straw training dummies. 2. `d_gelanggang`, silat ground: packed earth court, low bamboo fence, open thatched pavilion at the back, two straw dummies, a small gong hung in the pavilion. Leave the middle of the court empty. 3. `d_kandang`, elephant stable: very sturdy round log posts, heavy log rails, high thatched roof over the back half, hay pile and a wooden water trough. No elephant. 4. `d_puing`, broken palisade on one tile: snapped and splintered sharpened logs, torn rope, scattered chips on trampled earth. Same log colour as `d_pagar_x` in D01_kota. No fire or smoke.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_berek` | 0, 0, 768, 512 | 3 x 3 | 2.9 | (384, 330) | (106, 330), (384, 191), (662, 330), (384, 469) | 123, 23, 661, 461 | entrance (245, 400) |
+| 2 | `d_gelanggang` | 768, 0, 1536, 512 | 3 x 3 | 2.9 | (1152, 320) | (874, 320), (1152, 181), (1430, 320), (1152, 459) | 900, 57, 1416, 447 | none |
+| 3 | `d_kandang` | 0, 512, 768, 1024 | 3 x 3 | 2.7 | (384, 862) | (125, 862), (384, 732), (643, 862), (384, 992) | 137, 552, 641, 985 | none |
+| 4 | `d_puing` | 768, 512, 1536, 1024 | 1 x 1 | 5 | (1152, 842) | (992, 842), (1152, 762), (1312, 842), (1152, 922) | 1005, 713, 1300, 916 | none |
+
+### DLT-021: `D06_pasukan.png`, walking warriors (6 columns x 4 rows, cells 256 x 256)
+
+Tiny map figures, drawn in the game about 17 world units tall (40 to 60 px on a phone). **Strong simple silhouettes and clear colour blocks matter more than detail.** Same painted style as the buildings. Feet on the blue anchor, height within 10% of the guide mannequin. Weapons may reach past the mannequin but must stay at least 6 px inside the cell.
+
+Columns: 1 `keris` hulubalang (dark red headcloth, quilted brown vest, keris in hand, small round shield). 2 `lembing` (brown headcloth, long spear, tall wooden shield). 3 `panah` (green headcloth and shirt, bow). 4 `perompak` raider (rust headcloth, bare forearms, dark vest, short broad blade). 5 `pemanah` raider archer (grey headcloth, dark clothes, bow). 6 `hulu` enemy kingdom warrior (indigo and white clothes, metal-studded round shield, spear).
+
+Rows: 1 walking toward the **lower right**, seen from the front, feet together. 2 same direction, mid-step. 3 walking toward the **upper right**, seen from behind, feet together. 4 same direction, mid-step. The green line in each cell shows the direction. Rows 1 and 2 must be the same person with only legs and arms moving, and so must rows 3 and 4. The game mirrors these for the other two directions. Melaka's units (columns 1 to 3) use warm red, brown and green. Enemies (columns 4 to 6) use darker, colder tones, so the sides read apart at a glance. Nobody is hurt, no blood.
+
+Cell for column c and row r (both from 0): x = 256c to 256c + 256, y = 256r to 256r + 256. Sprite order left to right, then top to bottom, as in `guides/D06_pasukan.json`.
+
+### DLT-022: `D06_berat.png`, heavy units (4 x 2, cells 384 x 512)
+
+Same style, directions and frame logic as DLT-021: in each row, cells 1 and 2 face the lower right (still, then mid-step), cells 3 and 4 face the upper right from behind (still, then mid-step). Feet or sledge base on the blue anchor.
+
+Row 1, `lela`: small bronze swivel gun on a low wooden sledge, pulled by one gunner with a grey headcloth and leather apron. Cells 2 and 4 show him mid-step. No wheels and no smoke. Row 2, `gajah`: Asian war elephant with short tusks, a red and brown woven cloth on its back, and a handler with a cream headcloth sitting behind the head. Calm and healthy, no armour plates, no tower, no wounds. Cells 2 and 4 show the walking step.
+
 ## DAULAT batch D05: war at sea and the first warriors (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-017 | `D05_penjajap.png` | `guides/D05_penjajap_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-018 | `D05_ketua.png` | `guides/D05_ketua_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-019 | `D05_kesan.png` | `guides/D05_kesan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-017 | `D05_penjajap.png` | `guides/D05_penjajap_guide.png` | INTEGRATED (2027-01-02, version 1.5.0) |
+| DLT-018 | `D05_ketua.png` | `guides/D05_ketua_guide.png` | REVISION_NEEDED, cell 3 only (in game meanwhile, version 1.5.0) |
+| DLT-019 | `D05_kesan.png` | `guides/D05_kesan_guide.png` | INTEGRATED (2027-01-02, version 1.5.0) |
 
 Draw in this order. All sheets: exactly 1536 x 1024, opaque, flat #FF00FF background, no text, no flags, nothing crossing a cell edge, no flat single-colour patches.
 

@@ -11,6 +11,7 @@ Game bina bandar dan empayar maritim Melayu, latar sekitar 1400. Dibina atas enj
 | `pelabuhan.js` | Fasa 2: kapal, giliran, harga, duti, kejutan pasaran, lancang. Semua keadaan dalam `S.plb`. Setiap unit muatan berpindah satu demi satu, jadi simpan di tengah punggah selamat |
 | `istana.js` | Fasa 4: istana, tujuh pembesar, rasuah, perkahwinan, pewaris dan takhta (`S.ist`). Semua orang rekaan |
 | `armada.js` | Fasa 5: lanun, rondaan, penjajap dan pertempuran laut (`S.arm`). Mengubah pelabuhan hanya melalui `pel.luar` |
+| `darat.js` | Fasa 6: pasukan, pendaratan musuh, pagar yang boleh pecah (`S.drt`). Medan laluan diterbitkan, tak disimpan |
 | `alam.js`, `carta.js` | Fasa 3: lapan kuasa, hubungan, utusan, tuntutan (`S.alam`), dan carta dunia. `alam.js` mengubah pelabuhan hanya melalui `pel.luar` |
 | `sembang.js`, `sembang_daulat.js` | Enjin suara rakyat, dan ayat DAULAT. Topik baru masuk `T` dalam `sembang_daulat.js`. Jangan guna benda yang belum wujud sekitar 1400 |
 | `lukis.js` | Kamera dan lukisan. `SPRD` pilih sprite DAULAT, `rupaDaulat` pilih pokok |
@@ -35,6 +36,7 @@ node prosperia/uji/pelabuhan.test.js
 node prosperia/uji/alam.test.js
 node prosperia/uji/istana.test.js
 node prosperia/uji/armada.test.js
+node prosperia/uji/darat.test.js
 python3 prosperia/uji/main.py /tmp/daulat
 ```
 `main.py` ialah emulasi Chrome saiz iPhone dengan sentuhan, bukan ujian iPhone fizikal atau Safari. Ia perlukan sejarah git penuh (commit `ed17ecf`).
