@@ -1,6 +1,6 @@
 @font-face{font-family:Marcellus;src:url(fon/marcellus.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Figtree;src:url(fon/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
-:root{--arang:#25221e;--arang2:#332e28;--arang3:#453e35;--emas:#e3ac45;--emas2:#ffd98a;--gading:#f8efdc;--malap:#bfb29c;--merah:#e2705a;--hijau:#9cc264;--l:max(10px,env(safe-area-inset-left));--r:max(10px,env(safe-area-inset-right));--t:max(8px,env(safe-area-inset-top));--b:max(8px,env(safe-area-inset-bottom))}
+:root{--arang:#2a1d15;--arang2:#38281d;--arang3:#4d3828;--emas:#e3ac45;--emas2:#ffd98a;--gading:#f8efdc;--malap:#bfb29c;--merah:#e2705a;--hijau:#9cc264;--l:max(10px,env(safe-area-inset-left));--r:max(10px,env(safe-area-inset-right));--t:max(8px,env(safe-area-inset-top));--b:max(8px,env(safe-area-inset-bottom))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
 html,body{height:100%;overflow:hidden;background:#1f4a5c;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font:500 14px/1.4 Figtree,system-ui,sans-serif;color:var(--gading)}
 html,body{overflow:clip}
@@ -16,7 +16,7 @@ b{font-weight:700;font-variant-numeric:tabular-nums}
 .nama h1{font-size:26px;line-height:1;color:var(--emas2)}
 .nama p{font-size:12.5px;font-weight:600;margin-top:3px}
 .stat{right:var(--r);top:var(--t);display:flex;gap:2px;align-items:center;background:var(--arang);border-radius:13px;padding:0 3px 0 8px;height:48px;box-shadow:0 0 0 1.5px rgba(227,172,69,.55),0 4px 14px rgba(20,14,6,.35)}
-.cip{display:flex;align-items:center;gap:5px;padding:0 9px 0 0}
+.cip{min-height:44px;text-align:left;display:flex;align-items:center;gap:5px;padding:0 9px 0 0}
 .cip small{display:block;font-size:10px;line-height:1.1;color:var(--malap);font-weight:600}
 .cip b{display:block;font-size:14.5px;line-height:1.15}
 .cip b.kurang{color:var(--merah)}
@@ -170,3 +170,24 @@ dialog::backdrop{background:rgba(20,14,6,.55)}dialog h2{color:var(--emas2);font-
 #kekerapan{background:var(--arang3);color:var(--gading);border:1px solid var(--emas);border-radius:9px;padding:7px;font:inherit;min-height:44px}
 .catat{font-size:13px;color:var(--malap);margin:6px 0 6px 10px;padding-left:10px;border-left:2px solid var(--emas)}
 @media(max-height:430px){.gelem{max-width:222px;font-size:12px}.gelem.minta .mk{width:34px;height:34px}}
+
+/* DAULAT */
+.stat .cip:active{opacity:.7}.cip svg.ik{width:22px;height:22px}
+.bar svg{width:44px;height:36px}.bar button{position:relative}
+.bar button.ada:after{content:"";position:absolute;right:13px;top:6px;width:11px;height:11px;border-radius:50%;background:#e2553c;box-shadow:0 0 0 2px var(--arang)}
+.kotak{background:var(--arang2);border-radius:12px;padding:11px 13px;margin-bottom:10px}.kotak b{font-size:15.5px;color:var(--emas2)}.kotak .besar{font-size:22px}.kotak p{margin-top:3px}.kotak .prog{display:block}
+.cari{display:block;margin:2px 0 8px 21px;color:var(--emas2);box-shadow:inset 0 0 0 1px rgba(227,172,69,.5)}
+.stt+.cari{margin:6px 0 10px}
+.syarat .baris{border-bottom:0}.syarat{border-bottom:1px solid var(--arang3)}
+.akan{opacity:.72}.akan .fasa{flex:none}
+.pilihan1{display:block;width:100%;text-align:left;background:var(--arang2);border-radius:12px;padding:11px 13px;margin-top:9px;min-height:56px;box-shadow:inset 0 0 0 1.5px var(--emas)}.pilihan1 b{font-size:15px;color:var(--emas2)}.pilihan1 small{display:block;font-size:13px;color:var(--gading);margin-top:2px}.pilihan1 .x{color:#ff9d86}.pilihan1:disabled b,.pilihan1:disabled small:not(.x){opacity:.5}
+.istanaK{background:linear-gradient(#9fc7a4,#5d8a45)}
+.lambang h1 small{display:block;font:600 14px/1.3 Figtree,sans-serif;color:var(--gading);letter-spacing:.02em}
+#lama{grid-column:1/-1;min-height:44px}#lama[hidden]{display:none}
+.daulat #hTahap{max-width:180px}
+@media (orientation:portrait) and (max-width:700px){.stat .cip{gap:3px;padding:0 1px}.thn b{font-size:13px}.cip svg.ik{width:19px;height:19px}}
+@media (max-width:780px) and (orientation:landscape){.cip svg.ik{width:20px}}
+.daulat .nama{background:rgba(42,29,21,.78);border-radius:11px;padding:6px 11px 7px;right:auto}
+@media (orientation:portrait) and (max-width:700px){.daulat .nama h1{font-size:20px}.daulat .nama{max-width:calc(100vw - var(--l) - var(--r) - 190px)}.daulat .nama p{font-size:11.5px}}
+@media (orientation:landscape) and (max-width:1000px){.adaP .nama{display:none}}
+@media (max-width:780px) and (orientation:landscape){.daulat .nama p{display:none}.daulat .nama{padding:5px 9px}.misi{top:calc(var(--t) + 48px)}.laju button{width:40px}.stat{padding-left:5px}}

@@ -26,7 +26,7 @@ function hutan(x, y) {
   const d = Math.hypot(x - 15, (y - 34) * 1.1); if (d < 11) f -= (11 - d) * .12;                       // ruang lapang di pekan
   return f;
 }
-const DARAT = 0, PASIR = 1, LAUT = 2, SUNGAI = 3, BATU = 4, SUBUR = 5;
+const DARAT = 0, PASIR = 1, LAUT = 2, SUNGAI = 3, BATU = 4, SUBUR = 5, TBUKIT = 6;
 function jenis(x, y) {
   const cx = x + .5, cy = y + .5, l = laut(cx, cy);
   if (l > -.12) return LAUT;
@@ -35,9 +35,18 @@ function jenis(x, y) {
   if (batuan(cx, cy) > .3) return BATU;
   return subur(cx, cy) > .5 ? SUBUR : DARAT;
 }
-function binaPeta() {
+// DAULAT: Bukit Diraja di tebing timur. Lapisan atas peta asal, jadi save Prosperia lama tak terjejas. Gambar: alat/bukit.js
+const BUKIT = { x: 27.5, y: 15.5, r: 3.7, R: 6, h: 58, kaki: [[27, 22], [28, 22], [26, 22]] };
+const jarakBukit = (x, y) => Math.pow(Math.pow(Math.abs(x - BUKIT.x), 2.6) + Math.pow(Math.abs(y - BUKIT.y), 2.6), 1 / 2.6);
+const tinggi = (x, y) => { const d = jarakBukit(x, y); return d >= BUKIT.R ? 0 : BUKIT.h * lem(BUKIT.R, BUKIT.r, d); };
+function binaPeta(daulat) {
   const t = new Uint8Array(N * N), p = new Uint8Array(N * N);   // p: 0 tiada, 1.. jenis pokok
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x; t[i] = jenis(x, y); p[i] = pokokDi(x, y, t[i]); }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x; t[i] = jenis(x, y); p[i] = pokokDi(x, y, t[i]); if (!daulat) continue;
+    const d = jarakBukit(x + .5, y + .5), r = h2(x * 17 + 3, y * 11 + 29), cx = x + .5, cy = y + .5;
+    if (d < BUKIT.R + .35) { t[i] = TBUKIT; p[i] = d > BUKIT.r + .7 && !(Math.abs(cx - BUKIT.x) < 1.2 && cy > BUKIT.y) && r < .34 ? (r < .1 ? 8 : r < .2 ? 3 : 1) : 0; continue; }
+    if (BUKIT.kaki.some(k => k[0] == x && k[1] == y)) p[i] = 0;
+    // dusun kelapa: jalur belakang pantai di kedua-dua tebing
+    const L = laut(cx, cy); if ((t[i] == DARAT || t[i] == SUBUR) && !p[i] && L < -1.2 && L > -5 && !(x > 6 && x < 23 && y < 37) && sungai(cx, cy) < -1 && r < .3) p[i] = 8; }
   return { t, p };
 }
 // 1 pokok hujan, 2 buluh, 3 pisang, 4 bakau, 5 kelapa sawit, 6 halia bara, 7 lalang, 8 kelapa, 9 batu besar
@@ -53,5 +62,5 @@ function pokokDi(x, y, t) {
   return r < .018 ? (r2 < .5 ? 1 : 3) : r < .03 ? 6 : 0;
 }
 const dalamRantau = (x, y, m = 90) => { const X = (x - y) * 32, Y = (x + y + 1) * 16; return X > RANTAU.x0 + m && X < RANTAU.x1 - m && Y > RANTAU.y0 + m && Y < RANTAU.y1 - m; };
-G.PETA = { N, RANTAU, h2, ns, fb, lem, laut, sungai, sungaiX, pantai, batuan, subur, hutan, jenis, pokokDi, binaPeta, dalamRantau, DARAT, PASIR, LAUT, SUNGAI, BATU, SUBUR, PULAU };
+G.PETA = { N, RANTAU, h2, ns, fb, lem, laut, sungai, sungaiX, pantai, batuan, subur, hutan, jenis, pokokDi, binaPeta, dalamRantau, DARAT, PASIR, LAUT, SUNGAI, BATU, SUBUR, TBUKIT, PULAU, BUKIT, tinggi, jarakBukit };
 })(typeof globalThis !== 'undefined' ? globalThis : self);

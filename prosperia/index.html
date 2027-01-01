@@ -7,40 +7,35 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Prosperia">
-<meta name="description" content="Bina kampung nelayan jadi bandar pelabuhan. Hasilkan, dagang dan kembangkan Teluk Bayu.">
-<title>Prosperia</title>
+<meta name="apple-mobile-web-app-title" content="DAULAT">
+<meta name="description" content="Bina muara nelayan jadi empayar maritim Melayu. Bina, berdagang dan terima utusan di Muara Melaka.">
+<title>DAULAT - Empayar Melaka</title>
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" sizes="32x32" type="image/png" href="../ikon-32.png?v=4">
 <link rel="icon" sizes="192x192" type="image/png" href="../ikon-192.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" type="image/png" href="../ikon-180.png?v=4">
-<link rel="stylesheet" href="gaya.css?v=12">
+<link rel="stylesheet" href="gaya.css?v=13">
 </head>
 <body>
-<canvas id="cv" aria-label="Peta Teluk Bayu"></canvas>
-<div id="muat"><h1>Prosperia</h1><p>Teluk Bayu</p><i><b id="muatBar"></b></i></div>
+<canvas id="cv" aria-label="Peta bandar"></canvas>
+<div id="muat"><h1>DAULAT</h1><p>Empayar Melaka</p><i><b id="muatBar"></b></i></div>
 
-<header class="nama"><h1>Prosperia</h1><p id="hTahap">Teluk Bayu</p></header>
+<header class="nama"><h1 id="tajuk">DAULAT</h1><p id="hTahap">Muara Melaka</p></header>
 <section class="misi" id="misi" aria-live="polite"></section>
 
 <div class="stat">
-  <div class="cip"><canvas class="ik" data-ik="ikon_duit"></canvas><span><small>RM</small><b id="hWang">0</b></span></div>
-  <div class="cip"><canvas class="ik" data-ik="ikon_penduduk"></canvas><span><small>Penduduk</small><b id="hPop">0</b></span></div>
-  <div class="cip"><canvas class="ik" data-ik="ikon_papan"></canvas><span><small>Papan</small><b id="hPapan">0</b></span></div>
-  <div class="cip"><canvas class="ik" data-ik="ikon_beras"></canvas><span><small>Beras</small><b id="hBeras">0</b></span></div>
+  <button class="cip" data-p="khazanah" aria-label="Khazanah"><canvas class="ik" data-ik="ikon_duit"></canvas><span><small>Khazanah</small><b id="hWang">0</b></span></button>
+  <button class="cip" data-p="rakyat" aria-label="Rakyat"><canvas class="ik" data-ik="ikon_penduduk"></canvas><span><small>Rakyat</small><b id="hPop">0</b></span></button>
+  <button class="cip" data-p="hasil" aria-label="Makanan"><canvas class="ik" data-ik="ikon_beras"></canvas><span><small>Makanan</small><b id="hMakan">0</b></span></button>
+  <button class="cip" data-p="rakyat" aria-label="Kestabilan"><svg class="ik" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.400 9.200 8 11 4.600-1.800 8-6 8-11V5zm-1.200 13.800-3.600-3.600 1.500-1.500 2.100 2.100 4.600-4.600 1.500 1.500z"/></svg><span><small>Kestabilan</small><b id="hStabil">0</b></span></button>
+  <button class="cip thn" data-p="tahun" aria-label="Tahun"><span><small id="lTahun">Tahun</small><b id="hTahun">1400</b></span></button>
   <div class="laju" id="laju" role="group" aria-label="Kelajuan">
     <button data-l="0" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><button data-l="1">1×</button><button data-l="2">2×</button><button data-l="5">5×</button>
   </div>
   <button class="gear" id="bMenu" aria-label="Menu utama"><svg viewBox="0 0 24 24"><path d="M4 6h16v2.200H4zM4 10.900h16v2.200H4zM4 15.800h16V18H4z"/></svg></button>
 </div>
 
-<nav class="bar" id="bar">
-  <button data-p="bina"><canvas data-ik="ikon_bina"></canvas>Bina</button>
-  <button data-p="hasil"><canvas data-ik="ikon_padi"></canvas>Hasil</button>
-  <button data-p="dagang"><canvas data-ik="ikon_dagang"></canvas>Dagang</button>
-  <button data-p="kapal"><canvas data-ik="kapal_0"></canvas>Kapal</button>
-  <button data-p="peta"><canvas data-ik="ikon_peta"></canvas>Peta</button>
-</nav>
+<nav class="bar" id="bar"></nav>
 
 <button class="sembang" id="bSembang" data-p="sembang" aria-label="Arkib penduduk"><span><i class="mk" style="background-image:url(gambar/muka.webp?v=1);background-position:0 0"></i></span><b id="kiraS">0</b></button>
 <button class="gelem" id="gelem" aria-live="polite" hidden></button>
@@ -49,16 +44,17 @@
 <section class="letak" id="letak" aria-live="polite"></section>
 <div class="toast" id="toast" role="status"></div>
 <dialog id="utama" aria-labelledby="tajukGame">
-  <div class="lambang"><img src="../ikon-192.png?v=4" alt="" width="92" height="92"><div><h1 id="tajukGame">Prosperia</h1><p id="ringkas"></p></div></div>
+  <div class="lambang"><img src="../ikon-192.png?v=4" alt="" width="92" height="92"><div><h1 id="tajukGame">DAULAT</h1><p id="ringkas"></p></div></div>
   <div class="pilihan">
     <button id="sambung" class="btn u">Sambung permainan</button>
-    <button id="baru" class="btn">Permainan baharu</button>
+    <button id="baru" class="btn">Kempen baharu</button>
+    <button id="lama" class="btn" hidden>Teluk Bayu lama (Prosperia)</button>
     <button id="tetap" class="btn">Tetapan</button>
     <button id="ajar" class="btn">Cara main</button>
     <button id="kemas"><span id="versi"></span><b id="hasilVer" aria-live="polite">Semak kemas kini ↻</b></button>
   </div>
 </dialog>
 <dialog id="dlg"></dialog>
-<script src="peta.js?v=3"></script><script src="data.js?v=3"></script><script src="sim.js?v=4"></script><script src="sembang.js?v=11"></script><script src="gambar/atlas.js?v=3"></script><script src="lukis.js?v=11"></script><script src="utama.js?v=12"></script>
+<script src="peta.js?v=4"></script><script src="data.js?v=3"></script><script src="data_daulat.js?v=1"></script><script src="sim.js?v=5"></script><script src="sembang_daulat.js?v=1"></script><script src="sembang.js?v=12"></script><script src="gambar/atlas.js?v=3"></script><script src="gambar/daulat.js?v=1"></script><script src="lukis.js?v=12"></script><script src="utama.js?v=13"></script>
 </body>
 </html>

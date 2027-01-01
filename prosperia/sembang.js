@@ -17,7 +17,7 @@ function rujuk() { const S = M.S, rm = S.b.filter(b => b.k == 'rumah'), j = M.ke
 
 /* Topik: id, bila (syarat) atau e (peristiwa), p keutamaan, r rehat saat sebelum boleh ulang, m mesej [siapa, ayat, muka], q pilihan [ayat kau, balasan, kesan]
    muka: 0 biasa, 1 gembira, 2 risau. kesan: { h: suka hati, janji: bangunan } */
-const T = [
+const T_P = [
   // ---- masalah sebenar
   { id: 'lapar', p: 9, r: 150, bila: c => c.makan < 3 && c.lapar > 0, m: [
     [['senah', 'Ketua, pasar kosong ni. Mak cik nak masak apa?', 2], ['farid', 'Saya dari pagi minum air je', 0], ['yati', 'Anak saya dah tanya dua kali bila nak makan', 0]],
@@ -109,38 +109,41 @@ const T = [
   { id: 's_kelas', p: 1, r: 1500, bila: c => ada('sekolah'), m: [[['aina', 'Karangan hari ni tajuk "Cita-cita saya". Lima orang nak jadi ketua', 1], ['lina', 'Bersaing la ketua lepas ni', 0]]] },
   { id: 's_bot', p: 1, r: 1500, m: [[['lina', 'Aku duduk jeti tengok kapal. Tenang gila', 0], ['farid', 'Aku duduk jeti angkat guni. Tak tenang', 0]]] },
 ];
-const SALAM = [['aina', 'Assalamualaikum ketua. Saya masukkan ketua dalam group kampung ye', 1], ['senah', 'Ha masuk pun. Senang sikit nak mengadu', 1], ['din', 'Mak cik, baru masuk dah nak mengadu', 0]];
-const TUNAI = { warung: ['senah', 'Ketua memang pegang janji. Nasi lemak pertama percuma', 1], nelayan: ['din', 'Bos cakap buat, bos buat. Respek', 0], surau: ['abu', 'Janji ditunaikan. Terima kasih nak', 1], menara: ['lina', 'Ketua janji, ketua buat. Terbaik', 0], sekolah: ['aina', 'Ketua ingat rupanya. Terharu saya', 1], klinik: ['yati', 'Betul-betul dia buat klinik. Saya tarik balik gosip saya', 0], rumah: ['farid', 'Dah tambah rumah. Terima kasih bos', 0], pokok: ['lina', 'Dah ada pokok! Cantik kan aku cakap', 0] };
-const TAGIH = { warung: ['senah', 'Ketua, warung tu macam mana? Kuali mak cik dah berhabuk', 2], nelayan: ['din', 'Bos, bangsal hari tu jadi ke tak?', 0], surau: ['abu', 'Surau yang kita cakap hari tu, jangan lupa ye', 2], menara: ['lina', 'Ketuaaa menara air. Rambut aku', 0], sekolah: ['aina', 'Ketua, maaf tanya lagi. Sekolah tu bila agaknya?', 2], klinik: ['yati', 'Klinik tu janji ke atau cakap-cakap je?', 0], rumah: ['farid', 'Bos kata nak tambah rumah. Saya masih buat kerja tiga orang ni', 0], pokok: ['lina', 'Pokok mana pokok', 0] };
+const SALAM_P = [['aina', 'Assalamualaikum ketua. Saya masukkan ketua dalam group kampung ye', 1], ['senah', 'Ha masuk pun. Senang sikit nak mengadu', 1], ['din', 'Mak cik, baru masuk dah nak mengadu', 0]];
+const TUNAI_P = { warung: ['senah', 'Ketua memang pegang janji. Nasi lemak pertama percuma', 1], nelayan: ['din', 'Bos cakap buat, bos buat. Respek', 0], surau: ['abu', 'Janji ditunaikan. Terima kasih nak', 1], menara: ['lina', 'Ketua janji, ketua buat. Terbaik', 0], sekolah: ['aina', 'Ketua ingat rupanya. Terharu saya', 1], klinik: ['yati', 'Betul-betul dia buat klinik. Saya tarik balik gosip saya', 0], rumah: ['farid', 'Dah tambah rumah. Terima kasih bos', 0], pokok: ['lina', 'Dah ada pokok! Cantik kan aku cakap', 0] };
+const TAGIH_P = { warung: ['senah', 'Ketua, warung tu macam mana? Kuali mak cik dah berhabuk', 2], nelayan: ['din', 'Bos, bangsal hari tu jadi ke tak?', 0], surau: ['abu', 'Surau yang kita cakap hari tu, jangan lupa ye', 2], menara: ['lina', 'Ketuaaa menara air. Rambut aku', 0], sekolah: ['aina', 'Ketua, maaf tanya lagi. Sekolah tu bila agaknya?', 2], klinik: ['yati', 'Klinik tu janji ke atau cakap-cakap je?', 0], rumah: ['farid', 'Bos kata nak tambah rumah. Saya masih buat kerja tiga orang ni', 0], pokok: ['lina', 'Pokok mana pokok', 0] };
 const NAMAJ = { pokok: 'Tanam pokok' };
 
+// DAULAT guna suara sendiri (sembang_daulat.js); Prosperia lama kekal
+const X = G.SEMBANG_DAULAT, dl = () => M.daulat && !!X, tp = () => dl() ? X.T : T_P, SALAM = () => dl() ? X.SALAM : SALAM_P, TUNAI = () => dl() ? X.TUNAI : TUNAI_P, TAGIH = () => dl() ? X.TAGIH : TAGIH_P, HADLOG = () => dl() ? 240 : 70;
+const WATAK_D = X ? Object.fromEntries(Object.keys(WATAK).map(k => [k, { ...WATAK[k], nama: X.NAMA[k], di: X.DI[k] }])) : WATAK, wtk = () => dl() ? WATAK_D : WATAK;
 let mz = Math.random; const pilih = a => a[Math.floor(mz() * a.length)];
 const asal = () => ({ log: [], q: [], tanya: null, lalu: {}, janji: [], belum: 0, u: 0, tidur: 6, bonus: 0, ac: [], mula: 0 });
 function kini() { const S = M.S; let s = S.smb; if (!s || !Array.isArray(s.log) || !Array.isArray(s.q) || !Array.isArray(s.janji) || !s.lalu) s = S.smb = asal(); s.ac ??= []; return s; }
 function isi(x, c, d) { return x.replace('{untung}', Math.round(d && d.untung || 0).toLocaleString('en-US')).replace('{bgn}', c.tanpaJalan ? B[c.tanpaJalan.k].nama.toLowerCase() : 'bangunan').replace('{rungut}', () => { const r = M.suasana().filter(q => !q.ok); return r.length ? r[0].saran : 'Dengar dulu orang cakap apa. Itu pun dah cukup'; }); }
-function acara(a) { const s = kini(), S = M.S; let k = a.n; if (a.n == 'bina') { k = 'bina:' + a.k; tunai(B[a.k] && B[a.k].pokok ? 'pokok' : a.k); } else if (a.n == 'naik') k = 'naik:' + a.lv; else if (a.n == 'roboh') k = a.k == 'rumah' ? 'roboh:rumah' : 'roboh'; else if (a.n == 'niaga') { if (!(a.untung > 0)) return; } else if (!['bantuan', 'tahap'].includes(a.n)) return; if (T.some(t => t.e == k) && !s.ac.some(q => q.k == k)) { s.ac.push({ k, untung: a.untung, u: s.u }); if (s.ac.length > 5) s.ac.shift(); } }
-function tunai(k) { const s = kini(), i = s.janji.findIndex(j => j.k == k); if (i < 0) return; s.janji.splice(i, 1); s.bonus = Math.min(15, s.bonus + 6); s.q.push([...TUNAI[k], 5]); s.lalu['e_' + k] = s.u; }
+function acara(a) { const s = kini(), S = M.S; let k = a.n; if (a.n == 'bina') { k = 'bina:' + a.k; tunai(B[a.k] && B[a.k].pokok ? 'pokok' : a.k); } else if (a.n == 'naik') k = 'naik:' + a.lv; else if (a.n == 'roboh') k = a.k == 'rumah' ? 'roboh:rumah' : 'roboh'; else if (a.n == 'niaga') { if (!(a.untung > 0)) return; } else if (a.n == 'jawabUtusan') k = 'utusan:' + a.pilih; else if (!['bantuan', 'tahap', 'seberang', 'tiba', 'utusan'].includes(a.n)) return; if (tp().some(t => t.e == k) && !s.ac.some(q => q.k == k)) { s.ac.push({ k, untung: a.untung, u: s.u }); if (s.ac.length > 5) s.ac.shift(); } }
+function tunai(k) { const s = kini(), i = s.janji.findIndex(j => j.k == k); if (i < 0) return; if (!TUNAI()[k]) return; s.janji.splice(i, 1); s.bonus = Math.min(15, s.bonus + 6); s.q.push([...TUNAI()[k], 5]); s.lalu['e_' + k] = s.u; }
 // satu detik masa sebenar bermain (bukan masa simulasi, supaya 5x tak jadi spam). Pulang mesej baru atau null
-function detik(dt) { const s = kini(); s.u += dt; s.bonus *= Math.exp(-dt / 420); if (!s.mula) { s.mula = 1; s.q = SALAM.map((m, i) => [...m, i ? 3.2 : 2]); }
+function detik(dt) { const s = kini(); s.u += dt; s.bonus *= Math.exp(-dt / 420); if (!s.mula) { s.mula = 1; s.q = SALAM().map((m, i) => [...m, i ? 3.2 : 2]); }
   if (s.q.length) { const m = s.q[0]; if ((m[3] -= dt) > 0) return null; s.q.shift(); const g=hantar(m[0], m[1], m[2]);
     if(s.tanya && !s.tanya.asal && g.w!='kau') s.tanya.asal=g;
     return g; }
   if (s.tanya && s.u - s.tanya.u > 240) s.tanya = null; if ((s.tidur -= dt) > 0 && !(s.ac.length && s.tidur < 40)) return null;
   const c = rujuk(), d = t => s.u - (s.lalu[t.id] ?? -1e9) > t.r; s.ac = s.ac.filter(a => s.u - a.u < 90);
-  const j = s.janji.find(j => s.u - j.u > 280 && !j.tagih); if (j && !s.ac.length) { j.tagih = 1; s.bonus = Math.max(-15, s.bonus - 3); s.tidur = 40; s.q = [[...TAGIH[j.k], 1]]; return null; }
-  let L = []; for (const a of s.ac) for (const t of T) if (t.e == a.k && d(t)) L.push([t, a]); if (!L.length) { s.ac = []; L = T.filter(t => !t.e && d(t) && (!t.bila || t.bila(c)) && !(t.q && s.tanya) && !(t.q && t.q.some(q => q[2].janji && s.janji.some(j => j.k == q[2].janji)))).map(t => [t]); }
+  const j = s.janji.find(j => s.u - j.u > 280 && !j.tagih); if (j && !s.ac.length) { j.tagih = 1; s.bonus = Math.max(-15, s.bonus - 3); s.tidur = 40; s.q = [[...TAGIH()[j.k], 1]]; return null; }
+  let L = []; for (const a of s.ac) for (const t of tp()) if (t.e == a.k && d(t)) L.push([t, a]); if (!L.length) { s.ac = []; L = tp().filter(t => !t.e && d(t) && (!t.bila || t.bila(c)) && !(t.q && s.tanya) && !(t.q && t.q.some(q => q[2].janji && s.janji.some(j => j.k == q[2].janji)))).map(t => [t]); }
   if (!L.length) { s.tidur = 20; return null; } const p = Math.max(...L.map(q => q[0].p)), [t, a] = pilih(L.filter(q => q[0].p == p)); if (a) s.ac = s.ac.filter(q => q != a);
   // topik biasa kadang-kadang mengalah kepada sembang kosong supaya tak merungut sahaja
   let tt = t; if (!a && p < 7 && p > 1 && mz() < .34) { const K = L.filter(q => q[0].p == 1); if (K.length) tt = pilih(K)[0]; }
   s.lalu[tt.id] = s.u; s.tidur = tt.p >= 7 ? 30 : 34 + mz() * 26; const v = tt.m.length > 1 ? tt.m[(s.lalu['#' + tt.id] = ((s.lalu['#' + tt.id] ?? Math.floor(mz() * tt.m.length)) + 1) % tt.m.length)] : tt.m[0]; s.q = v.map((m, i) => [m[0], isi(m[1], c, a), m[2], i ? 1.6 + Math.min(3, m[1].length / 22) : .5]); if (tt.q) s.tanya = { id: tt.id, u: s.u, n: s.q.length }; return null; }
-function hantar(w, x, m) { const s = kini(), g = { w, x, m, t: M.S.t }; s.log.push(g); if (s.log.length > 70) s.log.splice(0, s.log.length - 70); if (w != 'kau') s.belum = Math.min(99, s.belum + 1); return g; }
+function hantar(w, x, m) { const s = kini(), g = { w, x, m, t: M.S.t }; s.log.push(g); if (s.log.length > HADLOG()) s.log.splice(0, s.log.length - HADLOG()); if (w != 'kau') s.belum = Math.min(99, s.belum + 1); return g; }
 // pilihan jawapan hanya keluar selepas soalan habis dihantar
-function pilihan() { const s = kini(); if (!s.tanya || s.q.length) return null; const t = T.find(t => t.id == s.tanya.id); return t && t.q ? t.q.map(q => q[0]) : null; }
-function jawab(i) { const s = kini(), P = pilihan(); if (!P || !P[i]) return null; const q = T.find(t => t.id == s.tanya.id).q[i], k = q[2], c = rujuk(); s.tanya = null; hantar('kau', q[0], 0); s.bonus = Math.max(-15, Math.min(15, s.bonus + (k.h || 0))); if (k.janji && !s.janji.some(j => j.k == k.janji)) s.janji.push({ k: k.janji, u: s.u }); s.q = q[1].map((m, i) => [m[0], isi(m[1], c), m[2], 1.4 + i * 1.2]); s.tidur = Math.max(s.tidur, 30); return k; }
+function pilihan() { const s = kini(); if (!s.tanya || s.q.length) return null; const t = tp().find(t => t.id == s.tanya.id); return t && t.q ? t.q.map(q => q[0]) : null; }
+function jawab(i) { const s = kini(), P = pilihan(); if (!P || !P[i]) return null; const q = tp().find(t => t.id == s.tanya.id).q[i], k = q[2], c = rujuk(); s.tanya = null; hantar('kau', q[0], 0); s.bonus = Math.max(-15, Math.min(15, s.bonus + (k.h || 0))); if (k.janji && !s.janji.some(j => j.k == k.janji)) s.janji.push({ k: k.janji, u: s.u }); s.q = q[1].map((m, i) => [m[0], isi(m[1], c), m[2], 1.4 + i * 1.2]); s.tidur = Math.max(s.tidur, 30); return k; }
 const menaip = () => { const s = kini(); return s.q.length && s.q[0][0] != 'kau' && s.q[0][3] < 3 ? s.q[0][0] : null; };
 // bangunan tempat seseorang "bercakap"
-function tempat(w) { const S = M.S; for (const k of WATAK[w].di) { const b = S.b.find(b => b.k == k); if (b) return b; } const R = S.b.filter(b => b.k == 'rumah'); return R.length ? R[Object.keys(WATAK).indexOf(w) % R.length] : null; }
+function tempat(w) { const S = M.S; for (const k of wtk()[w].di) { const b = S.b.find(b => b.k == k); if (b) return b; } const R = S.b.filter(b => b.k == 'rumah'); return R.length ? R[Object.keys(WATAK).indexOf(w) % R.length] : null; }
 // ayat penghuni sebuah rumah, untuk panel rumah
 function kata(b) { const w = Object.keys(WATAK)[b.id % 7], K = M.keperluan(b), g = k => K.some(q => q.k == k && !q.ok); const a = b.kny < .4 ? ['Lapar. Tu je nak cakap', 2] : g('pasar') ? ['Nak ke pasar pun takde jalan', 2] : M.bolehNaik(b) ? ['Kami dah sedia kalau nak baiki rumah ni', 1] : g('beras') ? ['Teringin nak makan nasi', 0] : g('kerja') ? ['Kalau ada kerja kosong, bagitahu ye', 0] : g('ikan') ? ['Dah lama tak rasa ikan segar', 0] : g('air') ? ['Air telaga keruh sikit kebelakangan ni', 2] : g('warung') ? ['Jauh sangat nak pergi minum', 0] : g('surau') ? ['Kalau surau dekat, senang', 0] : [['Selesa duduk sini', 'Jiran pun baik-baik', 'Petang-petang angin sedap', 'Takde nak merungut hari ni'][b.id % 4], 1]; return { w, x: a[0], m: a[1] }; }
-G.SEMBANG = { WATAK, T, TUNAI, TAGIH, NAMAJ, kini, acara, detik, pilihan, jawab, menaip, tempat, kata, set rawak(f) { mz = f; } };
+G.SEMBANG = { get WATAK() { return wtk(); }, get T() { return tp(); }, get TUNAI() { return TUNAI(); }, get TAGIH() { return TAGIH(); }, get HADLOG() { return HADLOG(); }, NAMAJ, kini, acara, detik, pilihan, jawab, menaip, tempat, kata, set rawak(f) { mz = f; } };
 })(typeof globalThis !== 'undefined' ? globalThis : self);

@@ -4,22 +4,33 @@
 (function (G) {
 'use strict';
 const P = G.PETA, D = G.DATA, N = P.N, B = D.BANGUNAN, VER = 1;
-const PETAASAL = P.binaPeta(), T = PETAASAL.t;
+const PETA2 = { prosperia: P.binaPeta(), daulat: P.binaPeta(true) }; let PETAASAL = PETA2.prosperia, T = PETAASAL.t;
+const DLT = D.set('daulat'), daulat = () => S && S.mod == 'daulat';
+function tukar(mod) { D.pakai(mod); PETAASAL = PETA2[D.mod]; T = PETAASAL.t; }
 const kunci = Object.keys(D.BARANG);
 let S = null, jalan = null, isi = null, pokok = null, komp = null, vj = 0, cache = new Map(), acara = [];
 const idx = (x, y) => y * N + x, dalam = (x, y) => x >= 0 && y >= 0 && x < N && y < N;
 const beri = (n, d) => acara.push({ n, ...d });
 
 /* ---------- keadaan ---------- */
-function baru() {
-  S = { v: VER, wang: 10000, t: 0, laju: 1, idn: 1, b: [], jl: [], tb: {}, k: [], misi: 0, tahap: 0, jualan: 0, hantar: 0, bantu: 0, sejuk: 0,
+function baru(mod) {
+  tukar(mod); S = { v: VER, wang: 10000, t: 0, laju: 1, idn: 1, b: [], jl: [], tb: {}, k: [], misi: 0, tahap: 0, jualan: 0, hantar: 0, bantu: 0, sejuk: 0,
     dagang: { pesan: {}, f: {}, log: [] }, kapal: { f: 'sauh', t: 10, u: 1, siap: true }, statistik: { hasil: {}, makan: 0 }, sd: 77 };
   for (const g of kunci) { S.dagang.pesan[g] = { m: '', simpan: D.BARANG[g].simpan, kuota: 40 }; S.dagang.f[g] = 1; }
+  if (mod == 'daulat') return baruDaulat();
   bina();
   for (let y = 28; y <= 38; y++) letakJalan(14, y); for (let x = 8; x <= 32; x++) letakJalan(x, 33);
   for (const [k, x, y] of [['pasar', 15, 34], ['jeti', 13, 39], ['rumah', 12, 31], ['rumah', 10, 31], ['rumah', 15, 31], ['rumah', 17, 31]]) tambah(k, x, y);
   for (const b of S.b) if (b.k == 'rumah') { b.p = 5; b.kny = 1; }
   cari('pasar').s = { papan: 50, batu: 30, ikan: 20 }; segar(); kerahan(); return S;
+}
+// Muara sekitar 1400: tiga keluarga, sebuah pengkalan dan jambatan kayu. Pemain bina yang lain. Simpanan permulaan cukup untuk siapkan rantaian beras.
+function baruDaulat() {
+  Object.assign(S, { mod: 'daulat', skema: 1, wang: 8000, restu: 0, makanOk: 0, untung: 0, tiba: 0, seberang: 0, bukit: 0, utusan: null, notis: { makan: 0, t: -999 }, kapal: { f: 'laut', t: 45, u: 0, siap: false } }); bina();
+  for (let y = 29; y <= 38; y++) letakJalan(14, y); for (let x = 9; x <= 32; x++) letakJalan(x, 33);
+  for (const [k, x, y] of [['jeti', 13, 39], ['rumah', 12, 31], ['rumah', 15, 31], ['rumah', 12, 34]]) tambah(k, x, y);
+  for (const b of S.b) if (b.k == 'rumah') { b.p = 5; b.kny = 1; }
+  cari('jeti').s = { papan: 75, batu: 30, ikan: 15, beras: 10 }; segar(); kerahan(); kiraHati(); return S;
 }
 const cari = k => S.b.find(b => b.k == k), dgn = id => S.b.find(b => b.id == id);
 // bina semula jadual terbitan dari S
@@ -29,7 +40,8 @@ function segar() { // rangkaian jalan
   vj++; cache.clear(); komp = new Int32Array(N * N); let c = 0; for (let i = 0; i < N * N; i++) if (jalan[i] && !komp[i]) { c++; const q = [i]; komp[i] = c; while (q.length) { const a = q.pop(); for (const n of jiran(a)) if (jalan[n] && !komp[n]) { komp[n] = c; q.push(n); } } } for (const b of S.b) b.pt = null; }
 const jiran = i => { const x = i % N, y = i / N | 0, o = []; if (y) o.push(i - N); if (x < N - 1) o.push(i + 1); if (y < N - 1) o.push(i + N); if (x) o.push(i - 1); return o; };
 // petak jalan yang menyentuh bangunan
-function pintu(b) { if (b.pt) return b.pt; const s = B[b.k].s, o = []; for (let i = 0; i < s; i++) for (const [x, y] of [[b.x + i, b.y - 1], [b.x + i, b.y + s], [b.x - 1, b.y + i], [b.x + s, b.y + i]]) if (dalam(x, y) && jalan[idx(x, y)]) o.push(idx(x, y)); return b.pt = o; }
+function pintu(b) { if (b.pt) return b.pt; if (B[b.k].tempat == 'bukit') return b.pt = kakiBukit(); const s = B[b.k].s, o = []; for (let i = 0; i < s; i++) for (const [x, y] of [[b.x + i, b.y - 1], [b.x + i, b.y + s], [b.x - 1, b.y + i], [b.x + s, b.y + i]]) if (dalam(x, y) && jalan[idx(x, y)]) o.push(idx(x, y)); return b.pt = o; }
+const kakiBukit = () => P.BUKIT.kaki.map(k => idx(k[0], k[1])).filter(i => jalan[i]);
 const sambung = (a, b) => { const q = pintu(a); if (!q.length) return false; const w = new Set(pintu(b).map(i => komp[i])); return q.some(i => w.has(komp[i])); };
 function laluan(dari, ke) { // BFS dari senarai petak ke senarai petak
   const key = dari.join() + '>' + ke.join(); if (cache.has(key)) return cache.get(key); const w = new Set(ke), d = new Int32Array(N * N).fill(-1); let q = dari.filter(i => jalan[i]), h = null; for (const i of q) d[i] = i;
@@ -40,19 +52,22 @@ function laluan(dari, ke) { // BFS dari senarai petak ke senarai petak
 const stor = b => B[b.k].stor > 0;
 const jumlah = g => { let n = 0; for (const b of S.b) if (stor(b)) n += b.s[g] || 0; return n; };
 function ambilStok(g, n) { for (const k of ['gudang', 'pasar', 'jeti']) for (const b of S.b) if (b.k == k && n > 0) { const q = Math.min(n, b.s[g] || 0); b.s[g] = (b.s[g] || 0) - q; n -= q; } return n <= 0; }
-const terbuka = k => { const p = B[k].perlu; return !p || ((!p.pop || pop() >= p.pop || S.b.some(b => b.k == k)) && (!p.tahap || S.tahap >= p.tahap)); };
+const terbuka = k => { const p = B[k].perlu; return !p || ((!p.pop || pop() >= p.pop || S.b.some(b => b.k == k)) && (!p.tahap || S.tahap >= p.tahap) && (!p.bukit || S.bukit)); };
 const pop = () => { let n = 0; for (const b of S.b) if (b.k == 'rumah') n += b.p; return n; };
-const HALANG = { luar: 'Luar kawasan Teluk Bayu', isi: 'Ada bangunan di sini', jalan: 'Ada jalan di sini', air: 'Tak boleh bina atas air' };
+const HALANG = { luar: 'Luar kawasan ni', bukit: 'Bukit Diraja disimpan untuk istana', lereng: 'Kena atas puncak Bukit Diraja', isi: 'Ada bangunan di sini', jalan: 'Ada jalan di sini', air: 'Tak boleh bina atas air' };
+const kunciT = k => { const p = B[k].perlu || {}; return p.tahap && S.tahap < p.tahap ? 'Buka bila jadi ' + D.TAHAP[p.tahap].nama : p.bukit && !S.bukit ? 'Tempah Bukit Diraja dulu' : 'Perlu ' + p.pop + ' penduduk'; };
 function semak(k, x, y) { // -> { ok, sebab, kos, papan, batu, buruk: petak bermasalah }
   const d = B[k], o = { ok: true, sebab: '', kos: d.kos, papan: d.papan || 0, batu: d.batu || 0, buruk: [] }, gagal = (m, i) => { if (o.ok) { o.ok = false; o.sebab = m; } if (i != null) o.buruk.push(i); };
-  if (!terbuka(k)) gagal(d.perlu.tahap && S.tahap < d.perlu.tahap ? 'Buka bila jadi ' + D.TAHAP[d.perlu.tahap].nama : 'Perlu ' + d.perlu.pop + ' penduduk');
+  if (!terbuka(k)) gagal(kunciT(k));
   if (d.had && S.b.filter(b => b.k == k).length >= d.had) gagal('Cuma boleh ada satu ' + d.nama);
   let subur = 0, laut = 0, darat = 0;
   for (let j = 0; j < d.s; j++) for (let i = 0; i < d.s; i++) { const X = x + i, Y = y + j, q = idx(X, Y);
     if (!dalam(X, Y) || !P.dalamRantau(X, Y)) { gagal(HALANG.luar, dalam(X, Y) ? q : null); continue; } if (isi[q]) { gagal(HALANG.isi, q); continue; }
     if (jalan[q]) { if (k == 'jalan') { gagal('Dah ada jalan', q); } else gagal(HALANG.jalan, q); continue; }
     const t = T[q]; if (pokok[q]) o.kos += 5; if (t == P.SUBUR) subur++;
-    if (d.tempat == 'pantai') { if (j == 0) { if (t == P.LAUT) laut++; else darat++; } else if (t != P.LAUT && j == 2) gagal('Bahagian depan jeti kena atas laut', q); }
+    if (d.tempat == 'bukit') { if (t != P.TBUKIT || P.jarakBukit(X + .5, Y + .5) > P.BUKIT.r - .4) gagal(HALANG.lereng, q); }
+    else if (t == P.TBUKIT) gagal(HALANG.bukit, q);
+    else if (d.tempat == 'pantai') { if (j == 0) { if (t == P.LAUT) laut++; else darat++; } else if (t != P.LAUT && j == 2) gagal('Bahagian depan jeti kena atas laut', q); }
     else if (k == 'jalan') { if (t == P.LAUT) gagal('Jambatan cuma boleh atas sungai', q); if (t == P.SUNGAI) { o.kos += D.SEBERANG.jalan; o.papan += D.SEBERANG.papan; } }
     else if (t == P.LAUT || t == P.SUNGAI) gagal(HALANG.air, q); }
   if (d.tempat == 'pantai' && o.ok && darat < 2) gagal('Belakang jeti kena sentuh darat');
@@ -61,7 +76,7 @@ function semak(k, x, y) { // -> { ok, sebab, kos, papan, batu, buruk: petak berm
   if (d.tempat == 'air' && o.ok && !kira(1.9, i => T[i] == P.LAUT || T[i] == P.SUNGAI)) gagal('Kena rapat dengan laut atau sungai');
   if (d.tempat == 'hutan' && o.ok && kira(4.5, i => pokok[i] > 0 && pokok[i] < 6) < 12) gagal('Pokok tak cukup di sekeliling');
   if (d.tempat == 'batu' && o.ok && kira(2.6, i => T[i] == P.BATU) < 4) gagal('Kena dekat kawasan berbatu');
-  if (o.ok && S.wang < o.kos) gagal('Duit tak cukup, perlu RM' + o.kos);
+  if (o.ok && S.wang < o.kos) gagal('Duit tak cukup, perlu ' + D.duit(o.kos));
   if (o.ok && jumlah('papan') < o.papan) gagal('Papan tak cukup, perlu ' + o.papan); if (o.ok && jumlah('batu') < o.batu) gagal('Batu tak cukup, perlu ' + o.batu); return o; }
 function letakJalan(x, y) { const i = idx(x, y); jalan[i] = 1; pokok[i] = 0; if (!S.jl.includes(i)) S.jl.push(i); }
 function tambah(k, x, y) { for (let j = 0; j < B[k].s; j++) for (let i = 0; i < B[k].s; i++) delete S.tb[idx(x + i, y + j)]; const b = { id: S.idn++, k, x, y, s: {}, o: {}, w: 0, u: 0, hdp: 1 }; if (k == 'rumah') Object.assign(b, { lv: 0, p: 0, kny: .6, lap: 0, tm: 0, sd: 0, mb: -999, mi: -999, rp: (x + y) % 2 }); S.b.push(b); for (const i of petak(b)) { isi[i] = b.id; pokok[i] = 0; } return b; }
@@ -69,13 +84,15 @@ function binaan(k, x, y) { const c = semak(k, x, y); if (!c.ok) return c; S.wang
   if (k == 'jalan') { letakJalan(x, y); } else if (B[k].pokok) { S.tb[i] = B[k].pokok; pokok[i] = B[k].pokok; } else { c.b = tambah(k, x, y); if (k == 'rumah') c.b.p = 2; } segar(); kerahan(); beri('bina', { k, x, y }); return c; }
 // senarai petak jalan sekali jalan: semua atau tiada
 function semakJalan(L) { const o = { ok: true, sebab: '', kos: 0, papan: 0, batu: 0, buruk: [], baru: [] }; for (const [x, y] of L) { const i = dalam(x, y) ? idx(x, y) : -1; if (i >= 0 && jalan[i]) continue; const w = S.wang; S.wang = 1e9; const c = semak('jalan', x, y); S.wang = w; if (!c.ok && !c.sebab.startsWith('Papan')) { if (o.ok) { o.ok = false; o.sebab = c.sebab; } o.buruk.push(i); } o.kos += c.kos; o.papan += c.papan; o.baru.push([x, y]); }
-  if (o.ok && !o.baru.length) { o.ok = false; o.sebab = 'Dah ada jalan'; } if (o.ok && S.wang < o.kos) { o.ok = false; o.sebab = 'Duit tak cukup, perlu RM' + o.kos; } if (o.ok && jumlah('papan') < o.papan) { o.ok = false; o.sebab = 'Jambatan perlu ' + o.papan + ' papan'; } return o; }
+  if (o.ok && !o.baru.length) { o.ok = false; o.sebab = 'Dah ada jalan'; } if (o.ok && S.wang < o.kos) { o.ok = false; o.sebab = 'Duit tak cukup, perlu ' + D.duit(o.kos); } if (o.ok && jumlah('papan') < o.papan) { o.ok = false; o.sebab = 'Jambatan perlu ' + o.papan + ' papan'; } return o; }
 function binaJalan(L) { const c = semakJalan(L); if (!c.ok) return c; S.wang -= c.kos; ambilStok('papan', c.papan); for (const [x, y] of c.baru) { delete S.tb[idx(x, y)]; letakJalan(x, y); } segar(); kerahan(); beri('jalan', {}); return c; }
-function roboh(b) { const d = B[b.k], r = Math.round(d.kos / 2); S.wang += r; S.b = S.b.filter(q => q != b); for (const i of petak(b)) isi[i] = 0; const pulang = (g, n) => { for (const t of S.b) if (stor(t) && n > 0) { const q = Math.min(n, ruang(t, g)); t.s[g] = (t.s[g] || 0) + q; n -= q; } }; pulang('papan', (d.papan || 0) >> 1); pulang('batu', (d.batu || 0) >> 1); for (const g in b.s) pulang(g, b.s[g]); for (const g in b.o) pulang(g, b.o[g]);
+// stor terakhir tak boleh dirobohkan: bekalan kecemasan perlukan tempat
+const bolehRoboh = b => !daulat() || !stor(b) || S.b.some(q => q != b && stor(q));
+function roboh(b) { if (!bolehRoboh(b)) return -1; const d = B[b.k], r = Math.round(d.kos / 2); S.wang += r; S.b = S.b.filter(q => q != b); for (const i of petak(b)) isi[i] = 0; const pulang = (g, n) => { for (const t of S.b) if (stor(t) && n > 0) { const q = Math.min(n, ruang(t, g)); t.s[g] = (t.s[g] || 0) + q; n -= q; } }; pulang('papan', (d.papan || 0) >> 1); pulang('batu', (d.batu || 0) >> 1); for (const g in b.s) pulang(g, b.s[g]); for (const g in b.o) pulang(g, b.o[g]);
   for (const k of S.k) { if (k.b == b.id) k.b = 0; if (k.ke == b.id) k.ke = 0; } S.k = S.k.filter(k => k.b || k.n); segar(); kerahan(); beri('roboh', { x: b.x, y: b.y, k: b.k }); return r; }
 // pindah bangunan sedia ada: 10% kos, stok dan penduduk kekal
 function pindah(b, x, y, cuba) { const lama = petak(b), d = B[b.k], had = d.had, perlu = d.perlu; for (const i of lama) isi[i] = 0; d.had = 0; d.perlu = null; const w = S.wang, p = d.papan, q = d.batu; S.wang = 1e9; d.papan = 0; d.batu = 0; const c = semak(b.k, x, y); S.wang = w; d.papan = p; d.batu = q; d.had = had; d.perlu = perlu; c.kos = Math.round(d.kos * .1) + (c.kos - d.kos); c.papan = c.batu = 0;
-  if (c.ok && x == b.x && y == b.y) { c.ok = false; c.sebab = 'Pilih tempat baru'; } if (c.ok && S.wang < c.kos) { c.ok = false; c.sebab = 'Duit tak cukup, perlu RM' + c.kos; } if (!c.ok || cuba) { for (const i of lama) isi[i] = b.id; return c; } S.wang -= c.kos; b.x = x; b.y = y; for (const i of petak(b)) { isi[i] = b.id; pokok[i] = 0; delete S.tb[i]; } segar(); kerahan(); beri('bina', { k: b.k, x, y }); return c; }
+  if (c.ok && x == b.x && y == b.y) { c.ok = false; c.sebab = 'Pilih tempat baru'; } if (c.ok && S.wang < c.kos) { c.ok = false; c.sebab = 'Duit tak cukup, perlu ' + D.duit(c.kos); } if (!c.ok || cuba) { for (const i of lama) isi[i] = b.id; return c; } S.wang -= c.kos; b.x = x; b.y = y; for (const i of petak(b)) { isi[i] = b.id; pokok[i] = 0; delete S.tb[i]; } segar(); kerahan(); beri('bina', { k: b.k, x, y }); return c; }
 function buangJalan(x, y) { const i = idx(x, y); if (!jalan[i]) return false; jalan[i] = 0; S.jl = S.jl.filter(q => q != i); segar(); beri('jalan', {}); return true; }
 function buangPokok(x, y) { const i = idx(x, y); if (!pokok[i] || S.wang < 5) return false; S.wang -= 5; pokok[i] = 0; S.tb[i] = 0; beri('jalan', {}); return true; }
 
@@ -110,7 +127,7 @@ function jalanKereta(k, dt) {
   k.i += D.LAJU * dt; if (k.i < k.jl.length - 1) return; k.i = k.jl.length - 1;
   if (k.f == 'balik') { k.mati = 1; return; }
   const b = dgn(k.ke); if (!b || !pintu(b).includes(k.jl[k.jl.length - 1])) { semula(k, di); return; }
-  b.s[k.g] = (b.s[k.g] || 0) + k.n; if (k.g in D.BARANG) beri('sampai', { k: b.id, g: k.g, jumlah: k.n }); k.n = 0; k.f = 'punggah'; k.t = .8; }
+  b.s[k.g] = (b.s[k.g] || 0) + k.n; if (daulat() && (k.g == 'padi' || k.g == 'beras') && k.jl.some(i => T[i] == P.SUNGAI)) { if (!S.seberang) beri('seberang', { g: k.g, jumlah: k.n }); S.seberang += k.n; } if (k.g in D.BARANG) beri('sampai', { k: b.id, g: k.g, jumlah: k.n }); k.n = 0; k.f = 'punggah'; k.t = .8; }
 function semula(k, di) { // cari laluan baru dari petak semasa; muatan tak pernah hilang
   let mula = jalan[di] ? [di] : jiran(di).filter(i => jalan[i]); if (k.n) { const b = dgn(k.ke); let l = b && mula.length ? laluan(mula, pintu(b)) : null; if (!l && mula.length) { const lama = k.ke; k.ke = 0; const t = tujuan(dgn(k.b) || null, k.g, k.n, mula); if (t && t.n >= k.n) { k.ke = t.b.id; l = t.l; } else k.ke = lama && dgn(lama) ? lama : 0; } if (l) { k.jl = l; k.i = 0; k.f = 'pergi'; return; } k.jl = [di]; k.i = 0; k.f = 'putus'; k.t = 1.5; return; }
   const b = dgn(k.b), l = b && mula.length ? laluan(mula, pintu(b)) : null; if (l) { k.jl = l; k.i = 0; k.f = 'balik'; } else k.mati = 1; }
@@ -129,12 +146,12 @@ function rumah(b, dt) { const L = D.RUMAH[b.lv]; b.lap += b.p * D.MAKAN * dt;
   if (b.kny > .2) S.wang += b.p * L.cukai * (b.skl ? 1.25 : 1) * (S.hati >= 80 ? 1.1 : 1) * dt / 60; b.tm += dt;
   if (b.kny >= .5 && b.p < L.muat && b.tm > (b.kln ? 2.5 : 5) * (S.hati < 35 ? 2 : 1) && kerja.guna >= kerja.ada * .5) { b.p++; b.tm = 0; } else if (b.kny < .15 && b.p > 2 && b.tm > 10) { b.p--; b.tm = 0; } if (b.tm > 30) b.tm = 30; }
 const bolehNaik = b => { const n = D.RUMAH[b.lv + 1]; return !!n && b.sd >= 20 && !b.waris; };
-function naik(b) { const n = D.RUMAH[b.lv + 1]; if (!n) return { ok: false, sebab: 'Dah tahap tertinggi' }; if (b.sd < 20) return { ok: false, sebab: 'Keperluan belum cukup' }; if (S.wang < n.kos) return { ok: false, sebab: 'Duit tak cukup, perlu RM' + n.kos }; for (const g of ['papan', 'batu']) if (jumlah(g) < n[g]) return { ok: false, sebab: D.BARANG[g].nama + ' tak cukup, perlu ' + n[g] }; S.wang -= n.kos; ambilStok('papan', n.papan); ambilStok('batu', n.batu); b.lv++; b.sd = 0; beri('naik', { x: b.x, y: b.y, lv: b.lv }); return { ok: true }; }
+function naik(b) { const n = D.RUMAH[b.lv + 1]; if (!n) return { ok: false, sebab: 'Dah tahap tertinggi' }; if (b.sd < 20) return { ok: false, sebab: 'Keperluan belum cukup' }; if (S.wang < n.kos) return { ok: false, sebab: 'Duit tak cukup, perlu ' + D.duit(n.kos) }; for (const g of ['papan', 'batu']) if (jumlah(g) < n[g]) return { ok: false, sebab: D.BARANG[g].nama + ' tak cukup, perlu ' + n[g] }; S.wang -= n.kos; ambilStok('papan', n.papan); ambilStok('batu', n.batu); b.lv++; b.sd = 0; beri('naik', { x: b.x, y: b.y, lv: b.lv }); return { ok: true }; }
 
 /* ---------- pengeluaran ---------- */
 function keluar(b, dt) { const d = B[b.k]; if (!d.kitar || b.rehat || b.w < 1) return; if (!b.jln) { for (const g in d.keluar) if ((b.o[g] || 0) + d.keluar[g] > HADK) return; for (const g in d.masuk || {}) if ((b.s[g] || 0) < d.masuk[g]) return; for (const g in d.masuk || {}) b.s[g] -= d.masuk[g]; b.jln = 1; b.u = 0; }
   b.u += dt * (b.w / d.kerja) / d.kitar; if (b.u >= 1) { b.u = 0; b.jln = 0; for (const g in d.keluar) { b.o[g] = (b.o[g] || 0) + d.keluar[g]; S.statistik.hasil[g] = (S.statistik.hasil[g] || 0) + d.keluar[g]; } } }
-function status(b) { const d = B[b.k]; if (b.rehat) return ['rehat', 'Direhatkan']; if (!pintu(b).length) return ['merah', 'Tak sambung jalan']; if (b.k == 'rumah') { if (!S.b.some(q => q.k == 'pasar' && sambung(b, q))) return ['merah', 'Jalan tak sampai pasar']; if (b.kny < .3) return ['merah', 'Kekurangan makanan']; return bolehNaik(b) ? ['emas', 'Sedia naik taraf'] : ['ok', 'Penduduk selesa']; }
+function status(b) { const d = B[b.k]; if (b.rehat) return ['rehat', 'Direhatkan']; if (b.k == 'balai') return !pintu(b).length ? ['merah', 'Sambung jalan ke kaki bukit'] : S.utusan && S.utusan.f == 'tunggu' ? ['emas', 'Utusan sedang menunggu'] : ['ok', 'Balai sedia menerima tetamu']; if (!pintu(b).length) return ['merah', 'Tak sambung jalan']; if (b.k == 'rumah') { if (!S.b.some(q => q.k == 'pasar' && sambung(b, q))) return ['merah', 'Jalan tak sampai pasar']; if (b.kny < .3) return ['merah', 'Kekurangan makanan']; return bolehNaik(b) ? ['emas', 'Sedia naik taraf'] : ['ok', 'Penduduk selesa']; }
   if (d.kerja && b.w < 1) return ['merah', 'Tiada pekerja, bina rumah lagi']; if (S.k.some(k => k.b == b.id && k.f == 'putus')) return ['merah', 'Kereta tersekat, jalan terputus'];
   if (d.kitar && !b.jln) { for (const g in d.masuk || {}) if ((b.s[g] || 0) < d.masuk[g]) return ['kuning', 'Tunggu ' + D.BARANG[g].nama.toLowerCase()]; const g = Object.keys(d.keluar)[0]; return tujuan(b, g, 1) ? ['kuning', 'Stor penuh, tunggu kereta'] : B2(b, g); }
   if (d.kerja && b.w < d.kerja) return ['kuning', 'Kurang pekerja (' + b.w + '/' + d.kerja + ')']; return ['ok', d.kitar ? 'Sedang bekerja' : 'Berjalan lancar']; }
@@ -145,15 +162,15 @@ const hargaJual = g => Math.round(D.BARANG[g].harga * D.RAKAN.suka[g] * S.dagang
 function urusNiaga() { const j = cari('jeti'); if (!j) return; const r = { t: S.t, jual: {}, beli: {}, untung: 0 }; let ada = 0;
   for (const g of kunci) { const p = S.dagang.pesan[g]; if (p.m == 'jual') { const n = Math.min(Math.floor(j.s[g] || 0), p.kuota, D.RAKAN.muatan); if (n > 0) { const w = n * hargaJual(g); j.s[g] -= n; S.wang += w; S.jualan += w; r.jual[g] = [n, w]; r.untung += w; S.dagang.f[g] = Math.max(.65, S.dagang.f[g] - n * .003); ada = 1; } } }
   for (const g of kunci) { const p = S.dagang.pesan[g]; if (p.m == 'beli') { const h = hargaBeli(g), kurang = Math.max(0, p.simpan - jumlah(g)), n = Math.min(kurang, p.kuota, ruang(j, g), Math.floor(S.wang / h)); if (n > 0) { const w = n * h; S.wang -= w; j.s[g] = (j.s[g] || 0) + n; r.beli[g] = [n, w]; r.untung -= w; ada = 1; } } }
-  if (ada) { S.hantar++; S.dagang.log.unshift(r); S.dagang.log.length = Math.min(S.dagang.log.length, 12); beri('niaga', r); } else beri('kosong', {}); }
+  if (ada) { S.hantar++; if (daulat() && r.untung > 0) S.untung++; S.dagang.log.unshift(r); S.dagang.log.length = Math.min(S.dagang.log.length, 12); beri('niaga', r); } else beri('kosong', {}); }
 function kapal(dt) { const k = S.kapal; for (const g of kunci) { const sasar = 1 + .12 * Math.sin(S.t / 190 + g.length * 2.3 + g.charCodeAt(0)); S.dagang.f[g] += (sasar - S.dagang.f[g]) * dt / 160; }
-  if (k.f == 'laut') { if ((k.t -= dt) <= 0) { if (cari('jeti')) { k.f = 'masuk'; k.u = 0; k.siap = false; beri('kapal', {}); } else k.t = 10; } } else if (k.f == 'masuk') { if ((k.u += dt / 22) >= 1) { k.u = 1; k.f = 'sauh'; k.t = D.RAKAN.sauh; } } else if (k.f == 'sauh') { k.t -= dt; if (!k.siap && k.t < D.RAKAN.sauh - 4) { k.siap = true; urusNiaga(); } if (k.t <= 0) { k.f = 'keluar'; k.u = 0; } } else if ((k.u += dt / 20) >= 1) { k.f = 'laut'; k.t = D.RAKAN.selang; } }
+  if (k.f == 'laut') { if ((k.t -= dt) <= 0) { if (cari('jeti')) { k.f = 'masuk'; k.u = 0; k.siap = false; beri('kapal', {}); } else k.t = 10; } } else if (k.f == 'masuk') { if ((k.u += dt / 22) >= 1) { k.u = 1; k.f = 'sauh'; k.t = D.RAKAN.sauh; if (daulat()) beri('tiba', { ke: ++S.tiba }); } } else if (k.f == 'sauh') { k.t -= dt; if (!k.siap && k.t < D.RAKAN.sauh - 4) { k.siap = true; urusNiaga(); } if (k.t <= 0) { k.f = 'keluar'; k.u = 0; } } else if ((k.u += dt / 20) >= 1) { k.f = 'laut'; k.t = D.RAKAN.selang; } }
 const kapalLagi = () => { const k = S.kapal, r = D.RAKAN; return k.f == 'laut' ? k.t + 22 : k.f == 'masuk' ? (1 - k.u) * 22 : k.f == 'sauh' ? 0 : (1 - k.u) * 20 + r.selang + 22; };
 // bekalan kecemasan: sentiasa boleh, walaupun duit habis
 function kecemasan() { if (S.bantu > 0) return { ok: false, sebab: 'Bantuan dalam perjalanan' }; if (S.sejuk > 0) return { ok: false, sebab: 'Boleh minta lagi dalam ' + Math.ceil(S.sejuk) + ' saat' }; const c = Math.min(150, Math.max(0, Math.floor(S.wang))); S.wang -= c; S.bantu = 15; S.sejuk = 180; return { ok: true, kos: c }; }
 
 /* ---------- misi ---------- */
-const MISI = [
+const MISI_P = [
   { t: 'Bina sawah di seberang sungai', d: 'Bina, Hasil, Sawah Padi. Letak rapat dengan jalan lepas jambatan.', k: 'sawah', ok: () => S.b.some(b => b.k == 'sawah'), h: 200 },
   { t: 'Sambung kilang padi ke pasar', d: 'Bina Kilang Padi tepi jalan yang sampai ke pasar dan sawah.', k: 'kilangpadi', ok: () => { const p = S.b.filter(b => b.k == 'pasar'); return S.b.some(b => b.k == 'kilangpadi' && p.some(q => sambung(b, q)) && S.b.some(s => s.k == 'sawah' && sambung(s, b))); }, h: 300 },
   { t: 'Jual beras lebihan di jeti', d: 'Buka Dagang, pilih Jual untuk beras. Kapal ambil sendiri.', k: 'dagang', ok: () => S.dagang.log.some(r => r.jual.beras), h: 300 },
@@ -165,21 +182,73 @@ const MISI = [
   { t: 'Jadikan Teluk Bayu sebuah pekan', d: '80 penduduk dan jualan RM2,000.', ok: () => S.tahap >= 1, h: 1000 },
   { t: 'Dirikan rumah kedai pertama', d: 'Perlu menara air, warung dan surau berdekatan.', ok: () => S.b.some(b => b.k == 'rumah' && b.lv > 1), h: 1500 },
 ];
+const nyawa = (k, f) => S.b.some(b => b.k == k && (!f || f(b)));
+const MISI_D = [
+  { t: 'Bina bangsal nelayan', d: 'Letak tepi laut atau sungai, rapat dengan jalan.', k: 'nelayan', ok: () => (S.statistik.hasil.ikan || 0) > 0, h: 200 },
+  { t: 'Buka Pasar Muara', d: 'Letak tepi jalan supaya rumah, bangsal dan pengkalan bersambung.', k: 'pasar', ok: () => S.b.some(p => p.k == 'pasar' && S.b.some(r => r.k == 'rumah' && sambung(r, p)) && S.b.some(n => n.k == 'nelayan' && sambung(n, p))), h: 300 },
+  { t: 'Sambut dua keluarga lagi', d: 'Bina dua rumah. Lebih orang, lebih tangan bekerja.', k: 'rumah', ok: () => S.b.filter(b => b.k == 'rumah').length >= 5, h: 200 },
+  { t: 'Buka sawah di tebing timur', d: 'Tanah subur ada di seberang jambatan. Letak rapat dengan jalan.', k: 'sawah', ok: () => nyawa('sawah'), h: 200 },
+  { t: 'Dirikan lesung padi', d: 'Padi ditumbuk jadi beras. Sambung ke sawah dan pasar.', k: 'kilangpadi', ok: () => S.b.some(b => b.k == 'kilangpadi' && S.b.some(s => s.k == 'sawah' && sambung(s, b)) && S.b.some(p => p.k == 'pasar' && sambung(p, b))), h: 300 },
+  { t: 'Ikut guni pertama ke seberang', d: 'Tengok pedati bawa hasil sawah melintas jambatan.', a: 'ikut', ok: () => S.seberang > 0 && (S.statistik.hasil.beras || 0) > 0, h: 200 },
+  { t: 'Untung dari kapal pertama', d: 'Beras ni untuk keluarga atau untuk kapal? Kau tetapkan berapa disimpan dan berapa dijual.', k: 'dagang', ok: () => S.untung > 0, h: 300 },
+  { t: 'Jadikan Muara sebuah Pekan', d: 'Semak syarat rumah, makanan dan dagang.', a: 'dunia', ok: () => S.tahap >= 1, h: 800 },
+  { t: 'Tempah Bukit Diraja', d: 'Simpan puncak bukit di tebing timur untuk istana.', a: 'istana', ok: () => !!S.bukit, h: 200 },
+  { t: 'Bina Balai Penghadapan', d: 'Atas puncak bukit. Sambung jalan sampai tangga di kaki bukit.', a: 'istana', ok: () => S.b.some(b => b.k == 'balai' && pintu(b).length > 0), h: 500 },
+  { t: 'Terima utusan pertama', d: 'Bila tiba, dia menghadap di balai. Jawapan kau direkod dalam Warkah Rakyat.', a: 'istana', ok: () => !!S.utusan && S.utusan.f == 'selesai', h: 300 },
+  { t: 'Naik taraf lima rumah', d: 'Rumah yang cukup beras dan kerja akan tunjuk anak panah emas.', ok: () => S.b.filter(b => b.k == 'rumah' && b.lv > 0).length >= 5, h: 500 },
+  { t: 'Papan dan batu sendiri', d: 'Tempat balak dekat hutan, bengkel papan, dan kuari di kawasan berbatu.', k: 'pembalak', ok: () => (S.statistik.hasil.papan || 0) > 0 && (S.statistik.hasil.batu || 0) > 0, h: 600 },
+];
+const misi = () => daulat() ? MISI_D : MISI_P;
+/* ---------- DAULAT: tahap, bukit, utusan, amaran ---------- */
+const makanan = () => jumlah('ikan') + jumlah('beras');
+function syaratTahap() { // syarat untuk tahap seterusnya, setiap satu dengan cara capai
+  const n = D.TAHAP[S.tahap + 1]; if (!n || n.nanti) return []; if (!n.syarat) return [{ t: 'Penduduk', ada: pop(), perlu: n.pop, ok: pop() >= n.pop }, { t: 'Jualan', ada: S.jualan, perlu: n.jualan, ok: S.jualan >= n.jualan }];
+  const q = n.syarat, r = S.b.filter(b => b.k == 'rumah' && b.p >= 4).length, m = makanan();
+  return [{ k: 'rumah', t: 'Rumah berpenghuni', ada: r, perlu: q.rumah, ok: r >= q.rumah, cara: 'Bina rumah dekat jalan pasar. Empat penghuni dikira penuh.', bina: 'rumah' },
+    { k: 'makan', t: 'Simpanan makanan', ada: m, perlu: q.makan, ok: S.makanOk >= q.tahan, cara: m < q.makan ? 'Ikan dan beras kena cecah ' + q.makan + '. Kalau semua dijual, naikkan "Simpan untuk bandar" dalam Dagang.' : S.makanOk >= q.tahan ? 'Bekalan terjamin.' : 'Kekalkan ' + Math.ceil(q.tahan - S.makanOk) + ' saat lagi.', buka: 'dagang' },
+    { k: 'niaga', t: 'Kunjungan kapal yang untung', ada: S.untung, perlu: q.niaga, ok: S.untung >= q.niaga, cara: 'Tetapkan jualan dalam Dagang, kemudian tunggu kapal.', buka: 'dagang' }]; }
+function tempahBukit() { if (!daulat() || S.bukit) return { ok: false, sebab: 'Bukit dah ditempah' }; if (S.tahap < 1) return { ok: false, sebab: 'Buka bila jadi Pekan' }; S.bukit = 1; beri('bukit', {}); return { ok: true }; }
+function utusanHidup(dt) { const q = S.utusan; if (!q) { const b = cari('balai'); if (S.tahap >= 1 && b && pintu(b).length) S.utusan = { f: 'jalan', t: DLT.UTUSAN.tunggu }; } else if (q.f == 'jalan' && (q.t -= dt) <= 0) { q.f = 'tunggu'; q.t = 0; beri('utusan', {}); } }
+// pilihan dikira sekali sahaja: fasa bertukar sebelum apa-apa bayaran
+function jawabUtusan(pilih) { const q = S.utusan, U = DLT.UTUSAN; if (!daulat() || !q || q.f != 'tunggu') return { ok: false, sebab: 'Tiada utusan menunggu' }; if (pilih != 'jual' && pilih != 'simpan') return { ok: false, sebab: 'Pilihan tak sah' };
+  if (pilih == 'jual' && jumlah('beras') < U.beras) return { ok: false, sebab: 'Beras belum cukup, ada ' + Math.floor(jumlah('beras')) + ' daripada ' + U.beras };
+  const w0 = S.wang, b0 = jumlah('beras'), h0 = S.hati; q.f = 'selesai'; q.pilih = pilih; q.t = S.t; if (pilih == 'jual') { ambilStok('beras', U.beras); S.wang += U.beras * U.harga; S.restu += U.restuJual; } else S.restu += U.restuSimpan; kiraHati();
+  const r = { ok: true, pilih, wang: S.wang - w0, beras: jumlah('beras') - b0, hati: S.hati - h0 }; q.kesan = { wang: r.wang, beras: r.beras, hati: r.hati }; beri('jawabUtusan', r); return r; }
+function amaranMakan() { const n = S.notis, A = DLT.AMARAN, p = pop(), m = makanan(); if (!p || S.t < 40) return; if (!n.makan && m < Math.max(A.lantai, p * A.bawah) && S.t - n.t > A.rehat) { n.makan = 1; n.t = S.t; beri('amaran', { stok: Math.floor(m), minit: m / (p * D.MAKAN * 60) }); } else if (n.makan && m > Math.max(A.lantai * 2, p * A.pulih)) n.makan = 0; }
+const tahun = () => daulat() ? DLT.tahunMula + Math.floor(S.t / DLT.setahun) : 1 + Math.floor(S.t / 120);
+// punca sebenar sesuatu bangunan tersekat: { lihat: id } atau { bina: kunci } atau { jalan: 1 } atau { kereta: id }
+function punca(b) { const d = B[b.k], [w] = status(b); if (w == 'ok' || w == 'emas' || w == 'rehat') return null; if (!pintu(b).length) return { jalan: 1, t: 'Sambung jalan' };
+  const pekat = S.k.find(k => k.b == b.id && k.f == 'putus'); if (pekat) return { kereta: pekat.id, t: 'Tunjuk pedati tersekat' }; const cariB = k => { const L = S.b.filter(q => q.k == k); const q = L.find(q => sambung(b, q)) || L[0]; return q ? sambung(b, q) ? { lihat: q.id, t: 'Lihat ' + B[k].nama } : { jalan: 1, lihat: q.id, t: 'Sambung jalan ke ' + B[k].nama } : { bina: k, t: 'Bina ' + B[k].nama }; };
+  if (b.k == 'rumah') { const p = S.b.find(q => q.k == 'pasar' && sambung(b, q)); return p ? (nyawa('nelayan') ? { lihat: p.id, t: 'Lihat stok pasar' } : { bina: 'nelayan', t: 'Bina Bangsal Nelayan' }) : cariB('pasar'); }
+  if (d.kerja && b.w < d.kerja) return { bina: 'rumah', t: 'Tambah rumah untuk pekerja' };
+  if (d.kitar && !b.jln) { for (const g in d.masuk || {}) if ((b.s[g] || 0) < d.masuk[g]) { const a = Object.keys(B).find(k => B[k].keluar && B[k].keluar[g]); if (a) return cariB(a); } const g = Object.keys(d.keluar)[0]; if (!tujuan(b, g, 1)) { const o = Object.keys(B).find(k => B[k].masuk && B[k].masuk[g]); return o ? (S.b.some(q => q.k == o && sambung(b, q)) ? { bina: o, t: 'Tambah ' + B[o].nama } : cariB(o)) : S.b.some(q => q.k == 'pasar' && sambung(b, q)) ? { buka: 'dagang', t: 'Jual lebihan' } : cariB('pasar'); } const k = S.k.find(k => k.b == b.id); if (k) return { kereta: k.id, t: 'Ikut pedati' }; }
+  return null; }
 // suka hati penduduk: senarai sebab sebenar, dipakai oleh cukai, kemasukan penduduk dan group chat
 function suasana() { const R = S.b.filter(b => b.k == 'rumah'), n = R.length || 1, liput = k => R.filter(b => dekat(b, k)).length / n; let ny = 0, lv = 0; for (const b of R) { ny += b.kny; lv += b.lv; } const kj = kerja.ada ? Math.min(1, kerja.guna / kerja.ada / .7) : 1, o = [];
   const t = (k, nama, mata, v, saran) => o.push({ k, nama, mata: Math.round(mata * v), had: mata, ok: v >= .6, saran });
-  t('makan', 'Makanan', 36, ny / n, 'Makan dulu. Perut kosong, semua benda jadi salah'); t('kerja', 'Kerja', 18, kj, 'Bagi orang kerja. Duduk saja ni yang buat fikir bukan-bukan'); t('warung', 'Tempat lepak', 9, liput('warung'), 'Buat la warung dekat dengan rumah. Hilang sikit stres'); t('surau', 'Surau', 9, liput('surau'), 'Surau dekat dengan rumah, itu yang orang tua-tua minta'); if (S.tahap > 0) { t('klinik', 'Klinik', 6, liput('klinik'), 'Klinik kena ada. Sakit tak pilih hari'); t('sekolah', 'Sekolah', 6, liput('sekolah'), 'Fikirkan sekolah budak-budak tu'); } t('rumah', 'Rumah selesa', 8, Math.min(1, lv / n), 'Rumah kami ni dah patut dibaiki'); return o; }
-function kiraHati() { const L = suasana(), had = L.reduce((a, q) => a + q.had, 0), m = L.reduce((a, q) => a + q.mata, 0); S.hati = Math.max(0, Math.min(100, Math.round(8 + m / had * 82 + (S.smb && Number.isFinite(S.smb.bonus) ? S.smb.bonus : 0)))); }
+  t('makan', 'Makanan', 36, ny / n, 'Makan dulu. Perut kosong, semua benda jadi salah'); t('kerja', 'Kerja', 18, kj, 'Bagi orang kerja. Duduk saja ni yang buat fikir bukan-bukan'); t('warung', 'Tempat lepak', 9, liput('warung'), daulat() ? 'Buat la gerai dekat dengan rumah. Ada tempat berborak' : 'Buat la warung dekat dengan rumah. Hilang sikit stres'); t('surau', 'Surau', 9, liput('surau'), 'Surau dekat dengan rumah, itu yang orang tua-tua minta'); if (S.tahap > 0 && !daulat()) { t('klinik', 'Klinik', 6, liput('klinik'), 'Klinik kena ada. Sakit tak pilih hari'); t('sekolah', 'Sekolah', 6, liput('sekolah'), 'Fikirkan sekolah budak-budak tu'); } t('rumah', 'Rumah selesa', 8, Math.min(1, lv / n), 'Rumah kami ni dah patut dibaiki'); return o; }
+function kiraHati() { const L = suasana(), had = L.reduce((a, q) => a + q.had, 0), m = L.reduce((a, q) => a + q.mata, 0); S.hati = Math.max(0, Math.min(100, Math.round(8 + m / had * 82 + (S.smb && Number.isFinite(S.smb.bonus) ? S.smb.bonus : 0) + (S.restu || 0)))); }
 let kira = 0;
 function langkah() { const dt = D.LANGKAH; S.t += dt; for (const b of S.b) b.k == 'rumah' ? rumah(b, dt) : keluar(b, dt); for (const k of S.k) jalanKereta(k, dt); if (S.k.some(k => k.mati)) S.k = S.k.filter(k => !k.mati); kapal(dt); if (S.sejuk > 0) S.sejuk -= dt;
   if (S.bantu > 0 && (S.bantu -= dt) <= 0) { S.bantu = 0; const b = cari('pasar') || cari('jeti'); if (b) { b.s.beras = (b.s.beras || 0) + 20; if (jumlah('papan') < 10) b.s.papan = (b.s.papan || 0) + 15; beri('bantuan', {}); } }
-  if (Math.round(S.t / dt) % 4 == 0) { kerahan(); kiraHati(); for (const b of S.b) if (b.k == 'rumah') { const L = keperluan(b); b.sd = L.length && L.every(q => q.ok) ? Math.min(60, b.sd + 1) : Math.max(0, b.sd - 2); if (Math.round(S.t) % 5 == 0) { b.skl = dekat(b, 'sekolah') ? 1 : 0; b.kln = dekat(b, 'klinik') ? 1 : 0; } } else hantar(b); const n = D.TAHAP[S.tahap + 1]; if (n && !n.nanti && pop() >= n.pop && S.jualan >= n.jualan) { S.tahap++; beri('tahap', { n: S.tahap }); } const m = MISI[S.misi]; if (m && m.ok()) { S.misi++; S.wang += m.h; beri('misi', { m }); } } }
+  if (Math.round(S.t / dt) % 4 == 0) { kerahan(); kiraHati(); for (const b of S.b) if (b.k == 'rumah') { const L = keperluan(b); b.sd = L.length && L.every(q => q.ok) ? Math.min(60, b.sd + 1) : Math.max(0, b.sd - 2); if (Math.round(S.t) % 5 == 0) { b.skl = dekat(b, 'sekolah') ? 1 : 0; b.kln = dekat(b, 'klinik') ? 1 : 0; } } else hantar(b); const n = D.TAHAP[S.tahap + 1]; if (daulat()) { S.makanOk = n && n.syarat && makanan() >= n.syarat.makan ? S.makanOk + 1 : 0; amaranMakan(); utusanHidup(1); } if (n && !n.nanti && syaratTahap().every(q => q.ok)) { S.tahap++; beri('tahap', { ke: S.tahap }); } const m = misi()[S.misi]; if (m && m.ok()) { S.misi++; S.wang += m.h; beri('misi', { m }); } } }
 let lebih = 0;
 function maju(saat) { lebih += saat; let n = 0; while (lebih >= D.LANGKAH && n < 400) { langkah(); lebih -= D.LANGKAH; n++; } if (n >= 400) lebih = 0; return n; }
 
 /* ---------- simpan ---------- */
 const simpan = () => JSON.stringify(S, (k, v) => k == 'pt' ? undefined : v);
-function sah(s) { const no = Number.isFinite; return !!s && s.v === VER && no(s.wang) && no(s.t) && Array.isArray(s.b) && Array.isArray(s.jl) && Array.isArray(s.k) && !!s.dagang && !!s.kapal && s.b.every(b => B[b.k] && no(b.x) && no(b.y) && dalam(b.x, b.y) && dalam(b.x + B[b.k].s - 1, b.y + B[b.k].s - 1) && b.s && b.o) && s.jl.every(i => i >= 0 && i < N * N) && s.k.every(k => Array.isArray(k.jl) && k.jl.length && D.BARANG[k.g]); }
-function muat(teks) { let s; try { s = JSON.parse(teks); } catch (e) { return false; } if (!sah(s)) return false; S = s; for (const g of kunci) { S.dagang.pesan[g] ??= { m: '', simpan: D.BARANG[g].simpan, kuota: 40 }; S.dagang.f[g] ??= 1; } S.tb ??= {}; S.statistik ??= { hasil: {}, makan: 0 }; lebih = 0; bina(); kerahan(); return true; }
-G.SIM = { suasana, get S() { return S; }, get jalan() { return jalan; }, get isi() { return isi; }, get pokok() { return pokok; }, get vj() { return vj; }, get kerja() { return kerja; }, get lebih() { return lebih; }, T, N, idx, dalam, baru, muat, simpan, sah, maju, langkah, semak, binaan, semakJalan, binaJalan, roboh, pindah, buangJalan, buangPokok, dgn, cari, pop, jumlah, status, keperluan, bolehNaik, naik, terbuka, pintu, sambung, laluan, hargaJual, hargaBeli, kapalLagi, kecemasan, MISI, petak, datang, ambilAcara: () => { const a = acara; acara = []; return a; } };
+const no = Number.isFinite, petakAda = i => Number.isInteger(i) && i >= 0 && i < N * N;
+// pulang sebab simpanan ditolak, atau '' kalau sah. Semak dahulu, baru keadaan semasa diganti.
+function masalah(s) { if (!s || typeof s != 'object' || s.v !== VER) return 'versi'; if (s.mod !== undefined && s.mod !== 'daulat') return 'mod'; const dl = s.mod == 'daulat', X = D.set(s.mod), BB = X.BANGUNAN, t = PETA2[dl ? 'daulat' : 'prosperia'].t;
+  if (!no(s.wang) || !no(s.t) || ![s.b, s.jl, s.k].every(Array.isArray) || !s.dagang || !s.dagang.pesan || !s.dagang.f || !Array.isArray(s.dagang.log) || !s.kapal || !['laut', 'masuk', 'sauh', 'keluar'].includes(s.kapal.f)) return 'bentuk'; if (!Number.isInteger(s.tahap) || s.tahap < 0 || !X.TAHAP[s.tahap] || X.TAHAP[s.tahap].nanti || !Number.isInteger(s.misi) || s.misi < 0) return 'tahap'; if (dl && s.skema !== 1) return 'skema';
+  const isi = new Set(), jl = new Set(), id = new Set(), stok = o => o && typeof o == 'object' && Object.entries(o).every(([g, n]) => D.BARANG[g] && no(n) && n >= 0); for (const i of s.jl) { if (!petakAda(i) || t[i] == P.LAUT || t[i] == P.TBUKIT) return 'jalan'; jl.add(i); }
+  for (const b of s.b) { const d = b && BB[b.k]; if (!d || d.pokok || b.k == 'jalan' || !Number.isInteger(b.x) || !Number.isInteger(b.y) || id.has(b.id) || !no(b.id)) return 'bangunan'; id.add(b.id); if (!stok(b.s) || !stok(b.o)) return 'stok'; if (b.k == 'rumah' && (!X.RUMAH[b.lv] || !no(b.p) || b.p < 0 || b.p > X.RUMAH[b.lv].muat || !no(b.kny))) return 'rumah';
+    for (let j = 0; j < d.s; j++) for (let i = 0; i < d.s; i++) { const x = b.x + i, y = b.y + j, q = idx(x, y); if (!dalam(x, y) || isi.has(q) || jl.has(q)) return 'bertindih'; isi.add(q); if (d.tempat == 'bukit' ? t[q] != P.TBUKIT : t[q] == P.TBUKIT || (d.tempat != 'pantai' && (t[q] == P.LAUT || t[q] == P.SUNGAI))) return 'tapak'; } }
+  for (const k of s.k) if (!k || !Array.isArray(k.jl) || !k.jl.length || !k.jl.every(petakAda) || k.jl.some((q, i) => i && !jiran(q).includes(k.jl[i - 1])) || !D.BARANG[k.g] || !no(k.n) || k.n < 0 || !no(k.i) || k.i < 0) return 'pedati';
+  if (dl && s.utusan && !['jalan', 'tunggu', 'selesai'].includes(s.utusan.f)) return 'utusan'; return ''; }
+const sah = s => !masalah(s);
+// syarat asal Prosperia 0.5: dipakai hanya bila salinan simpanan lama gagal semakan penuh, supaya ia masih boleh dimainkan
+const sahLama = s => { const BB = D.set().BANGUNAN; return !!s && s.v === VER && s.mod === undefined && no(s.wang) && no(s.t) && [s.b, s.jl, s.k].every(Array.isArray) && !!s.dagang && !!s.dagang.pesan && !!s.dagang.f && !!s.kapal && s.b.every(b => b && BB[b.k] && no(b.x) && no(b.y) && dalam(b.x, b.y) && dalam(b.x + BB[b.k].s - 1, b.y + BB[b.k].s - 1) && b.s && b.o) && s.jl.every(petakAda) && s.k.every(k => Array.isArray(k.jl) && k.jl.length && D.BARANG[k.g]); };
+function muat(teks, longgar) { let s; try { s = JSON.parse(teks); } catch (e) { return false; } if (!sah(s) && !(longgar && sahLama(s))) return false; tukar(s.mod); S = s; for (const g of kunci) { S.dagang.pesan[g] ??= { m: '', simpan: D.BARANG[g].simpan, kuota: 40 }; S.dagang.f[g] ??= 1; } S.tb ??= {}; S.statistik ??= { hasil: {}, makan: 0 }; if (daulat()) { S.notis ??= { makan: 0, t: -999 }; S.restu ??= 0; S.makanOk ??= 0; S.untung ??= 0; S.tiba ??= 0; S.seberang ??= 0; S.bukit ??= 0; } lebih = 0; acara = []; bina(); kerahan(); return true; }
+G.SIM = { suasana, get S() { return S; }, get jalan() { return jalan; }, get isi() { return isi; }, get pokok() { return pokok; }, get vj() { return vj; }, get kerja() { return kerja; }, get lebih() { return lebih; }, get T() { return T; }, get daulat() { return daulat(); }, masalah, syaratTahap, tempahBukit, jawabUtusan, makanan, tahun, punca, kunciT, kakiBukit, bolehRoboh, N, idx, dalam, baru, muat, simpan, sah, maju, langkah, semak, binaan, semakJalan, binaJalan, roboh, pindah, buangJalan, buangPokok, dgn, cari, pop, jumlah, status, keperluan, bolehNaik, naik, terbuka, pintu, sambung, laluan, hargaJual, hargaBeli, kapalLagi, kecemasan, get MISI() { return misi(); }, petak, datang, ambilAcara: () => { const a = acara; acara = []; return a; } };
 })(typeof globalThis !== 'undefined' ? globalThis : self);

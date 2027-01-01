@@ -1,31 +1,43 @@
-# Prosperia
+# DAULAT - Empayar Melaka
 
-Game bina bandar, pengeluaran dan dagang isometrik. Reka bentuk penuh dalam `../PROSPERIA.md`.
+Game bina bandar dan empayar maritim Melayu, latar sekitar 1400. Dibina atas enjin Prosperia dalam folder yang sama. Reka bentuk: [`../DAULAT.md`](../DAULAT.md). Arahan Fasa 1: [`../DAULAT_CLAUDE.md`](../DAULAT_CLAUDE.md). `../PROSPERIA.md` tinggal sebagai sejarah teknikal sahaja.
 
 | Fail | Isi |
 | --- | --- |
-| `data.js` | Semua nombor: barang, bangunan, rumah, tahap, harga |
-| `peta.js` | Bentuk Teluk Bayu. Tukar di sini kena jalankan `alat/tanah.py` semula |
-| `sim.js` | Simulasi tanpa DOM: jalan, kereta muatan, penduduk, kapal, misi, simpanan |
-| `sembang.js` | Group chat penduduk: watak, ayat, soalan, janji. Tambah topik baru dalam senarai `T`. Suka hati dikira oleh `suasana()` dalam `sim.js` |
-| `lukis.js` | Kamera dan lukisan. Tanah, jalan dan hutan dalam dicache; yang bergerak disusun ikut kedalaman |
-| `utama.js`, `index.html`, `gaya.css` | Gelung, sentuhan, panel, bunyi |
+| `data_daulat.js` | Nombor dan nama DAULAT: bangunan, syarat tahap, utusan, had amaran. `DATA.pakai(mod)` tukar isi jadual ikut kempen |
+| `data.js` | Nombor Prosperia lama. Barang dan kadar asas dikongsi |
+| `peta.js` | Bentuk tanah. `binaPeta(true)` tambah Bukit Diraja dan dusun kelapa atas peta asal, jadi simpanan lama tak terjejas |
+| `sim.js` | Simulasi tanpa DOM. Bahagian DAULAT: `baruDaulat`, `MISI_D`, `syaratTahap`, `tempahBukit`, `jawabUtusan`, `amaranMakan`, `punca`, `masalah` (semakan simpanan) |
+| `sembang.js`, `sembang_daulat.js` | Enjin suara rakyat, dan ayat DAULAT. Topik baru masuk `T` dalam `sembang_daulat.js`. Jangan guna benda yang belum wujud sekitar 1400 |
+| `lukis.js` | Kamera dan lukisan. `SPRD` pilih sprite DAULAT, `rupaDaulat` pilih pokok |
+| `utama.js`, `index.html`, `gaya.css` | Gelung, sentuhan, panel, bunyi, simpanan |
 | `gambar/` | Hasil alat, jangan sunting terus |
 | `art/REQUESTS.md` | Status lukisan ChatGPT |
 
-Simpanan: `prosperia_v1`, sandaran `prosperia_v1_sandaran`, tetapan `prosperia_tetapan`. `desaku_v1` dan `desaku_kebun_v1` tak pernah disentuh.
+## Simpanan
+- DAULAT: `daulat_v1`, sandaran `daulat_v1_sandaran` (disegarkan setiap 3 minit), rosak disimpan dalam `daulat_v1_rosak`. Sampul `v:1, skema:1`.
+- Prosperia lama: dimainkan sebagai salinan dalam `daulat_warisan_v1`. `prosperia_v1`, `prosperia_v1_sandaran`, `prosperia_tetapan`, `desaku_v1` dan `desaku_kebun_v1` hanya dibaca, tak pernah ditulis.
+- `daulat_aktif` ingat kempen terakhir, `daulat_tetapan` simpan tetapan.
 
-Lepas ubah apa-apa: naikkan `VERSI` dan `V` dalam `../sw.js`, dan `?v=` yang sama dalam `index.html` serta `V` dalam `lukis.js`.
+## Keluaran
+Naikkan `VERSI` dalam `../sw.js` dan `versiMain` dalam `utama.js` (mesti sama), serta `?v=` fail yang berubah dalam `index.html` **dan** `../sw.js`. Gambar daulat dan bukit: `?v=` dalam `lukis.js` dan `../sw.js`. Awalan `prosperia-` pada `VERSI` mesti kekal supaya app versi lama boleh kemas kini.
 
 ## Uji
-`node prosperia/uji/sim.test.js`, `node prosperia/uji/sembang.test.js` dan `python3 prosperia/uji/main.py /tmp/gambar`
+```
+node prosperia/uji/sim.test.js
+node prosperia/uji/sembang.test.js
+node prosperia/uji/daulat.test.js
+python3 prosperia/uji/main.py /tmp/daulat
+```
+`main.py` ialah emulasi Chrome saiz iPhone dengan sentuhan, bukan ujian iPhone fizikal atau Safari. Ia perlukan sejarah git penuh (commit `ed17ecf`).
 
 ## Jana gambar
 ```
 mkdir -p /tmp/bake && cd /tmp/bake && npm init -y && npm i three@0.160 esbuild
-python3 prosperia/alat/tanah.py     # tanah
-python3 prosperia/alat/jalan.py     # jalan
-python3 prosperia/alat/bakar.py     # model 3D sementara
-python3 prosperia/alat/pek.py       # pek semua jadi atlas
+python3 prosperia/alat/bakar.py d_ dr_                  # model sementara DAULAT
+python3 prosperia/alat/pek_daulat.py                    # gambar/daulat.webp, guna lukisan D01_* kalau ada
+python3 prosperia/alat/panduan_daulat.py --semak        # periksa lukisan ChatGPT
+python3 prosperia/alat/bukit.py                         # Bukit Diraja, jalankan bila BUKIT dalam peta.js berubah
+python3 prosperia/alat/bakar.py --panduan d_ dr_ && python3 prosperia/alat/panduan_daulat.py   # panduan baru
 ```
-Perlu Python (Pillow, numpy, scipy, playwright) dan Google Chrome.
+Atlas Prosperia asal: `tanah.py`, `jalan.py`, `bakar.py`, `pek.py`. Perlu Python (Pillow, numpy, scipy, playwright) dan Google Chrome.

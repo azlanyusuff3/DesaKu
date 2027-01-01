@@ -1,6 +1,8 @@
-# Prosperia
+# DAULAT - Empayar Melaka
 
-Game utama di alamat ini ialah **Prosperia** (`prosperia/`): bina kampung nelayan Teluk Bayu jadi bandar pelabuhan. Reka bentuk dalam `PROSPERIA.md`, cara kerja dalam `prosperia/README.md`.
+Game utama di alamat ini ialah **DAULAT - Empayar Melaka** (`prosperia/`): bina muara nelayan sekitar 1400 jadi empayar maritim Melayu. Reka bentuk dalam [DAULAT.md](DAULAT.md), cara kerja dalam [prosperia/README.md](prosperia/README.md).
+
+DAULAT dibina atas enjin Prosperia. `PROSPERIA.md` dah digantikan dan disimpan sebagai sejarah. Simpanan Prosperia lama boleh dibuka dari menu utama.
 
 Dua game lama masih ada dan save lama tak disentuh, cuma tak dipautkan dari game: `kebun/` (DesaKu Kebun) dan `bina.html` (kampung builder asal).
 

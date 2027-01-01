@@ -1,3 +1,5 @@
+> **Superseded.** DAULAT.md is the authoritative design. Modern city stages, factories and metropolitan goals below no longer apply. Kept as technical history.
+
 # Prosperia
 
 Claude, use this as the implementation brief for azlanyusuff3/DesaKu. Pull latest main and inspect the working tree first. Implement the game, test it and commit in small playable steps. Use Prosperia everywhere players see a game name. Teluk Bayu is the starting settlement. Makmur was a working title in four concept images. Use natural Malaysian Malay for UI and RM for money.

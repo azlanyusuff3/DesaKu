@@ -10,6 +10,8 @@ Two connected scales. The city is a continuous 2.5D isometric simulation. The wo
 
 ## Playable milestones, in order
 
+**Status 2027-01-01:** milestone 1 is playable in version 1.0.0, using temporary art until DLT-001 to DLT-004 arrive. Timber defences wait for DLT-004 and milestone 6. Milestones 2 to 8 have not started.
+
 1. **Muara Melaka**. Build on both banks around a navigable river. Coconut groves, fishing stilts, productive hinterland, market by the crossing, royal hill, timber defences and open anchorage. See the first household, rice delivery and visiting ship. Follow the separate Phase 1 brief.
 2. **Pelabuhan antarabangsa**. Start with regional trade. Add a Syahbandar, berths, queues, loading labour, warehouses, shipyard, lighthouse, lodging and convoy escorts. Ships wait, buy provisions and depart with the wind. Give players import/export duties, berth fees, bans, exclusive contracts and minimum domestic reserves. Show net proceeds and shortages before signing. Price goods from bounded stock, demand, disruption and transport costs. Competitors attract ships when tolls, danger or delay rise. Test a Java drought, a pepper shortage and a tin glut. Count cargo once across unload, save and reload.
 3. **Alam dan utusan**. Simulate offscreen kingdoms on a slower seeded schedule. Track treasury, food, fleet, ports, goals and treaties. Show reasons for decisions and a short world news feed. Relations from −100 to +100, with six bands (war at −100, hostility −99 to −60, tension −59 to −20, neutral −19 to +39, friends +40 to +79, close allies +80 to +100). Offer envoys, gifts, trade, dynastic marriages, alliances, military aid, tribute, spies, unrest, embargoes, declarations and peace. Telegraph escalation and allow neutral mediation.
