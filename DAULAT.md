@@ -10,7 +10,7 @@ Two connected scales. The city is a continuous 2.5D isometric simulation. The wo
 
 ## Playable milestones, in order
 
-**Status 2027-01-01:** milestone 1 is playable in version 1.0.0, using temporary art until DLT-001 to DLT-004 arrive. Timber defences wait for DLT-004 and milestone 6. Milestones 2 to 8 have not started.
+**Status 2027-01-01, version 1.1.0:** milestone 1 is complete with painted art and buildable palisades, gates and watchtowers. Milestone 2 is playable: Syahbandar, up to three berths, queues, five trading regions, wind seasons, duties, fees, food ban, one exclusive agreement at a time, price shocks, transit trade, lodging, beacon, shipyard and escort lancang. Still open in milestone 2: sending your own ships on trading voyages. Milestones 3 to 8 have not started.
 
 1. **Muara Melaka**. Build on both banks around a navigable river. Coconut groves, fishing stilts, productive hinterland, market by the crossing, royal hill, timber defences and open anchorage. See the first household, rice delivery and visiting ship. Follow the separate Phase 1 brief.
 2. **Pelabuhan antarabangsa**. Start with regional trade. Add a Syahbandar, berths, queues, loading labour, warehouses, shipyard, lighthouse, lodging and convoy escorts. Ships wait, buy provisions and depart with the wind. Give players import/export duties, berth fees, bans, exclusive contracts and minimum domestic reserves. Show net proceeds and shortages before signing. Price goods from bounded stock, demand, disruption and transport costs. Competitors attract ships when tolls, danger or delay rise. Test a Java drought, a pepper shortage and a tin glut. Count cargo once across unload, save and reload.

@@ -191,3 +191,9 @@ dialog::backdrop{background:rgba(20,14,6,.55)}dialog h2{color:var(--emas2);font-
 @media (orientation:portrait) and (max-width:700px){.daulat .nama h1{font-size:20px}.daulat .nama{max-width:calc(100vw - var(--l) - var(--r) - 190px)}.daulat .nama p{font-size:11.5px}}
 @media (orientation:landscape) and (max-width:1000px){.adaP .nama{display:none}}
 @media (max-width:780px) and (orientation:landscape){.daulat .nama p{display:none}.daulat .nama{padding:5px 9px}.misi{top:calc(var(--t) + 48px)}.laju button{width:40px}.stat{padding-left:5px}}
+.hrg{font-size:12.5px!important;line-height:1.5!important;color:var(--malap)!important;margin:4px 0 2px}
+.cari.rapat{margin:8px 0 4px}.sbb{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;gap:10px}.sbb b{font-size:13.5px!important}
+.kotak .sbb b{color:inherit}.amar{color:#ff9d86!important;font-size:13px!important}
+.langkah.tinggi{padding:7px 0;border-bottom:1px solid var(--arang3);font-weight:600}.langkah.tinggi b{min-width:48px}
+.pilih3 button{min-width:46px;padding:0 7px}.baris>small{text-align:right;color:var(--malap)}
+.tab button{padding:0 2px}

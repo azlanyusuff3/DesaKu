@@ -6,6 +6,8 @@
 const D = G.DATA, L = D.BANGUNAN, salin = o => JSON.parse(JSON.stringify(o));
 const u = (k, o) => ({ ...salin(L[k]), ...o });
 const DAULAT = {
+  // barang pelabuhan (port: 1) cuma muncul dalam Dagang selepas Rumah Syahbandar dibuka
+  BARANG: { ...salin(D.BARANG), timah: { nama: 'Timah', harga: 30, simpan: 10, port: 1 }, lada: { nama: 'Lada', harga: 28, simpan: 20, port: 1 }, kain: { nama: 'Kain', harga: 40, simpan: 20, port: 1 } },
   tempat: 'Muara Melaka', gelaran: 'DAULAT', arkib: 'Warkah Rakyat', tahunMula: 1400, setahun: 360,
   BANGUNAN: {
     jalan: u('jalan', { d: 'Seret untuk sambung. Atas sungai jadi jambatan kayu.' }),
@@ -22,26 +24,33 @@ const DAULAT = {
     warung: u('warung', { nama: 'Gerai Makan', d: 'Tempat orang berkumpul dan dengar berita.' }),
     surau: u('surau', { nama: 'Surau Kayu' }),
     balai: { nama: 'Balai Penghadapan', s: 3, kos: 1800, papan: 20, batu: 8, had: 1, kat: 'istana', tempat: 'bukit', perlu: { tahap: 1, bukit: 1 }, d: 'Balai kayu untuk menerima utusan. Cuma atas Bukit Diraja.' },
+    syahbandar: { nama: 'Rumah Syahbandar', s: 2, kos: 1600, papan: 16, batu: 8, kerja: 4, had: 1, kat: 'awam', perlu: { tahap: 1, utusan: 1 }, d: 'Buka pelabuhan kepada kapal dari banyak negeri, dan tetapkan duti serta yuran.' },
+    tumpangan: { nama: 'Rumah Tumpangan', s: 2, kos: 900, papan: 10, kerja: 3, kat: 'awam', perlu: { port: 1 }, d: 'Saudagar singgah lebih lama dan berniaga lebih banyak.' },
+    api: { nama: 'Menara Api', s: 2, kos: 1100, papan: 8, batu: 10, kerja: 1, had: 1, kat: 'awam', tempat: 'air', perlu: { port: 1 }, d: 'Kapal nampak muara dari jauh. Kurangkan bahaya selat.' },
+    limbungan: { nama: 'Limbungan', s: 3, kos: 1900, papan: 20, batu: 4, kerja: 5, had: 1, kat: 'awam', tempat: 'pantai', perlu: { port: 1 }, d: 'Bina lancang untuk mengiringi kapal dagang.' },
+    lombong: { nama: 'Lombong Timah', s: 2, kos: 1500, papan: 10, kerja: 4, kitar: 34, keluar: { timah: 3 }, gerobak: 1, kat: 'hasil', tempat: 'batu', perlu: { port: 1 }, d: 'Gali timah di kawasan berbatu. Dicari saudagar Gujarat dan Jawa.' },
+    kawal: { nama: 'Menara Kawal', s: 2, kos: 700, papan: 10, kerja: 1, kat: 'kubu', perlu: { tahap: 1 }, d: 'Jaga kuala. Dalam 17 petak dari pengkalan, ia kurangkan bahaya selat.' },
+    pagar: { nama: 'Pagar Kayu', s: 1, kos: 20, papan: 1, kat: 'kubu', perlu: { tahap: 1 }, d: 'Seret untuk bina. Atas jalan jadi pintu gerbang.' },
     kelapa: u('kelapa', {}), ketapang: { nama: 'Pokok Rendang', s: 1, kos: 40, kat: 'hias', pokok: 1, d: 'Teduhkan jalan dan laman.' }, halia: u('halia', { nama: 'Bunga Kantan' }),
   },
   RUMAH: [salin(D.RUMAH[0]), salin(D.RUMAH[1])],
   TAHAP: [
     { nama: 'Perkampungan', d: 'Beberapa keluarga nelayan di muara sungai.' },
     { nama: 'Pekan', syarat: { rumah: 9, makan: 30, tahan: 60, niaga: 2 }, d: 'Bukit Diraja boleh ditempah dan utusan pertama datang.' },
-    { nama: 'Negeri', nanti: 1, d: 'Syahbandar, galangan kapal dan cukai pelabuhan.' },
+    { nama: 'Negeri', syarat: { syahbandar: 1, rumah: 14, lawat: 8, hasil: 1200, hati: 60 }, d: 'Pelabuhan yang dikenali seluruh selat.' },
     { nama: 'Kesultanan', nanti: 1, d: 'Istana, pembesar dan perjanjian antara kerajaan.' },
     { nama: 'Empayar', nanti: 1, d: 'Armada, wilayah dan naungan.' },
     { nama: 'Kuasa Dunia', nanti: 1, d: 'Pangkalan dagang di seberang lautan.' },
   ],
-  RAKAN: { nama: 'Saudagar Selat', kapal: 'Bayu Selatan', d: 'Saudagar yang singgah ikut angin. Suka beras, bawa papan dan batu.', suka: { beras: 1.15, ikan: 1, padi: .85, balak: .9, papan: .95, batu: .95 }, selang: 70, sauh: 14, muatan: 40, untungJual: 1.35 },
+  RAKAN: { nama: 'Saudagar Selat', kapal: 'Bayu Selatan', d: 'Saudagar yang singgah ikut angin. Suka beras, bawa papan dan batu.', suka: { beras: 1.15, ikan: 1, padi: .85, balak: .9, papan: .95, batu: .95, timah: .8, lada: .8, kain: .8 }, selang: 70, sauh: 14, muatan: 40, untungJual: 1.35 },
   // utusan pertama: satu kali sahaja setiap kempen
   UTUSAN: { dari: 'Pasai', nama: 'Utusan Pasai', tunggu: 15, beras: 12, harga: 36, restuJual: 2, restuSimpan: 5 },
   AMARAN: { bawah: .12, pulih: .35, lantai: 4, rehat: 120 },   // stok makanan setiap penduduk
 };
-const ASAL = { tempat: 'Teluk Bayu', gelaran: 'Prosperia', arkib: 'Arkib Teluk Bayu', BANGUNAN: salin(D.BANGUNAN), RUMAH: salin(D.RUMAH), TAHAP: salin(D.TAHAP), RAKAN: { kapal: 'Bayu Selatan', ...salin(D.RAKAN) } };
+const ASAL = { BARANG: salin(D.BARANG), tempat: 'Teluk Bayu', gelaran: 'Prosperia', arkib: 'Arkib Teluk Bayu', BANGUNAN: salin(D.BANGUNAN), RUMAH: salin(D.RUMAH), TAHAP: salin(D.TAHAP), RAKAN: { kapal: 'Bayu Selatan', ...salin(D.RAKAN) } };
 const SET = { daulat: DAULAT, prosperia: ASAL };
 D.set = mod => SET[mod == 'daulat' ? 'daulat' : 'prosperia'];
-D.pakai = mod => { mod = mod == 'daulat' ? 'daulat' : 'prosperia'; if (D.mod == mod) return; D.mod = mod; const s = SET[mod]; for (const k of ['BANGUNAN', 'RAKAN']) { for (const q in D[k]) delete D[k][q]; Object.assign(D[k], s[k]); } for (const k of ['RUMAH', 'TAHAP']) { D[k].length = 0; D[k].push(...s[k]); } D.ini = s; };
+D.pakai = mod => { mod = mod == 'daulat' ? 'daulat' : 'prosperia'; if (D.mod == mod) return; D.mod = mod; const s = SET[mod]; for (const k of ['BARANG', 'BANGUNAN', 'RAKAN']) { for (const q in D[k]) delete D[k][q]; Object.assign(D[k], s[k]); } for (const k of ['RUMAH', 'TAHAP']) { D[k].length = 0; D[k].push(...s[k]); } D.ini = s; };
 D.duit = n => D.mod == 'daulat' ? Math.round(n).toLocaleString('en-US') + ' keping' : 'RM' + Math.round(n).toLocaleString('en-US');
 D.pakai('prosperia');
 })(typeof globalThis !== 'undefined' ? globalThis : self);
