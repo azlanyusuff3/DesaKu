@@ -7,14 +7,92 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-001 | `D01_rumah.png` | `guides/D01_rumah_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-002 | `D01_muara.png` | `guides/D01_muara_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-003 | `D01_istana.png` | `guides/D01_istana_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-004 | `D01_kota.png` | `guides/D01_kota_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-005 | `D01_kerja.png` (rice pounding shed, sawing shed, food stall, village surau) | none yet | DRAFT, do not paint |
+| DLT-001 | `D01_rumah.png` | `guides/D01_rumah_guide.png` | INTEGRATED (2027-01-01, version 1.1.0) |
+| DLT-002 | `D01_muara.png` | `guides/D01_muara_guide.png` | INTEGRATED (2027-01-01, version 1.1.0) |
+| DLT-003 | `D01_istana.png` | `guides/D01_istana_guide.png` | INTEGRATED (2027-01-01, version 1.1.0) |
+| DLT-004 | `D01_kota.png` | `guides/D01_kota_guide.png` | INTEGRATED (2027-01-01, version 1.1.0) |
 
-Paint DLT-001 to DLT-004 in this order without waiting between sheets. Commit each one as soon as it is done. The game already runs with temporary models, so nothing breaks while a sheet is missing.
+DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
+
+## DAULAT batch D02: working town and port (approved 2027-01-01)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-005 | `D01_kerja.png` | `guides/D01_kerja_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-006 | `D02_pelabuhan.png` | `guides/D02_pelabuhan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-007 | `D02_lancang.png` | `guides/D02_lancang_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-008 | `D02_ikon.png` | `guides/D02_ikon_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-009 | `D02_lambang.png` | `guides/D02_lambang_guide.png` | APPROVED_FOR_CHATGPT |
+
+Paint in this order without waiting between sheets and commit each one separately. The game runs on temporary models until they arrive. All "Rules for all DLT sheets" below still apply, with the exceptions noted per sheet. **Style reference is now `sumber/D01_rumah.png`, `D01_muara.png` and `D01_istana.png`**: same thatch, ridge poles, timber and line weight.
+
+### DLT-005: `D01_kerja.png`, working buildings (2 x 2)
+
+1. Rice pounding shed: open thatched shed, two big wooden mortars with foot-levers, woven tray of rice, sacks. No chimney, no machine.
+2. Sawing shed: open thatched shed, log on trestles being sawn, log pile at the left, plank stacks in front. Hand tools only.
+3. Food stall: low thatched hip roof on posts, wooden counter with clay pots, fruit and banana leaves, two low benches. No plastic, no glass, no metal awning.
+4. Small timber village surau: two-tier pyramid thatched roof with a small carved wooden finial, low stone base, shuttered windows, water jar. No dome, no minaret, no crescent.
+
+Cells 1 and 2 may keep a thin packed-earth work floor inside the footprint, as in the guide.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_lesung` | 0, 0, 768, 512 | 2 x 2 | 3.2 | (384, 360) | (179, 360), (384, 258), (589, 360), (384, 462) | 198, 126, 576, 453 | none |
+| 2 | `d_bengkel` | 768, 0, 1536, 512 | 2 x 2 | 3.2 | (1152, 360) | (947, 360), (1152, 258), (1357, 360), (1152, 462) | 962, 112, 1343, 455 | none |
+| 3 | `d_gerai` | 0, 512, 768, 1024 | 2 x 2 | 3.2 | (384, 862) | (179, 862), (384, 760), (589, 862), (384, 964) | 218, 664, 557, 924 | none |
+| 4 | `d_surau` | 768, 512, 1536, 1024 | 2 x 2 | 3.2 | (1152, 867) | (947, 867), (1152, 765), (1357, 867), (1152, 969) | 971, 647, 1337, 948 | entrance (1050, 918) |
+
+### DLT-006: `D02_pelabuhan.png`, port buildings (3 x 2, **cell 6 stays empty #FF00FF**)
+
+1. Harbour master's house: raised timber office, two-tier thatched roof, front gallery, deep red shutters, carved brackets. Official but modest. No flag.
+2. Merchants' lodging: long raised house, full-width gallery, row of four small windows, central steps.
+3. Beacon tower: stone base, tapering timber frame with ladder, railed platform, **open fire in a stone bowl** under a small thatched roof. Not a masonry lighthouse, no lamp glass. Keep the fire orange and yellow, with no glow spilling on the background.
+4. Shipyard: thatched shed at the back, log rollers and two slipway rails toward the front-left, half-built wooden hull with open ribs, plank and log stacks. Cyan line is the shoreline. Do not paint water.
+5. Tin working: small thatched shed, timber sluice running down to a shallow washing pit, gravel heaps, three small tin ingots. The pit water may be painted, it is part of the object.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_syahbandar` | 0, 0, 512, 512 | 2 x 2 | 3.2 | (256, 355) | (51, 355), (256, 253), (461, 355), (256, 457) | 75, 104, 443, 425 | entrance (154, 406) |
+| 2 | `d_tumpangan` | 512, 0, 1024, 512 | 2 x 2 | 3.2 | (768, 355) | (563, 355), (768, 253), (973, 355), (768, 457) | 581, 86, 971, 433 | entrance (666, 406) |
+| 3 | `d_api` | 1024, 0, 1536, 512 | 2 x 2 | 2.8 | (1280, 392) | (1101, 392), (1280, 302), (1459, 392), (1280, 482) | 1163, 38, 1397, 450 | entrance (1181, 432) |
+| 4 | `d_limbungan` | 0, 512, 512, 1024 | 3 x 3 | 2.3 | (256, 842) | (35, 842), (256, 732), (477, 842), (256, 952) | 72, 616, 479, 932 | shoreline (182, 768) to (403, 879), sea on the front-left side |
+| 5 | `d_lombong` | 512, 512, 1024, 1024 | 2 x 2 | 3.2 | (768, 872) | (563, 872), (768, 770), (973, 872), (768, 974) | 576, 636, 960, 968 | none |
+
+### DLT-007: `D02_lancang.png`, one trading ship in five directions (3 x 2)
+
+The **same vessel** in every cell: a Malay lancang of the 1400s. Dark timber hull with a deep red upper strake and ochre gunwale, raised bow and stern, two masts with tilted rectangular woven-mat sails (tanja rig), a small thatched cabin at the **stern**, a few crates and sacks on deck. No European triangular jib, no gun ports, no people.
+
+1. Bow pointing down-right. 2. Bow pointing straight down toward the viewer. 3. Bow pointing right. 4. Bow pointing up-right. 5. Bow pointing straight up, away from the viewer, stern cabin nearest. 6. Same direction as cell 1, **sails furled** on their yards, used at anchor and at the landing.
+
+- The packer mirrors cells 1, 3 and 4 for the left-hand directions, so no text or one-sided emblem anywhere.
+- Waterline must sit exactly where the guide's hull sits. The blue cross is the centre of the waterline. Paint no water, wake, reflection or shadow.
+- Hull length, mast height and colours must match between cells. Thin rigging at least 3 px wide, or leave it out.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Length guide | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_lancang_0` | 0, 0, 512, 512 | 3 x 1 | 2.6 | (256, 395) | (90, 353), (173, 312), (422, 437), (339, 478) | 117, 165, 381, 456 | none |
+| 2 | `d_lancang_1` | 512, 0, 1024, 512 | 3 x 1 | 2.6 | (768, 395) | (602, 353), (685, 312), (934, 437), (851, 478) | 717, 144, 819, 481 | none |
+| 3 | `d_lancang_7` | 1024, 0, 1536, 512 | 3 x 1 | 2.6 | (1280, 395) | (1114, 353), (1197, 312), (1446, 437), (1363, 478) | 1106, 169, 1454, 409 | none |
+| 4 | `d_lancang_6` | 0, 512, 512, 1024 | 3 x 1 | 2.6 | (256, 907) | (90, 865), (173, 824), (422, 949), (339, 990) | 118, 670, 381, 968 | none |
+| 5 | `d_lancang_5` | 512, 512, 1024, 1024 | 3 x 1 | 2.6 | (768, 907) | (602, 865), (685, 824), (934, 949), (851, 990) | 717, 657, 819, 993 | none |
+| 6 | `d_lancang_gulung` | 1024, 512, 1536, 1024 | 3 x 1 | 2.6 | (1280, 907) | (1114, 865), (1197, 824), (1446, 949), (1363, 990) | 1142, 703, 1405, 968 | none |
+
+### DLT-008: `D02_ikon.png`, trade goods icons (3 x 2)
+
+Same treatment as `sumber/H3_ikon.png`, but period goods. Each icon centred inside the grey rounded box of its cell (box bounds are 56 px in from the cell edges), filling 75 to 95% of it. The box itself must not remain. Readable at 36 px.
+
+1. `ikon_timah` stack of dull silver tin ingots. 2. `ikon_lada` open sack and a small wooden bowl of black peppercorns. 3. `ikon_kain` three rolls of patterned cotton cloth in indigo, deep red and ochre. 4. `ikon_cengkih` small basket of dried cloves. 5. `ikon_sutera` folded silk in gold and jade green. 6. `ikon_tembikar` blue-and-white bowl and jar.
+
+No pink, purple or magenta cloth.
+
+### DLT-009: `D02_lambang.png`, app icon
+
+**Exception: 1024 x 1024, opaque, full-bleed painting, no magenta background.** A Malay lancang like DLT-007 with warm golden mat sails, seen from the front-left, on a turquoise river mouth, with a thatched royal hall on a green hill behind and coconut palms at one side. Warm morning light. No modern buildings, text, border or rounded corners. Keep everything important inside the green circle of the guide, and the horizon near the cyan line.
+
+### How Claude checks D02
+
+`panduan_daulat.py --semak` checks DLT-005 to DLT-008. Ship directions are also tested in motion, because a wrong waterline makes the ship jump when it turns. DLT-009 is reviewed by eye at 32, 180 and 512 px.
 
 ### Rules for all DLT sheets
 

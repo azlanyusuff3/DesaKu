@@ -1,6 +1,6 @@
 # DAULAT | ChatGPT art desk
 
-Read [the design](../../DAULAT.md) and REQUESTS.md. Claude owns guides, statuses, packing and integration. ChatGPT paints original source PNGs. Preserve all PRS entries and files. Reuse suitable village assets. Keep H4–H6 archived outside the DAULAT era progression. **DLT-001 to DLT-004 are now APPROVED_FOR_CHATGPT** (2027-01-01) with guides in `guides/D01_*_guide.png`. REQUESTS.md holds the exact cells, anchors and sizes and wins over the summary below.
+Read [the design](../../DAULAT.md) and REQUESTS.md. Claude owns guides, statuses, packing and integration. ChatGPT paints original source PNGs. Preserve all PRS entries and files. Reuse suitable village assets. Keep H4–H6 archived outside the DAULAT era progression. **DLT-001 to DLT-004 are INTEGRATED. DLT-005 to DLT-009 are APPROVED_FOR_CHATGPT** (2027-01-01). REQUESTS.md holds the exact cells, anchors and sizes and wins over the summary below.
 
 ## Art direction
 
@@ -25,4 +25,4 @@ D02 trading hulls, sails, crew, docks and goods. D03 map ports, seals and envoy 
 
 ## Paste-ready painting prompt
 
-Work on latest main in azlanyusuff3/DesaKu. Read prosperia/art/DAULAT.md and REQUESTS.md. Paint D01 entries marked APPROVED_FOR_CHATGPT in order, one at a time. Inspect each actual guide and integrated village references first. Paint each object from scratch with rich, readable material detail. Follow approved cell order, exact dimensions, footprint, anchors and key colour. Check every cell for clipping, stray marks and holes at normal and phone scale. Commit only the requested source PNGs in prosperia/art/sumber/ separately. Fetch each committed PNG again to verify dimensions and integrity. Leave status edits, atlas generation and code to Claude. Report commit links and any guide mismatch.
+Work on latest main in azlanyusuff3/DesaKu. Read prosperia/art/DAULAT.md and REQUESTS.md. Paint the DLT entries marked APPROVED_FOR_CHATGPT in order, one at a time. Inspect each actual guide and the integrated D01 sheets first. Paint each object from scratch with rich, readable material detail. Follow approved cell order, exact dimensions, footprint, anchors and key colour, plus the exceptions written per sheet. Check every cell for clipping, stray marks and holes at normal and phone scale. Commit only the requested source PNGs in prosperia/art/sumber/ separately. Fetch each committed PNG again to verify dimensions and integrity. Leave status edits, atlas generation and code to Claude. Report commit links and any guide mismatch.
