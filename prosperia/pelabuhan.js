@@ -22,7 +22,7 @@ const SAUH = [[22, 49.5], [27, 51], [32, 50], [24, 54], [37, 52], [30, 55]];
 const had = (a, b, v) => Math.max(a, Math.min(b, v)), bul = Math.round;
 G.PELABUHAN = api => {
   // pengaruh dari alam.js (Fasa 3). Neutral kalau tiada
-  const luar = { berat: () => 1, harga: () => 0, sekat: () => false, bahaya: () => 0, tarikan: () => 0 };
+  const luar = { berat: () => 1, harga: () => 0, sekat: () => false, bahaya: () => 0, tarikan: () => 0, sibuk: () => 0, tahan: () => false };
   const S = () => api.S(), D = api.D, B = D.BANGUNAN, q = () => S().plb, barang = g => D.BARANG[g], beri = api.beri;
   const rawak = () => { const s = q(); s.sd = Math.imul(s.sd ^ (s.sd >>> 15), 2246822519) + 0x6d2b79f5 | 0; return ((s.sd ^ (s.sd >>> 13)) >>> 0) / 4294967296; };
   const asal = () => ({ v: 1, sd: 4177, kp: [], t: 12, stok: Object.fromEntries(Object.entries(PORT).map(([p, d]) => [p, Object.fromEntries([...Object.entries(d.jual), ...Object.entries(d.beli)].map(([g, o]) => [g, o.asas]))])), dasar: { dutiM: 6, dutiK: 6, yuran: 20, larang: 0 }, sah: 0, kontrak: null, rep: 0, lawat: 0, rajuk: 0, hasil: 0, lewat: 0, lancang: 0, bina: 0, kej: null, kt: 150, ki: 0, rugi: 0 });
@@ -37,7 +37,7 @@ G.PELABUHAN = api => {
   function harga(p, g, tambah = 0) { const o = info(p, g); if (!o) return 0; const s = Math.max(1, (q().stok[p][g] ?? o.asas) + tambah), k = q().kontrak, h = barang(g).harga * o.h * had(.55, 1.9, Math.sqrt(o.asas / s)), mesra = (k && k.p == p ? .1 : 0) + luar.harga(p); return Math.max(1, bul(o.arah == 'jual' ? h * (1 - mesra) + PORT[p].jarak : h * (1 + mesra) - PORT[p].jarak)); }
   function pasaran(dt) { const s = q(); for (const p in s.stok) for (const g in s.stok[p]) { const o = info(p, g); if (!o) continue; const sasar = o.asas * gandaK(p, g, o.arah); s.stok[p][g] += (sasar - s.stok[p][g]) * Math.min(1, dt / (s.kej && s.kej.t > C.lamaK - 40 ? 40 : C.pusing / 3)); } }
   // ---------- daya tarikan dan risiko
-  const iring = () => q().lancang - (q().lyr || []).length;   // lancang yang belayar tak mengiringi
+  const iring = () => Math.max(0, q().lancang - (q().lyr || []).length - luar.sibuk());   // lancang yang belayar tak mengiringi
   function bahaya(d = {}) { const s = q(); const J = S().b.filter(b => b.k == 'jeti'), kawal = S().b.filter(b => b.k == 'kawal' && b.w > 0 && J.some(j => Math.hypot(b.x - j.x, b.y - j.y) < 17)).length; const ombak = 46 + 12 * Math.sin(S().t / 210 + 1); return bul(had(0, 100, ombak - Math.min(2, kawal) * 9 - (bil('api') ? 8 : 0) - iring() * 9 + luar.bahaya())); }
   function tarikan(d) { const s = q(), P = { ...s.dasar, ...d }, K = d && 'kontrak' in d ? d.kontrak : s.kontrak; const L = [['Muara yang dalam', 74], ['Nama baik', bul(s.rep)], ['Rumah tumpangan', Math.min(2, bil('tumpangan')) * 6], ['Menara api', bil('api') ? 7 : 0], ['Syahbandar Kanan dan istana', luar.tarikan()], ['Duti masuk', -bul(P.dutiM * .9)], ['Duti keluar', -bul(P.dutiK * .8)], ['Yuran labuh', -bul(P.yuran * .2)], ['Larangan jual beras', P.larang ? -4 : 0], ['Janji khas', K ? -3 : 0], ['Bahaya selat', -bul(bahaya() * .3)], ['Giliran lambat', -bul(Math.min(16, s.lewat / 5))]].filter(e => e[1]); return { L, n: had(5, 100, L.reduce((a, e) => a + e[1], 0)) }; }
   const syer = n => bul(n / (n + 48) * 100), sela = n => had(38, 420, 72 * 52 / n);
@@ -66,7 +66,8 @@ G.PELABUHAN = api => {
   function tutup(k) { const s = q(); if (k.f != 'pergi') { k.f = 'pergi'; k.u = 0; k.dari = k.jt ? 'jeti' : 'sauh'; const j = api.dgn(k.jt); k.px = j ? [j.x + 1.6, j.y + 4.7] : k.jt ? k.px || SAUH[0] : SAUH[Math.max(0, k.slot)]; k.slot = -1; if (k.w) { s.lawat++; s.lewat += (k.tg - s.lewat) * .3; s.hasil += k.r.yuran; const r = { t: S().t, p: PORT[k.p].nama, nama: k.nama, ...k.r }; api.rekod(r); } } }
   function langkahKapal(k, dt) { const s = q();
     if (k.f == 'datang') { if ((k.u += dt / 20) >= 1) { k.u = 1; k.f = 'tunggu'; } }
-    else if (k.f == 'tunggu') { k.tg += dt; const J = jeti().find(j => !s.kp.some(o => o.jt == j.id && (o.f == 'rapat' || o.f == 'labuh'))), dulu = s.kp.find(o => o.f == 'tunggu'); if (J && dulu == k && buka()) { k.f = 'rapat'; k.u = 0; k.jt = J.id; k.px = [J.x + 1.6, J.y + 4.7]; k.ps = k.slot; k.slot = -1; } else if (k.tg > C.sabar) { s.rep = had(-20, 20, s.rep - 3); s.rajuk++; s.lewat += (C.sabar - s.lewat) * .3; beri('rajuk', { nama: k.nama, p: PORT[k.p].nama }); tutup(k); } }
+    else if (k.f == 'tunggu' && luar.tahan(k)) return;   // dikepung lanun
+    else if (k.f == 'tunggu') { k.tg += dt; const J = jeti().find(j => !s.kp.some(o => o.jt == j.id && (o.f == 'rapat' || o.f == 'labuh'))), dulu = s.kp.find(o => o.f == 'tunggu' && !luar.tahan(o)); if (J && dulu == k && buka()) { k.f = 'rapat'; k.u = 0; k.jt = J.id; k.px = [J.x + 1.6, J.y + 4.7]; k.ps = k.slot; k.slot = -1; } else if (k.tg > C.sabar) { s.rep = had(-20, 20, s.rep - 3); s.rajuk++; s.lewat += (C.sabar - s.lewat) * .3; beri('rajuk', { nama: k.nama, p: PORT[k.p].nama }); tutup(k); } }
     else if (k.f == 'rapat') { if ((k.u += dt / 11) >= 1) { k.u = 1; k.f = 'labuh'; k.w = 'punggah'; k.r.yuran = s.dasar.yuran; k.r.untung += k.r.yuran; S().wang += k.r.yuran; S().tiba++; beri('tiba', { ke: S().tiba, nama: k.nama, p: PORT[k.p].nama }); } }
     else if (k.f == 'labuh') labuh(k, dt);
     else if ((k.u += dt / 20) >= 1) { for (const o of [k.m, k.b]) for (const g in o) if (s.stok[k.p][g] !== undefined) s.stok[k.p][g] += o[g]; k.mati = 1; } }

@@ -18,6 +18,9 @@ HELAI = {
  'D02_lancang': dict(id='DLT-007', k=3, b=2, sel=[S('d_lancang_0', 3, 1, 2.6, 395), S('d_lancang_1', 3, 1, 2.6, 395), S('d_lancang_7', 3, 1, 2.6, 395), S('d_lancang_6', 3, 1, 2.6, 395), S('d_lancang_5', 3, 1, 2.6, 395), S('d_lancang_gulung', 3, 1, 2.6, 395)]),
  'D02_ikon': dict(id='DLT-008', k=3, b=2, ikon=1, sel=[dict(sprite='ikon_' + n) for n in 'timah lada kain cengkih sutera tembikar'.split()]),
  'D03_utusan': dict(id='DLT-012', k=4, b=2, ikon=1, sel=[dict(sprite='utus_' + n) for n in 'pasai kedah pahang palembang jawa siam cina gujarat'.split()]),
+ 'D05_penjajap': dict(id='DLT-017', k=3, b=2, sel=[S('d_penjajap_' + a, 4, 1, 2.5, 395) for a in '0 1 7 6 5 gulung'.split()]),
+ 'D05_ketua': dict(id='DLT-018', k=4, b=2, ikon=1, sel=[dict(sprite=n) for n in 'kp_karang kp_bakau kp_teluk pj_keris pj_lembing pj_panah pj_lela pj_gajah'.split()]),
+ 'D05_kesan': dict(id='DLT-019', k=4, b=2, ikon=1, sel=[dict(sprite='ks_' + n) for n in 'percik percik_besar asap_kecil asap_besar api_kecil api_besar serpihan panah'.split()]),
  'D04_pembesar': dict(id='DLT-014', k=4, b=2, ikon=1, sel=[dict(sprite=f'pb_{i}') for i in range(8)]),
  'D04_keluarga': dict(id='DLT-015', k=4, b=2, ikon=1, sel=[dict(sprite='kl_' + n) for n in 'raja raja_tua raja_puteri ratu putera puteri putera_kecil puteri_kecil'.split()]),
  'D04_lanun': dict(id='DLT-016', k=3, b=2, sel=[S('d_lanun_' + a, 3, 1, 2.8, 395) for a in '0 1 7 6 5 gulung'.split()]),
@@ -72,7 +75,7 @@ for n in nak:
         from scipy import ndimage as nd
         m = np.asarray(isi.getchannel('A')) > 0; l, j = nd.label(m, np.ones((3, 3))); s = np.bincount(l.ravel()); s[0] = 0; m = (s > 30)[l]; r = np.asarray(isi).copy(); r[..., 3] = m * 255; isi = Image.fromarray(r)
         K0 = kotak(m); assert K0[0] > 20 and K0[1] > 20 and K0[2] < w - 20 and K0[3] < h - 20, (nm, K0, w, h)
-        kpl = nm.startswith(('d_lancang', 'd_jong', 'd_lanun'))
+        kpl = nm.startswith(('d_lancang', 'd_jong', 'd_lanun', 'd_penjajap'))
         if not kpl: e.polygon(bl, outline=(255, 255, 255, 255), width=3)
         cell.alpha_composite(isi); e = ImageDraw.Draw(cell); kpl or e.line([bl[0], bl[3], bl[2]], fill=(255, 255, 255, 255), width=2)
         info = dict(sprite=nm, sel=[X, Y, w, h], kotak=K0, pusat=[cx, cy], tapak=[a, d2], petak=max(a, d2), px_seunit=u, berlian=[[round(v, 1) for v in t] for t in bl])

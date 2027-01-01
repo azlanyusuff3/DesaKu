@@ -1,6 +1,6 @@
 # DAULAT | ChatGPT art desk
 
-Read [the design](../../DAULAT.md) and REQUESTS.md. Claude owns guides, statuses, packing and integration. ChatGPT paints original source PNGs. Preserve all PRS entries and files. Reuse suitable village assets. Keep H4–H6 archived outside the DAULAT era progression. **DLT-001 to DLT-013 are INTEGRATED. DLT-014 to DLT-016 are APPROVED_FOR_CHATGPT** (2027-01-01). REQUESTS.md holds the exact cells, anchors and sizes and wins over the summary below.
+Read [the design](../../DAULAT.md) and REQUESTS.md. Claude owns guides, statuses, packing and integration. ChatGPT paints original source PNGs. Preserve all PRS entries and files. Reuse suitable village assets. Keep H4–H6 archived outside the DAULAT era progression. **DLT-001 to DLT-016 are INTEGRATED. DLT-017 to DLT-019 are APPROVED_FOR_CHATGPT** (2027-01-02). REQUESTS.md holds the exact cells, anchors and sizes and wins over the summary below.
 
 ## Art direction
 

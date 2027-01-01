@@ -15,15 +15,52 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D05: war at sea and the first warriors (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-017 | `D05_penjajap.png` | `guides/D05_penjajap_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-018 | `D05_ketua.png` | `guides/D05_ketua_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-019 | `D05_kesan.png` | `guides/D05_kesan_guide.png` | APPROVED_FOR_CHATGPT |
+
+Draw in this order. All sheets: exactly 1536 x 1024, opaque, flat #FF00FF background, no text, no flags, nothing crossing a cell edge, no flat single-colour patches.
+
+### DLT-017: `D05_penjajap.png`, Melaka's warship (3 x 2)
+
+Same rules, cell order and mirroring as DLT-007, DLT-013 and DLT-016. Hull, both masts, both sails, stern cabin and waterline within 4 px of the guide in every cell. No water, wake, splash, shadow, people or oars.
+
+It must read as the navy beside the lancang (red strake) and the raiders (dark hull, one sail): long clean mid-brown hull with a **dark green strake** and a thin brass-coloured gunwale, two tilted rectangular mat sails in pale cream with a dark green edge band, a low stern cabin with a plank roof, short upright timber shields along both sides, and two small bronze lela swivel guns at the bow. No gun ports, carriages, square European rigging or figurehead. Cell 6 has both sails furled.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Length guide | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_penjajap_0` | 0, 0, 512, 512 | 4 x 1 | 2.5 | (256, 395) | (56, 335), (136, 295), (456, 455), (376, 495) | 115, 193, 392, 462 | none |
+| 2 | `d_penjajap_1` | 512, 0, 1024, 512 | 4 x 1 | 2.5 | (768, 395) | (568, 335), (648, 295), (968, 455), (888, 495) | 723, 176, 813, 489 | none |
+| 3 | `d_penjajap_7` | 1024, 0, 1536, 512 | 4 x 1 | 2.5 | (1280, 395) | (1080, 335), (1160, 295), (1480, 455), (1400, 495) | 1090, 197, 1470, 407 | none |
+| 4 | `d_penjajap_6` | 0, 512, 512, 1024 | 4 x 1 | 2.5 | (256, 907) | (56, 847), (136, 807), (456, 967), (376, 1007) | 115, 686, 392, 974 | none |
+| 5 | `d_penjajap_5` | 512, 512, 1024, 1024 | 4 x 1 | 2.5 | (768, 907) | (568, 847), (648, 807), (968, 967), (888, 1007) | 723, 665, 813, 1001 | none |
+| 6 | `d_penjajap_gulung` | 1024, 512, 1536, 1024 | 4 x 1 | 2.5 | (1280, 907) | (1080, 847), (1160, 807), (1480, 967), (1400, 1007) | 1139, 724, 1416, 974 | none |
+
+### DLT-018: `D05_ketua.png`, three raider captains and five warriors (4 x 2, cells 384 x 512)
+
+Portrait rules, painter, light and framing are exactly those of DLT-014. Fictional people only. At least 12 px of magenta above every headdress. Everyone covered and modest. No blood, wounds, skulls, eye patches, hooks or European pirate clichés. No royal yellow. Must read at 44 px wide.
+
+1. `kp_karang`, Nakhoda Karang: man about 45, broad, heavy black beard, rust-red headcloth, sleeveless dark jacket over a grey shirt, confident. 2. `kp_bakau`, Awang Bakau: man about 35, lean, sly half smile, thin moustache, mud-green headcloth, brown shoulder cloth. 3. `kp_teluk`, Cik Dayang Teluk: woman about 40, calm sharp gaze, hair tied back under an indigo headcloth, dark indigo jacket, silver earrings. 4. `pj_keris`: hulubalang about 30, dark red headcloth, quilted brown vest, sheathed keris at the waist. 5. `pj_lembing`: spearman about 26, plain brown headcloth, upright spear beside the shoulder, blade fully inside the cell. 6. `pj_panah`: archer about 24, green headcloth, bow on the back, quiver. 7. `pj_lela`: gunner about 38, soot-marked face, grey headcloth, leather apron, small powder horn. 8. `pj_gajah`: elephant handler about 42, cream headcloth, ochre shirt, short wooden goad resting on the shoulder. People only, no animal.
+
+### DLT-019: `D05_kesan.png`, battle effects (4 x 2, cells 384 x 512)
+
+Small painted effects drawn over the map at 30 to 90 px wide. **Opaque painted shapes with crisp edges**, the same hand-painted style as the buildings. No soft transparency, glow or blur into the magenta, because semi-transparent pixels turn pink. No magenta, pink or purple tones. Centre each effect in the grey box, base at the lower edge, filling 60 to 90% of the box.
+
+1. `ks_percik`: small water splash, white and turquoise droplets. 2. `ks_percik_besar`: tall splash from a cannon shot. 3. `ks_asap_kecil`: small rounded puff of warm grey smoke. 4. `ks_asap_besar`: larger billow, three or four lobes. 5. `ks_api_kecil`: small flame, orange and yellow. 6. `ks_api_besar`: wide fire for a burning roof or deck, a little dark smoke at the tips. 7. `ks_serpihan`: burst of broken timber splinters and planks. 8. `ks_panah`: three arrows flying together to the lower right, parallel, about 30 degrees below horizontal.
+
 ## DAULAT batch D04: palace and strait (approved 2027-01-01)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-014 | `D04_pembesar.png` | `guides/D04_pembesar_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-015 | `D04_keluarga.png` | `guides/D04_keluarga_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-016 | `D04_lanun.png` | `guides/D04_lanun_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-014 | `D04_pembesar.png` | `guides/D04_pembesar_guide.png` | INTEGRATED (2027-01-02, version 1.4.0) |
+| DLT-015 | `D04_keluarga.png` | `guides/D04_keluarga_guide.png` | INTEGRATED (2027-01-02, version 1.4.0) |
+| DLT-016 | `D04_lanun.png` | `guides/D04_lanun_guide.png` | INTEGRATED (2027-01-02, version 1.4.0) |
 
-Draw in this order. DLT-010 to DLT-013 are in the game and need no repaint. Three notes for next time:
+DLT-014 to DLT-016 passed every check and are in the game. No revision needed. DLT-010 to DLT-013 need no repaint either. Three notes for next time:
 
 - Charts: flat single-colour strips were left where the guide lanes crossed the coast (for example `D03_carta_selat.png` around (510-620, 262-352), (678-722, 347-395) and (743-795, 625-665); `D03_carta_lautan.png` around (878-893, 397-440) and (987-1012, 825-847)). The packer now repaints them as sea with an inked edge. Never leave flat fills over painted texture.
 - `D03_utusan.png` cell 6: the top of the hat is cut flat. Keep every headdress complete, with at least 12 px of magenta above it.

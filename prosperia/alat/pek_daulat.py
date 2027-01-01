@@ -21,15 +21,15 @@ for f in sorted(glob.glob(D + '/../art/guides/D0[0-9]_*.json')):
     for c in g['sel']:
         n = c['sprite']; x, y, w, h = c['sel']; q = im.crop((x, y, x + w, y + h)); bb = q.getchannel('A').point(lambda v: 255 * (v > 90)).getbbox()
         if not bb: print('KOSONG', n); continue
-        if g['ikon']: q = q.crop(bb); z = min(210 / q.width, 260 / q.height) if n[:3] in ('utu', 'pb_', 'kl_') else min(230 / q.width, 200 / q.height); F[n] = (tajam(prakali(q, round(q.width * z), round(q.height * z)), 30), 0, 0); siap.append(n); continue
+        if g['ikon']: q = q.crop(bb); z = min(210 / q.width, 260 / q.height) if n[:3] in ('utu', 'pb_', 'kl_', 'kp_', 'pj_') else min(230 / q.width, 200 / q.height); F[n] = (tajam(prakali(q, round(q.width * z), round(q.height * z)), 30), 0, 0); siap.append(n); continue
         r = K / c['px_seunit']; q = q.crop(bb); e = c['kotak']
-        if g['id'] == 'DLT-004' or n.startswith(('d_lancang', 'd_jong', 'd_lanun')): z = r; ax, ay = (c['pusat'][0] - bb[0]) * r, (c['pusat'][1] - bb[1]) * r   # dinding: kedudukan asal dikekalkan supaya bersambung
+        if g['id'] == 'DLT-004' or n.startswith(('d_lancang', 'd_jong', 'd_lanun', 'd_penjajap')): z = r; ax, ay = (c['pusat'][0] - bb[0]) * r, (c['pusat'][1] - bb[1]) * r   # dinding: kedudukan asal dikekalkan supaya bersambung
         else: z = (e[2] - e[0]) / q.width * r; ax = q.width * z / 2 - ((e[0] + e[2]) / 2 - c['pusat'][0]) * r; ay = q.height * z - (e[3] - c['pusat'][1]) * r
         q = tajam(prakali(q, round(q.width * z), round(q.height * z)), 30); hw = c['petak'] * 32 * K * .84
-        F[n] = potong(q, ax, ay) if n in ('d_pengkalan', 'd_limbungan') or n.startswith(('d_lancang', 'd_jong', 'd_lanun')) or g['id'] == 'DLT-004' else potong(bayang(q, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60); siap.append(n)
+        F[n] = potong(q, ax, ay) if n in ('d_pengkalan', 'd_limbungan') or n.startswith(('d_lancang', 'd_jong', 'd_lanun', 'd_penjajap')) or g['id'] == 'DLT-004' else potong(bayang(q, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60); siap.append(n)
 # kapal: lima arah dilukis, tiga lagi dicerminkan (paksi x dan y bertukar, jadi arah i jadi 2 - i)
 from PIL import ImageOps
-for kp in ('lancang', 'jong', 'lanun'):
+for kp in ('lancang', 'jong', 'lanun', 'penjajap'):
     if f'd_{kp}_0' not in siap: continue
     for a, b in ((0, 2), (7, 3), (6, 4)): im, ox, oy = F[f'd_{kp}_{a}']; F[f'd_{kp}_{b}'] = (ImageOps.mirror(im), -(ox + im.width), oy); siap.append(f'd_{kp}_{b}')
 # pagar: belah dua tepat di tengah petak supaya selekoh dan simpang boleh dibina dari separuh kiri + separuh kanan
