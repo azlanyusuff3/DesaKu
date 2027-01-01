@@ -22,7 +22,7 @@ const SAUH = [[22, 49.5], [27, 51], [32, 50], [24, 54], [37, 52], [30, 55]];
 const had = (a, b, v) => Math.max(a, Math.min(b, v)), bul = Math.round;
 G.PELABUHAN = api => {
   // pengaruh dari alam.js (Fasa 3). Neutral kalau tiada
-  const luar = { berat: () => 1, harga: () => 0, sekat: () => false, bahaya: () => 0 };
+  const luar = { berat: () => 1, harga: () => 0, sekat: () => false, bahaya: () => 0, tarikan: () => 0 };
   const S = () => api.S(), D = api.D, B = D.BANGUNAN, q = () => S().plb, barang = g => D.BARANG[g], beri = api.beri;
   const rawak = () => { const s = q(); s.sd = Math.imul(s.sd ^ (s.sd >>> 15), 2246822519) + 0x6d2b79f5 | 0; return ((s.sd ^ (s.sd >>> 13)) >>> 0) / 4294967296; };
   const asal = () => ({ v: 1, sd: 4177, kp: [], t: 12, stok: Object.fromEntries(Object.entries(PORT).map(([p, d]) => [p, Object.fromEntries([...Object.entries(d.jual), ...Object.entries(d.beli)].map(([g, o]) => [g, o.asas]))])), dasar: { dutiM: 6, dutiK: 6, yuran: 20, larang: 0 }, sah: 0, kontrak: null, rep: 0, lawat: 0, rajuk: 0, hasil: 0, lewat: 0, lancang: 0, bina: 0, kej: null, kt: 150, ki: 0, rugi: 0 });
@@ -39,7 +39,7 @@ G.PELABUHAN = api => {
   // ---------- daya tarikan dan risiko
   const iring = () => q().lancang - (q().lyr || []).length;   // lancang yang belayar tak mengiringi
   function bahaya(d = {}) { const s = q(); const J = S().b.filter(b => b.k == 'jeti'), kawal = S().b.filter(b => b.k == 'kawal' && b.w > 0 && J.some(j => Math.hypot(b.x - j.x, b.y - j.y) < 17)).length; const ombak = 46 + 12 * Math.sin(S().t / 210 + 1); return bul(had(0, 100, ombak - Math.min(2, kawal) * 9 - (bil('api') ? 8 : 0) - iring() * 9 + luar.bahaya())); }
-  function tarikan(d) { const s = q(), P = { ...s.dasar, ...d }, K = d && 'kontrak' in d ? d.kontrak : s.kontrak; const L = [['Muara yang dalam', 74], ['Nama baik', bul(s.rep)], ['Rumah tumpangan', Math.min(2, bil('tumpangan')) * 6], ['Menara api', bil('api') ? 7 : 0], ['Duti masuk', -bul(P.dutiM * .9)], ['Duti keluar', -bul(P.dutiK * .8)], ['Yuran labuh', -bul(P.yuran * .2)], ['Larangan jual beras', P.larang ? -4 : 0], ['Janji khas', K ? -3 : 0], ['Bahaya selat', -bul(bahaya() * .3)], ['Giliran lambat', -bul(Math.min(16, s.lewat / 5))]].filter(e => e[1]); return { L, n: had(5, 100, L.reduce((a, e) => a + e[1], 0)) }; }
+  function tarikan(d) { const s = q(), P = { ...s.dasar, ...d }, K = d && 'kontrak' in d ? d.kontrak : s.kontrak; const L = [['Muara yang dalam', 74], ['Nama baik', bul(s.rep)], ['Rumah tumpangan', Math.min(2, bil('tumpangan')) * 6], ['Menara api', bil('api') ? 7 : 0], ['Syahbandar Kanan dan istana', luar.tarikan()], ['Duti masuk', -bul(P.dutiM * .9)], ['Duti keluar', -bul(P.dutiK * .8)], ['Yuran labuh', -bul(P.yuran * .2)], ['Larangan jual beras', P.larang ? -4 : 0], ['Janji khas', K ? -3 : 0], ['Bahaya selat', -bul(bahaya() * .3)], ['Giliran lambat', -bul(Math.min(16, s.lewat / 5))]].filter(e => e[1]); return { L, n: had(5, 100, L.reduce((a, e) => a + e[1], 0)) }; }
   const syer = n => bul(n / (n + 48) * 100), sela = n => had(38, 420, 72 * 52 / n);
   const swasta = P => { const ramai = api.pop() * 10 + Math.min(2, bil('tumpangan')) * 180; return { masuk: ramai * had(0, 1, 1 - P.dutiM / 42), keluar: ramai * .8 * had(0, 1, 1 - P.dutiK / 42) * (P.larang ? .75 : 1) }; };
   // anggaran sebelum tandatangan: hasil setahun permainan dan apa yang mungkin kurang

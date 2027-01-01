@@ -15,14 +15,59 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D04: palace and strait (approved 2027-01-01)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-014 | `D04_pembesar.png` | `guides/D04_pembesar_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-015 | `D04_keluarga.png` | `guides/D04_keluarga_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-016 | `D04_lanun.png` | `guides/D04_lanun_guide.png` | APPROVED_FOR_CHATGPT |
+
+Draw in this order. DLT-010 to DLT-013 are in the game and need no repaint. Three notes for next time:
+
+- Charts: flat single-colour strips were left where the guide lanes crossed the coast (for example `D03_carta_selat.png` around (510-620, 262-352), (678-722, 347-395) and (743-795, 625-665); `D03_carta_lautan.png` around (878-893, 397-440) and (987-1012, 825-847)). The packer now repaints them as sea with an inked edge. Never leave flat fills over painted texture.
+- `D03_utusan.png` cell 6: the top of the hat is cut flat. Keep every headdress complete, with at least 12 px of magenta above it.
+- The jong matched its guide within 1 px in every cell. Keep that standard for DLT-016.
+
+### Portrait rules for DLT-014 and DLT-015 (4 x 2, cells 384 x 512)
+
+Exactly 1536 x 1024, opaque, flat #FF00FF background. Same painter, light (upper left), scale and framing as `D03_utusan.png`: half-length, facing slightly right, calm, clean cut at the waist. Each figure fills 80 to 95% of the grey box height and stays inside its cell. Faces must still read at 44 px wide, so keep headdress, hair and clothing shapes clearly different from one another. Everyone is **fictional**: do not copy a known portrait, actor or historical likeness. Clothing plausible for a Malay port court around 1400, covered and modest. No text, flags, modern badges, songkok, neckties, buttons in a western style, magenta, pink or purple cloth, and no weapon in hand. A plain sheathed keris at the waist is fine for adults in DLT-014.
+
+### DLT-014: `D04_pembesar.png`, eight court officers
+
+Any face may hold any office, so do not paint symbols of one particular post.
+
+1. `pb_0`: about 50, grey moustache, deep red folded headcloth, black jacket with thin gold edge. 2. `pb_1`: about 35, strong jaw, clean-shaven, indigo headcloth, plain blue jacket. 3. `pb_2`: about 45, full short beard, white wrapped headcloth, cream robe. 4. `pb_3`: about 28, slim, dark green headcloth, green checked shoulder cloth. 5. `pb_4`: about 55, heavy build, brown headcloth, ochre jacket, gold ring. 6. `pb_5`: about 40, weathered sun-dark face, short headcloth in rust orange, sleeveless dark brown jacket over a cream shirt. 7. `pb_6`: about 32, narrow face, thin moustache, black headcloth with gold thread, teal jacket. 8. `pb_7`: about 60, white beard, pale grey headcloth, dark blue robe.
+
+### DLT-015: `D04_keluarga.png`, the royal family
+
+Royal yellow and gold appear only on this sheet, so the family is recognised at once.
+
+1. `kl_raja`: ruler about 30, tall folded yellow headcloth with a small gold ornament, yellow and gold jacket. 2. `kl_raja_tua`: a ruler about 55, grey beard, same style of headcloth, deeper gold and dark red robe. 3. `kl_raja_puteri`: reigning queen about 32, hair up with a gold diadem, yellow and gold cloth over covered shoulders. 4. `kl_ratu`: royal consort about 28, hair in a bun with gold flowers, green and gold cloth, covered shoulders. 5. `kl_putera`: adult prince about 22, short yellow headcloth, dark blue jacket with gold edge. 6. `kl_puteri`: adult princess about 22, hair in a bun with one gold pin, cream and gold cloth, covered shoulders. 7. `kl_putera_kecil`: boy about 7, small yellow headcloth, simple fully covered cream shirt, friendly. 8. `kl_puteri_kecil`: girl about 7, hair tied in a small bun, simple fully covered green shirt, friendly.
+
+### DLT-016: `D04_lanun.png`, fast raiding perahu (3 x 2)
+
+Rules are the same as DLT-007 and DLT-013, including cell order: 1 bow down-right, 2 toward the viewer, 3 right, 4 up-right, 5 away, 6 as cell 1 with the sail furled. Cells 1, 3 and 4 are mirrored by the packer. No water, wake, splash, shadow, people, flags, skulls or text.
+
+A low, slim, quick boat that must be told apart from the lancang at a glance: narrow dark weathered hull, high pointed bow and stern, **one mast** with one tilted rectangular woven-mat sail in faded red-brown, no cabin, a small raised stern deck, one plain crate, and **four oars on each side**. No red strake and no gold gunwale (those belong to the lancang). No guns, no European rigging. Oars, mast, hull length and waterline must match the guide within 4 px in every cell. Magenta must show cleanly between the oars.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Length guide | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_lanun_0` | 0, 0, 512, 512 | 3 x 1 | 2.8 | (256, 395) | (77, 350), (166, 305), (435, 440), (346, 485) | 116, 211, 372, 452 | none |
+| 2 | `d_lanun_1` | 512, 0, 1024, 512 | 3 x 1 | 2.8 | (768, 395) | (589, 350), (678, 305), (947, 440), (858, 485) | 684, 201, 852, 475 | none |
+| 3 | `d_lanun_7` | 1024, 0, 1536, 512 | 3 x 1 | 2.8 | (1280, 395) | (1101, 350), (1190, 305), (1459, 440), (1370, 485) | 1119, 190, 1441, 437 | none |
+| 4 | `d_lanun_6` | 0, 512, 512, 1024 | 3 x 1 | 2.8 | (256, 907) | (77, 862), (166, 817), (435, 952), (346, 997) | 116, 666, 372, 977 | none |
+| 5 | `d_lanun_5` | 512, 512, 1024, 1024 | 3 x 1 | 2.8 | (768, 907) | (589, 862), (678, 817), (947, 952), (858, 997) | 684, 649, 852, 987 | none |
+| 6 | `d_lanun_gulung` | 1024, 512, 1536, 1024 | 3 x 1 | 2.8 | (1280, 907) | (1101, 862), (1190, 817), (1459, 952), (1370, 997) | 1140, 746, 1396, 964 | none |
+
 ## DAULAT batch D03: the wider world (approved 2027-01-01)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-010 | `D03_carta_selat.png` | `guides/D03_carta_selat_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-011 | `D03_carta_lautan.png` | `guides/D03_carta_lautan_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-012 | `D03_utusan.png` | `guides/D03_utusan_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-013 | `D03_jong.png` | `guides/D03_jong_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-010 | `D03_carta_selat.png` | `guides/D03_carta_selat_guide.png` | INTEGRATED (2027-01-01, version 1.3.0) |
+| DLT-011 | `D03_carta_lautan.png` | `guides/D03_carta_lautan_guide.png` | INTEGRATED (2027-01-01, version 1.3.0) |
+| DLT-012 | `D03_utusan.png` | `guides/D03_utusan_guide.png` | INTEGRATED (2027-01-01, version 1.3.0) |
+| DLT-013 | `D03_jong.png` | `guides/D03_jong_guide.png` | INTEGRATED (2027-01-01, version 1.3.0) |
 
 DLT-005 to DLT-009 passed with no revision. The lancang matched the guide within 1 px in every cell, please keep that standard for the jong.
 

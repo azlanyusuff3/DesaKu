@@ -21,15 +21,15 @@ for f in sorted(glob.glob(D + '/../art/guides/D0[0-9]_*.json')):
     for c in g['sel']:
         n = c['sprite']; x, y, w, h = c['sel']; q = im.crop((x, y, x + w, y + h)); bb = q.getchannel('A').point(lambda v: 255 * (v > 90)).getbbox()
         if not bb: print('KOSONG', n); continue
-        if g['ikon']: q = q.crop(bb); z = min(230 / q.width, 200 / q.height); F[n] = (tajam(prakali(q, round(q.width * z), round(q.height * z)), 30), 0, 0); siap.append(n); continue
+        if g['ikon']: q = q.crop(bb); z = min(210 / q.width, 260 / q.height) if n[:3] in ('utu', 'pb_', 'kl_') else min(230 / q.width, 200 / q.height); F[n] = (tajam(prakali(q, round(q.width * z), round(q.height * z)), 30), 0, 0); siap.append(n); continue
         r = K / c['px_seunit']; q = q.crop(bb); e = c['kotak']
-        if g['id'] == 'DLT-004' or n.startswith(('d_lancang', 'd_jong')): z = r; ax, ay = (c['pusat'][0] - bb[0]) * r, (c['pusat'][1] - bb[1]) * r   # dinding: kedudukan asal dikekalkan supaya bersambung
+        if g['id'] == 'DLT-004' or n.startswith(('d_lancang', 'd_jong', 'd_lanun')): z = r; ax, ay = (c['pusat'][0] - bb[0]) * r, (c['pusat'][1] - bb[1]) * r   # dinding: kedudukan asal dikekalkan supaya bersambung
         else: z = (e[2] - e[0]) / q.width * r; ax = q.width * z / 2 - ((e[0] + e[2]) / 2 - c['pusat'][0]) * r; ay = q.height * z - (e[3] - c['pusat'][1]) * r
         q = tajam(prakali(q, round(q.width * z), round(q.height * z)), 30); hw = c['petak'] * 32 * K * .84
-        F[n] = potong(q, ax, ay) if n in ('d_pengkalan', 'd_limbungan') or n.startswith(('d_lancang', 'd_jong')) or g['id'] == 'DLT-004' else potong(bayang(q, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60); siap.append(n)
+        F[n] = potong(q, ax, ay) if n in ('d_pengkalan', 'd_limbungan') or n.startswith(('d_lancang', 'd_jong', 'd_lanun')) or g['id'] == 'DLT-004' else potong(bayang(q, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60); siap.append(n)
 # kapal: lima arah dilukis, tiga lagi dicerminkan (paksi x dan y bertukar, jadi arah i jadi 2 - i)
 from PIL import ImageOps
-for kp in ('lancang', 'jong'):
+for kp in ('lancang', 'jong', 'lanun'):
     if f'd_{kp}_0' not in siap: continue
     for a, b in ((0, 2), (7, 3), (6, 4)): im, ox, oy = F[f'd_{kp}_{a}']; F[f'd_{kp}_{b}'] = (ImageOps.mirror(im), -(ox + im.width), oy); siap.append(f'd_{kp}_{b}')
 # pagar: belah dua tepat di tengah petak supaya selekoh dan simpang boleh dibina dari separuh kiri + separuh kanan
@@ -45,8 +45,16 @@ for n, (im, ox, oy) in L:
     if x + im.width > W: x = 0; y += r + 2; r = 0
     O.paste(im, (x, y)); M[n] = [x, y, im.width, im.height, round(ox / K, 1), round(oy / K, 1)]; x += im.width + 2; r = max(r, im.height)
 assert y + r <= 4096; O.crop((0, 0, W, y + r + 1)).save(G + '/daulat.webp', quality=87, method=6, alpha_quality=92)
+def bersihCarta(im):   # tampalan satu warna rata (bekas laluan dalam panduan) diganti tekstur laut sebenar dan garis pantai
+    from scipy import ndimage as nd
+    p = np.asarray(im).astype(np.float32); kod = (p[..., 0] * 65536 + p[..., 1] * 256 + p[..., 2]).astype(np.int64); rata = np.zeros(kod.shape, bool)
+    for warna in ((102, 183, 175), (98, 178, 168)):
+        m = kod == warna[0] * 65536 + warna[1] * 256 + warna[2]; l, n = nd.label(nd.binary_opening(m, np.ones((5, 5)))); z = np.bincount(l.ravel()); z[0] = 0; rata |= (z > 50)[l]
+    rata = nd.binary_dilation(rata, iterations=3); darat = nd.median_filter((p[..., 0] > p[..., 2] + 12).astype('uint8'), 5) > 0; laut = ~nd.binary_dilation(darat, iterations=7) & ~rata
+    w = nd.gaussian_filter(laut.astype(np.float32), 22) + 1e-4; isi = np.dstack([nd.gaussian_filter(p[..., i] * laut, 22) / w for i in range(3)]); Z = [(x, y) for y in range(20, 880, 20) for x in range(20, 1390, 20) if laut[y:y + 120, x:x + 120].all()]; x, y = Z[len(Z) // 2]; q = p[y:y + 120, x:x + 120]; q = q - q.mean((0, 1)); q = np.tile(np.concatenate([np.concatenate([q, q[:, ::-1]], 1), np.concatenate([q[::-1], q[::-1, ::-1]], 1)]), (5, 7, 1))[:p.shape[0], :p.shape[1]]
+    a = np.clip(nd.gaussian_filter(rata.astype(np.float32), 1.2), 0, 1)[..., None]; o = p * (1 - a) + (isi + q * .8) * a; tepi = nd.binary_dilation(darat & ~rata, iterations=2) & rata; t = nd.gaussian_filter(tepi.astype(np.float32), .9)[..., None] * .75; o = o * (1 - t) + np.array([92, 74, 38.]) * t; print('   carta: tampalan dibersihkan', int(rata.sum()), 'px'); return Image.fromarray(o.clip(0, 255).astype('uint8'))
 carta = {}   # carta dunia: lukisan penuh, bukan sprite
 for v in ('selat', 'lautan'):
     f = f'{A}/D03_carta_{v}.png'
-    if os.path.exists(f): im = Image.open(f).convert('RGB'); assert im.size == (1536, 1024), f; im.resize((1080, 720), Image.LANCZOS).save(f'{G}/carta_{v}.webp', quality=84, method=6); carta[v] = f'carta_{v}.webp?v=1'
+    if os.path.exists(f): im = Image.open(f).convert('RGB'); assert im.size == (1536, 1024), f; im = bersihCarta(im); im.resize((1080, 720), Image.LANCZOS).save(f'{G}/carta_{v}.webp', quality=84, method=6); carta[v] = f'carta_{v}.webp?v=1'
 open(G + '/daulat.js', 'w').write('// Dijana oleh alat/pek_daulat.py. siap = sprite yang dah ada lukisan DLT\nself.DAULAT_ART=' + json.dumps(dict(peta=M, siap=siap, carta=carta), separators=(',', ':')) + ';\n'); print(len(M), 'sprite', len(siap), 'lukisan', os.path.getsize(G + '/daulat.webp') // 1024, 'KB')
