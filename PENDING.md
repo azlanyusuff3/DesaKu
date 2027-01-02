@@ -1,6 +1,6 @@
 # DAULAT: apa yang belum ada
 
-Dikemas kini 2027-01-02, versi 2.6.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
+Dikemas kini 2027-01-02, versi 2.7.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
 
 ## Siap dalam 2.4.0
 - [x] 17. Muzik latar dan bunyi alam
@@ -33,10 +33,10 @@ Dikemas kini 2027-01-02, versi 2.6.0. Claude kemas kini fail ini setiap pusingan
 
 ## B. Kehidupan Melaka (arah baru, DAULAT_KEHIDUPAN_CLAUDE.md)
 - [x] 20. Pusingan pertama: penjadual babak, halaman rumah, pasar dan pengkalan dengan lukisan sedia ada
-- [x] 21. D14 halaman rumah: 16 orang baru, haiwan, gasing, sepak raga, batu seremban, tali, menyapu, belah kayu, menganyam, memasak (satu sel DLT-058 dilukis semula)
-- [ ] 22. D15 pasar dan warung: penjual dan pembeli sebenar, serahan barang, waktu sibuk (menunggu lukisan D15)
-- [ ] 23. D16 pengkalan: angkat dan letak muatan, timbunan, kerani, pedati lembu berbingkai penuh
+- [x] 21. D14 halaman rumah: 16 orang baru, haiwan, gasing, sepak raga, batu seremban, tali, menyapu, belah kayu, menganyam, memasak
+- [x] 22. D15 pasar dan gerai makan: lapan lapak, tawar-menawar, serahan bungkusan, penjaja kuih, budak suruhan, tetamu asing, pagi sibuk
+- [ ] 23. D16 pengkalan: angkat dan letak muatan, timbunan, kerani, pedati lembu berbingkai penuh (menunggu lukisan D16)
 - [ ] 24. D17 kerja seluruh bandar
 - [ ] 25. D18 haiwan dan pertemuan spontan
 - [ ] 26. D19 masa, cuaca dan keadaan negeri
-- [ ] 27. Sekurang-kurangnya 80 orang berlainan (sekarang 35, pelan dalam prosperia/art/WATAK.md)
+- [ ] 27. Sekurang-kurangnya 80 orang berlainan (sekarang 51, pelan dalam prosperia/art/WATAK.md)

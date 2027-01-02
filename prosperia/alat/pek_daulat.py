@@ -6,7 +6,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 D = os.path.dirname(os.path.abspath(__file__)); G = D + '/../gambar'; A = D + '/../art/sumber'; B = '/tmp/bake'; K = 2.5
 # pose tunduk yang dilukis sedikit besar: kepala disamakan dengan bingkai berdiri orang yang sama
-SKALA = dict(wt_awang_7=.8, wt_kakmas_7=.88, wt_pakngah_7=.86, wt_intan_6=.86, wt_intan_7=.86, wt_pakda_6=.89, wt_pakda_7=.89)
+SKALA = dict(wt_awang_7=.8, wt_kakmas_7=.88, wt_pakngah_7=.86, wt_intan_6=.86, wt_intan_7=.86, wt_pakda_6=.89, wt_pakda_7=.89, wt_saad_7=.82, wt_daud_7=.93)
+# kain biru yang termakan semasa latar dibuang: [sel], baris atas dan bawah yang ditampal dengan warna kain di sebelahnya
+TAMPAL = {**{f'wt_ahsin_{i}': (60, 208) for i in range(8)}, **{f'wt_bakar_{i}': (116, 205) for i in range(8)}, 'wt_maksu_2': (80, 155)}
+def tampal(im, x, y, y0, y1):
+    from scipy import ndimage as nd
+    a = np.asarray(im).copy(); s = a[y:y + 256, x:x + 192].astype(float); m = np.minimum(s[..., 0], s[..., 2]) - s[..., 1] > 48; latar = np.minimum(s[..., 0], s[..., 2]) - s[..., 1] > 150; l, n = nd.label(latar); z = np.bincount(l.ravel()); z[0] = 0; luar = l == z.argmax(); luar2 = nd.binary_dilation(luar, iterations=1); b = m & ~luar2; b[:y0] = 0; b[y1:] = 0
+    b2 = nd.binary_dilation(b, iterations=1) & ~luar2; b2[:y0] = 0; b2[y1:] = 0; sah = ~b2 & ~luar2 & (s.max(2) < 150); sah[:y0] = 0; sah[y1:] = 0; w = nd.gaussian_filter(sah.astype(float), 2.2) + 1e-6; h = np.dstack([nd.gaussian_filter(s[..., k] * sah, 2.2) / w for k in range(3)]); g = np.random.RandomState(5).normal(0, 4, s.shape[:2])[..., None]; s[b2] = (h + g)[b2]; a[y:y + 256, x:x + 192] = s.clip(0, 255).astype('uint8'); return Image.fromarray(a)
 F = {}; s = open(D + '/pek.py').read(); exec(s[s.index('def potong'):s.index('# 1. model')]); exec(s[s.index('def bintik'):s.index('def pekat')])
 # model yang dipakai sementara. Yang lain guna lukisan Prosperia sedia ada sampai helaian DLT sampai
 SEMENTARA = ['d_lesung', 'd_bengkel', 'd_gerai', 'd_surau', 'd_syahbandar', 'd_tumpangan', 'd_api', 'd_limbungan', 'd_lombong', 'd_berek', 'd_gelanggang', 'd_kandang', 'd_puing', 'd_batu_x', 'd_batu_y', 'd_batub', 'd_pintub_x', 'd_pintub_y', 'd_kububatu', 'd_masjid', 'd_madrasah', 'd_pengadilan', 'd_kgjawa', 'd_kggujarat', 'd_kgcina', 'd_perigi', 'd_ampaian', 'd_jala', 'd_wakaf', 'd_pelita', 'd_rosak'] + [f'd_lancang_{i}' for i in range(8)] + ['d_lancang_gulung'] + [f'd_galeon_{i}' for i in range(8)] + ['d_galeon_gulung'] + ['ikon_timah', 'ikon_lada', 'ikon_kain']; siap = []
@@ -25,6 +31,8 @@ for f in sorted(glob.glob(D + '/../art/guides/D[01][0-9]_*.json')):
     if g.get('penuh'):
         for c in g['sel']: x, y, w, h = c['sel']; im.crop((x + 3, y + 2, x + w - 3, y + h - 2)).resize((720, 480), Image.LANCZOS).save(f"{G}/{c['sprite']}.webp", quality=82, method=6); adegan[c['sprite'][7:]] = c['sprite'] + '.webp?v=1'
         continue
+    for c in g['sel']:
+        if c['sprite'] in TAMPAL: im = tampal(im, c['sel'][0], c['sel'][1], *TAMPAL[c['sprite']])
     im = kunci(im)
     for c in g['sel']:
         n = c['sprite']; x, y, w, h = c['sel']; q = im.crop((x, y, x + w, y + h)); bb = q.getchannel('A').point(lambda v: 255 * (v > 90)).getbbox()

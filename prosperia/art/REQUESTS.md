@@ -15,16 +15,94 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D16: jetty, river and road (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-067 | `D16_pikul_a.png` | `guides/D16_pikul_a_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-068 | `D16_pikul_b.png` | `guides/D16_pikul_b_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-069 | `D16_dek_a.png` | `guides/D16_dek_a_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-070 | `D16_dek_b.png` | `guides/D16_dek_b_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-071 | `D16_dek_c.png` | `guides/D16_dek_c_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-072 | `D16_pedati.png` | `guides/D16_pedati_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-073 | `D16_prop.png` | `guides/D16_prop_guide.png` | APPROVED_FOR_CHATGPT |
+
+All general rules, the row and column table and the mirroring rule of batch D14 apply. Lessons from D15:
+
+1. **No holes in blue, violet or dark cloth.** In D15 the background removal ate parts of blue robes. Paint the magenta background separately or remove it only from outside the silhouette, then check blue clothes at 400%.
+2. Cell 3 keeps the same width, angle and clothing as cells 1 and 2. D15 did this well.
+3. Arms of cells 2 and 3 swing naturally at hip height. Avoid a fist held straight forward at chest height.
+
+### Loaded rows (DLT-067 and DLT-068, rows 2 and 4)
+
+Rows 2 and 4 are **the same person as the row above, now carrying**. Same face, clothes, size and colours. Cells 1 to 6 follow the same step table, and the load (red box) keeps exactly the same size, angle and place on the body in all six. Cell 7: knees bent, setting the load on the ground in front, both hands on it. Cell 8: half risen, lifting it, both hands on it. The load is painted as part of the person. Load boxes are position guides: a load on the shoulder lies behind the head, and the face stays visible.
+
+### DLT-067: `D16_pikul_a.png`
+
+1. `mamat`, broad porter about 35, thick neck and arms, short beard, folded grey cloth on one shoulder, bare chest with an open brown vest, dark red short sarong over knee-length trousers. 7: wiping his forehead with the near hand. 8: both hands held out, ready to take a load.
+2. `mamatm`, Mamat with a full rice sack across his shoulder.
+3. `salim`, lean porter about 28, tall, curly hair, faded green headband, sleeveless cream shirt, brown trousers rolled up. 7: wiping his forehead. 8: hands out.
+4. `salimm`, Salim with a wooden crate held against his front at waist height. From behind, the crate shows only at the edge.
+
+### DLT-068: `D16_pikul_b.png`
+
+1. `kalsom`, woman porter about 38, strong shoulders, mustard headscarf tied at the back, dark brown blouse with sleeves rolled, plain grey-green sarong tucked up. 7: wiping her forehead. 8: laughing.
+2. `kalsomm`, Kalsom with a round cloth bale on her head, one hand steadying it.
+3. `ujang`, young porter about 17, skinny, big ears, loose tan shirt, short dark trousers, red neck cloth. 7: wiping his forehead. 8: waving.
+4. `ujangm`, Ujang with a small bundle of cloth and rope on his shoulder.
+
+### DLT-069: `D16_dek_a.png`, ship and customs
+
+1. `leman`, deckhand about 25, sun-browned, dark headcloth, striped sleeveless shirt, short trousers, bare feet. 7 and 8: coiling a rope loop, near hand low, then high.
+2. `sudin`, rope handler about 45, heavy, grey moustache, leather wrist bands, rust tunic. 7: reaching forward to grip a rope. 8: pulling it to his waist, leaning back a little. Paint only a short rope, ending at the edge of the red line.
+3. `rahim`, tally clerk about 40, narrow face, neat black cap, clean long cream tunic, brown sash, small pouch. 7: writing in an open palm-leaf ledger. 8: pointing at goods, ledger under the far arm. No readable writing.
+4. `biajid`, customs officer about 52, dignified, full figure, dark maroon jacket with a thin gold edge, folded headcloth, short kris in the sash (sheathed). 7: inspecting, hands forward. 8: raising the near palm to approve.
+
+### DLT-070: `D16_dek_b.png`, river people
+
+1. `paklong`, boatman about 60, wiry, white stubble, wide palm hat, washed-out ochre shirt. 7 and 8: pushing a long bamboo pole, high grip, then low grip.
+2. `seman`, fisherman about 36, broad back, tan headcloth, bare chest, dark checked short sarong. 7: about to cast a gathered throw net. 8: drawing the net line in.
+3. `yunus`, fisherman about 22, slim, short hair, patched sleeveless olive shirt, trousers rolled above the knee. 7: proudly holding up one fish. 8: lifting a small crate of fish.
+4. `makngah`, net mender about 56, grey hair in a bun, dark purple-brown blouse, faded floral sarong. 7 and 8: sitting on the ground, mending a net over her lap, needle hand left, then right.
+
+### DLT-071: `D16_dek_c.png`, road and quay
+
+1. `dolah`, cart driver about 44, straw cone hat, long thin moustache, light brown jacket, short whip tucked in the sash. 7: pointing down the road. 8: stroking his moustache.
+2. `yusof`, foreign ship captain from the Arabian coast about 50, trimmed black beard, white turban, long deep green coat over a cream robe, curved sheathed dagger. 7: giving directions. 8: arms crossed, watching.
+3. `som`, fish sorter about 33, round face, white headscarf, dark apron, teal blouse, short sarong. 7: laying one fish down. 8: laughing.
+4. `jali`, ship's boy about 13, freckled and quick, oversized cream shirt, rope belt, red headband. 7: tugging a short rope. 8: waving.
+
+Foreign captains are respected guests: natural features, no exaggeration.
+
+### DLT-072: `D16_pedati.png`, ox cart (4 x 4, cells 384 x 256)
+
+One cart with one brown humped ox, seen in the same isometric view as the buildings. Anchor: the blue cross is the ground point midway between the ox's feet and the wheel. Scale 6.4 px per unit: the shoulder of the ox is about as high as a man's chest.
+
+| Row | Cart | Direction |
+| ---: | --- | --- |
+| 1 | empty, low rail sides, two large wooden wheels | going to the lower right, front and near side seen |
+| 2 | loaded: two sacks, one crate, one bale, tied with rope | lower right |
+| 3 | empty | going to the upper right, back and near side seen |
+| 4 | loaded, same load | upper right |
+
+Columns are four walk phases of the same cart: near front leg forward, legs passing, far front leg forward, legs passing. The wheel turns an equal part each time so that column 4 leads back to column 1: turn the spokes 1/4 of the gap between two spokes per column. Body, cart, load and yoke stay at the same place within 2 px. No driver: Dolah walks beside it. The body of ox and cart follows the 2:1 isometric diagonal inside the grey box; the box only limits the size.
+
+### DLT-073: `D16_prop.png`, cargo and quay objects (6 x 4, cells 256 x 256)
+
+Rules of DLT-061. Order, left to right, top to bottom: 1 `pr_peti` one wooden crate. 2 to 4 `pr_timpeti_1..3` crate stack, growing: two, four, seven crates. 5 to 7 `pr_timguni_1..3` sack stack, growing: two, five, nine sacks. 8 `pr_bal` one cloth bale with rope. 9, 10 `pr_timbal_1..2` bale stack: two, five bales. 11 `pr_tong` one wooden barrel. 12 `pr_timtong` three barrels. 13 `pr_tembikar` straw-packed jars. 14 `pr_gulungtali` coiled rope. 15 `pr_sauh` small iron anchor. 16 `pr_jala` folded net. 17 `pr_jalagantung` net hanging on a bamboo rack. 18 `pr_ikanlaut` wide basket of sea fish. 19 `pr_ikanjemur` low rack of drying fish. 20 `pr_mejakerani` low writing desk with ledger and ink. 21 `pr_buku` closed palm-leaf ledger. 22 `pr_petiduit` small iron-bound chest. 23 `pr_layargulung` rolled sail. 24 `pr_papan` pile of sawn planks.
+
+Growing stacks keep the same base position and the same crates, sacks or bales in place, so that adding one looks natural.
+
 ## DAULAT batch D15: market and food stall (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-058 | `D14_isi_a.png` (revision) | `guides/D14_isi_a_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-062 | `D15_jual_a.png` | `guides/D15_jual_a_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-063 | `D15_jual_b.png` | `guides/D15_jual_b_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-064 | `D15_beli_a.png` | `guides/D15_beli_a_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-065 | `D15_beli_b.png` | `guides/D15_beli_b_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-066 | `D15_prop.png` | `guides/D15_prop_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-058 | `D14_isi_a.png` (revision) | `guides/D14_isi_a_guide.png` | INTEGRATED (2027-01-02, version 2.7.0) |
+| DLT-062 | `D15_jual_a.png` | `guides/D15_jual_a_guide.png` | INTEGRATED (2027-01-02, version 2.7.0) |
+| DLT-063 | `D15_jual_b.png` | `guides/D15_jual_b_guide.png` | INTEGRATED (2027-01-02, version 2.7.0) |
+| DLT-064 | `D15_beli_a.png` | `guides/D15_beli_a_guide.png` | INTEGRATED (2027-01-02, version 2.7.0) |
+| DLT-065 | `D15_beli_b.png` | `guides/D15_beli_b_guide.png` | INTEGRATED (2027-01-02, version 2.7.0) |
+| DLT-066 | `D15_prop.png` | `guides/D15_prop_guide.png` | INTEGRATED (2027-01-02, version 2.7.0) |
 
 All general rules, the row and column table and the mirroring rule of batch D14 apply unchanged. Two points from the D14 review matter most:
 
@@ -71,13 +149,15 @@ Rules of DLT-061. Order, left to right, top to bottom: 1 `pr_ikan_penuh` shallow
 
 Pairs 1 and 2, 14 to 16, 19 and 20 keep the same outline box and base position.
 
+Review: all sheets passed. The blue cloth of Ah Sin (all cells), Bakar (sarong) and Mak Su (cell 3) had small magenta holes where the background removal ate the paint. The packer now fills them with the neighbouring cloth colour, so no repaint is needed.
+
 ## DAULAT batch D14: life around the home (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
 | DLT-056 | `D14_anak_a.png` | `guides/D14_anak_a_guide.png` | INTEGRATED (2027-01-02, version 2.6.0) |
 | DLT-057 | `D14_anak_b.png` | `guides/D14_anak_b_guide.png` | INTEGRATED (2027-01-02, version 2.6.0) |
-| DLT-058 | `D14_isi_a.png` | `guides/D14_isi_a_guide.png` | REVISION_NEEDED, cell 3 of every row. In use without cell 3. See batch D15 |
+| DLT-058 | `D14_isi_a.png` | `guides/D14_isi_a_guide.png` | INTEGRATED (2027-01-02, revised, version 2.7.0) |
 | DLT-059 | `D14_isi_b.png` | `guides/D14_isi_b_guide.png` | INTEGRATED (2027-01-02, version 2.6.0) |
 | DLT-060 | `D14_haiwan.png` | `guides/D14_haiwan_guide.png` | INTEGRATED (2027-01-02, version 2.6.0) |
 | DLT-061 | `D14_prop.png` | `guides/D14_prop_guide.png` | INTEGRATED (2027-01-02, version 2.6.0) |
