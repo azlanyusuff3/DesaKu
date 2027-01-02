@@ -15,6 +15,86 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D14: life around the home (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-056 | `D14_anak_a.png` | `guides/D14_anak_a_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-057 | `D14_anak_b.png` | `guides/D14_anak_b_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-058 | `D14_isi_a.png` | `guides/D14_isi_a_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-059 | `D14_isi_b.png` | `guides/D14_isi_b_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-060 | `D14_haiwan.png` | `guides/D14_haiwan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-061 | `D14_prop.png` | `guides/D14_prop_guide.png` | APPROVED_FOR_CHATGPT |
+
+Sixteen new people, four kinds of animal and the objects they use. The wider cast is planned in `WATAK.md`. Exact cell rectangles, anchors and object boxes are in the matching JSON.
+
+### Rules for every D14 sheet
+
+- Exactly 1536 x 1024, opaque PNG, flat hard #FF00FF background, including every gap between arm and body, rope loops, basket handles and cart spokes. No magenta, pink or purple on any subject. No cast shadow, ground, text, border or guide mark.
+- Painter, palette, outline, warm upper-left light and proportions exactly as `D09_orang.png` and `D10_orang.png`. Figures are seen from the same raised 2:1 isometric camera. Clothing plausible for Melaka in the 1400s: cotton, batik, woven cloth, headcloths, sarongs, bare feet or plain sandals. No modern item.
+- Everyone is fictional, dignified and modestly covered, and healthy. Children are playful, never comic stereotypes.
+- People must be told apart at about 20 px tall. Exaggerate **silhouette** differences (height, build, hair, headwear, sleeves, hem, posture) before small pattern.
+
+### Rows and columns, DLT-056 to DLT-059 (8 columns x 4 rows, cells 192 x 256)
+
+**One row is one person.** The same face, hair, clothes, body size and colours in all eight cells. Cell for column c and row r (from 0): x = 192c to 192c + 192, y = 256r to 256r + 256. The feet anchor is the blue cross at local (96, 222). In cells 1 to 6 the lowest foot touches y 222 (up to 6 px either way) and the head stays over the same x. Height within 8% of the mannequin. At least 6 px clear inside each cell.
+
+| Cell | Pose | Facing |
+| ---: | --- | --- |
+| 1 | standing, feet together, arms relaxed | lower right, front seen |
+| 2 | step A, the far leg forward (children: running) | lower right |
+| 3 | step B, the near leg forward, arms swapped | lower right |
+| 4 | standing | upper right, back seen |
+| 5 | step A | upper right, back seen |
+| 6 | step B | upper right, back seen |
+| 7, 8 | the two key poses of that person's own activity, listed below | lower right |
+
+The game plays 1, 2, 1, 3 at 5 to 7 poses a second and mirrors cells for the two left-hand directions, so nothing may depend on left or right (no writing, no emblem on one side). Cells 7 and 8 alternate at 1 to 4 poses a second, so the body and feet must not jump between them. Mannequin colours: light grey is the far limb, mid grey the near leg, dark grey the near arm, green dots are hands, red lines are the tool, a red ring is the exact contact point of a separate object from DLT-061. **Do not paint the object inside a red ring.** Do paint tools drawn as red lines.
+
+### DLT-056: `D14_anak_a.png`, four children
+
+1. `awang`, boy about 9, wiry, shaved sides with a topknot, bare chest under an open brown vest, short dark green trousers. 7: arm thrown back high, whipping the cord of a spinning top, cord only. 8: crouched on one knee, hands on thigh and knee, watching the top at the red ring, top not painted.
+2. `melur`, girl about 7, round face, two short braids, yellow blouse, short brown patterned sarong. 7: sitting cross-legged, near hand up after tossing one pebble, palm open. 8: same seat, near hand low and closed after the catch. Pebbles not painted.
+3. `budin`, sturdy boy about 11, messy thick hair, cream sleeveless shirt, blue checked sarong tucked up to the knee. 7: on one leg, inner side of the raised foot at the red ring, arms out for balance. 8: both feet down, knees soft, arms wide, looking up.
+4. `kiah`, girl about 8, one long ponytail, red-brown blouse, dark trousers under a short skirt. 7: skipping rope high overhead, feet on the ground. 8: small hop, both feet 5 px above the anchor line, rope passing just under them. Paint the rope in both cells, thin and light brown.
+
+### DLT-057: `D14_anak_b.png`, four more children
+
+1. `jebat`, tall lean boy about 12, blue headband, grey short-sleeved shirt, brown trousers to mid-calf. 7: knee raised, red ring above the knee, arms out. 8: waiting, knees soft, looking up.
+2. `intan`, girl about 8, loose cream headscarf, moss green tunic, ochre sarong. 7 and 8: pebble game as `melur`, but leaning forward over the other knee.
+3. `umbut`, small boy about 5, round belly, big ears, short fringe, only a knee-length checked sarong and a cord necklace. 7: shy, hands joined at the front, chin down. 8: laughing with one hand near the mouth.
+4. `cempaka`, girl about 11, long hair in a low bun with a small white flower, teal blouse, rust sarong. 7 and 8: skipping rope as `kiah`, calmer, straighter back.
+
+### DLT-058: `D14_isi_a.png`, four adults at work
+
+1. `maksu`, woman about 35, slim, brown headscarf tied back, sleeves rolled, faded blue blouse, dark sarong. 7 and 8: sweeping with a coconut-rib broom, head of the broom far left, then far right. Both hands on the handle.
+2. `kakmas`, woman about 28, tall, cream headscarf, mustard long blouse, maroon patterned sarong. 7: both arms up, pegging one plain cream cloth at the red rectangle. 8: one knee down, both hands reaching into a low basket at the red line, basket not painted.
+3. `pakngah`, man about 45, very broad, bald with a short beard, bare arms, dark vest, sarong over trousers. 7: axe raised behind the head. 8: axe head down at the red line after the blow, back bent. Log not painted.
+4. `makteh`, woman about 50, short and round, green headscarf, loose floral brown blouse, carries a round woven basket of vegetables on the hip **in cells 1 to 6**. 7: offering the basket forward in both hands. 8: laughing, one hand near the mouth, basket back on the hip.
+
+### DLT-059: `D14_isi_b.png`, elders and crafts
+
+1. `tokwan`, man about 75, thin and bent, white beard, white skullcap, pale tunic, checked sarong, walking stick **in cells 1 to 6**. 7: seated at stair height (the seat is not painted), hands on the stick between the knees. 8: same seat, one hand raised while telling a story.
+2. `nenek`, woman about 70, small and stooped, white hair under a grey headscarf, dark brown tunic, lighter brown sarong. 7 and 8: seated on the ground weaving, a strip of pandan mat at the red line, hands left then right.
+3. `pakda`, man about 40, medium build, moustache, dark blue headcloth, rolled grey sleeves, tool belt of cloth, brown trousers. 7: on one knee, mallet raised. 8: same knee, mallet down at the red line. Plank not painted.
+4. `makyah`, woman about 55, heavy, red-brown headscarf, sleeves above the elbow, sooty apron cloth. 7 and 8: squatting, woven palm fan swung left, then right. Hearth not painted.
+
+### DLT-060: `D14_haiwan.png`, yard animals (8 x 4, cells 192 x 256)
+
+One row, one animal, same animal in all eight cells. Anchor at local (96, 222). The ellipse is the body box, the small circle the head, the red tick the beak or nose. Keep size within 12%.
+
+Row 1 `ayam`, speckled brown hen. Row 2 `jago`, rooster with dark green tail and red comb. Row 3 `anakayam`, one yellow-brown chick, drawn large only for detail. Cells for rows 1 to 3: 1 stand, 2 step, 3 head lowered, 4 beak on the ground, 5 from behind facing the upper right, 6 same mid-step, 7 wings open flapping, 8 sitting.
+
+Row 4 `kucing`, lean orange village cat with a kinked tail. 1 stand, 2 step, 3 from behind, 4 same mid-step, 5 sitting upright, 6 sitting and licking a paw, 7 curled asleep, 8 same, chest slightly fuller.
+
+### DLT-061: `D14_prop.png`, objects (6 x 4, cells 256 x 256)
+
+Each object fills its grey box (within 12%), resting on the anchor at local (128, 222). Same view, light and materials as the buildings in `D13_bandar.png`. Order, left to right, top to bottom:
+
+1 to 3 `pr_gasing_0..2`: one fat dark-wood top with a metal tip, upright, three turns of the same spin. 4 to 6 `pr_raga_0..2`: one woven rattan ball, three rotations. 7 `pr_batu`: five small pale pebbles. 8 `pr_penyapu`: coconut-rib broom leaning. 9 `pr_kayu`: neat stack of firewood. 10 `pr_tunggul`: chopping stump. 11 `pr_belah`: freshly split pieces. 12 `pr_bakulkain`: basket of wet cloth. 13 `pr_dapur_0`: clay hearth with a pot, cold. 14, 15 `pr_dapur_1`, `pr_dapur_2`: same hearth, two small flame shapes, no smoke. 16 `pr_tempayan`: large glazed water jar with a coconut ladle. 17 `pr_tikar`: half-woven pandan mat on the ground. 18 `pr_nyiru`: round winnowing tray with rice. 19 `pr_bangku`: low bamboo bench. 20 `pr_reban`: small bamboo chicken coop on short legs. 21 `pr_lesung`: wooden mortar with a leaning pestle. 22 `pr_pasu`: clay pot of herbs. 23 `pr_tangga`: short new timber steps under repair. 24 `pr_bekas`: small covered food basket.
+
+Cells 1 to 3, 4 to 6 and 13 to 15 must keep the same outline box and base position. Only the turn or the flame changes.
+
 ## DAULAT batch D13: finer homes, new workplaces and four turning points (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
@@ -29,7 +109,7 @@ DLT-046 to DLT-050 passed every check (the galley with 0 px of deviation in all 
 
 Draw in this order. All sheets: exactly 1536 x 1024, opaque, no readable text, no flags, no crosses, crescents, coats of arms or other religious or national symbols. All people are fictional, dignified, covered and modest, never caricature. DLT-051 to DLT-054 use a flat #FF00FF background with clean edges and no magenta, pink or purple on any object.
 
-All five D13 sheets passed every check and are in the game. No revision needed. No new batch is open: the next round (music, guide for new players, moving saves) reuses art already delivered.
+All five D13 sheets passed every check and are in the game. No revision needed. The next art batch is D14.
 
 ### DLT-051: `D13_rumah.png`, six finer homes (3 x 2, cells 512 x 512)
 
