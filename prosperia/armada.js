@@ -22,7 +22,8 @@ G.ARMADA = (api, pel, ist) => {
   const laks = () => ist ? ist.kuasa('laksamana') : 0, catat = x => { const s = q(); s.log.unshift({ t: S().t, x }); s.log.length = Math.min(6, s.log.length); };
   const hati = n => S().restu = had(-20, 20, (S().restu || 0) + n), nama = n => { const s = S().plb; s.rep = had(-20, 20, s.rep + n); };
   // kapal yang sedang dipakai tak boleh mengiringi atau berdagang
-  const sibuk = j => { const s = q(); return s ? s.rosak.filter(r => r.j == j).length + (s.op ? s.op[j] : 0) + (s.temp && s.temp.di == 'muara' ? s.temp.n[j] : 0) : 0; };
+  const luar = { sibuk: () => 0 };
+  const sibuk = j => { const s = q(); return s ? s.rosak.filter(r => r.j == j).length + (s.op ? s.op[j] : 0) + (s.temp && s.temp.di == 'muara' ? s.temp.n[j] : 0) + luar.sibuk(j) : 0; };
   const ada = () => aktif() ? { l: pel.iring(), p: Math.max(0, q().pjj - sibuk('p')), s: q().op || q().temp ? 0 : KG.filter(k => q().geng[k].st == 'khid').length } : { l: 0, p: 0, s: 0 };
   const kuasaN = n => bul(['l', 'p', 's'].reduce((a, j) => a + n[j] * (KAPAL[j].hp + KAPAL[j].pukul * 5), 0) * (.9 + .3 * laks())), kuasaG = (k, markas) => bul((q().geng[k].k * 6 + 4) * (markas ? 1.25 : 1) + (1.4 + q().geng[k].k * .95) * 5);
   const liar = () => KG.filter(k => q().geng[k].st == 'liar');
@@ -70,6 +71,6 @@ G.ARMADA = (api, pel, ist) => {
     for (const k of KG) { const e = s.geng[k]; if (e.st == 'liar') e.k = had(1, C.kuatMaks, e.k + (s.ronda ? -.008 : .009)); else if (e.st == 'khid') { if (W.wang < 20 && rawak() < .03) { e.st = 'liar'; e.rasa = 20; beri('belot', { nama: GENG[k].nama }); } } else if ((e.t -= 5) <= 0) { const d = e.st; e.st = 'liar'; e.t = 0; if (d == 'tewas') e.k = 2; beri('lanunKembali', { nama: GENG[k].nama, damai: d == 'damai' ? 1 : 0 }); } } }
   function masalah(a, W) { const P = W.plb; if (!P || !a || a.v !== 1 || ![a.sd, a.t, a.sejuk, a.pjj, a.bina, a.menang, a.kalah].every(no) || a.pjj < 0 || a.pjj > C.had || !a.geng || !Array.isArray(a.log) || !Array.isArray(a.rosak) || a.rosak.some(r => !r || !['l', 'p'].includes(r.j) || !no(r.t))) return 'armada'; for (const k of KG) { const e = a.geng[k]; if (!e || ![e.k, e.t, e.rasa].every(no) || !['liar', 'damai', 'khid', 'tewas'].includes(e.st)) return 'armada'; }
     if (a.op && (!GENG[a.op.g] || ![a.op.l, a.op.p, a.op.t].every(v => no(v)) || !['pergi', 'balik'].includes(a.op.f))) return 'armada'; if (a.serang && (!GENG[a.serang.g] || ![a.serang.id, a.serang.t, a.serang.u].every(no) || !pel.SAUH[a.serang.slot])) return 'armada'; const b = a.temp; if (b && (!GENG[b.g] || !b.n || !NIAT[b.niat] || !['muara', 'markas'].includes(b.di) || ![b.hp, b.hm, b.lh, b.lm, b.pus, b.t, b.n.l, b.n.p, b.n.s].every(no) || b.tk && !TAKTIK[b.tk] || b.di == 'markas' && !a.op || b.di == 'muara' && !a.serang)) return 'armada'; return ''; }
-  return { GENG, NIAT, TAKTIK, C, KAPAL, aktif, ada, sibuk, kuasaN, kuasaG, bahaya, tahan, serbu, tebusan, jawabSerang, taktik, bolehBuru, buru, kosDamai, damai, kosRekrut, bolehRekrut, rekrut, setRonda, binaPjj, upah, langkah, masalah, sasaran };
+  return { luar, GENG, NIAT, TAKTIK, C, KAPAL, aktif, ada, sibuk, kuasaN, kuasaG, bahaya, tahan, serbu, tebusan, jawabSerang, taktik, bolehBuru, buru, kosDamai, damai, kosRekrut, bolehRekrut, rekrut, setRonda, binaPjj, upah, langkah, masalah, sasaran };
 };
 })(typeof globalThis !== 'undefined' ? globalThis : self);

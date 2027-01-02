@@ -14,15 +14,22 @@ for n in SEMENTARA:
     px, by = S[n]; im = Image.open(f'{B}/out/{n}.png').convert('RGBA'); p = np.asarray(im).astype(np.float32).copy(); a = p[..., 3]; gelap = (a < 170) & (p[..., :3].max(2) < 70)
     p[..., 3] = np.where(gelap, np.clip((a - 34) * 1.05, 0, 255), a); l = p[..., :3] / 255; l = np.clip(l, 0, 1) ** 1.18 * np.array([1.0, .93, .8]); p[..., :3] = l * 255   # jerami sedikit lebih tua supaya sepadan dengan lukisan
     im = tajam(prakali(Image.fromarray(p.clip(0, 255).astype('uint8'), 'RGBA'), px // 2, px // 2)); F[n] = potong(im, px / 4, px / 2 * by)
+adegan = {}   # lukisan penuh dalam panel, dimuat bila perlu
 for f in sorted(glob.glob(D + '/../art/guides/D0[0-9]_*.json')):
     g = json.load(open(f)); src = f"{A}/{g['fail']}"
     if not os.path.exists(src): print('belum sampai', g['id']); continue
-    im = Image.open(src).convert('RGB'); assert im.size == (1536, 1024), (src, im.size); im = kunci(im)
+    im = Image.open(src).convert('RGB'); assert im.size == (1536, 1024), (src, im.size)
+    if g.get('penuh'):
+        for c in g['sel']: x, y, w, h = c['sel']; im.crop((x + 3, y + 2, x + w - 3, y + h - 2)).resize((720, 480), Image.LANCZOS).save(f"{G}/{c['sprite']}.webp", quality=82, method=6); adegan[c['sprite'][7:]] = c['sprite'] + '.webp?v=1'
+        continue
+    im = kunci(im)
     for c in g['sel']:
         n = c['sprite']; x, y, w, h = c['sel']; q = im.crop((x, y, x + w, y + h)); bb = q.getchannel('A').point(lambda v: 255 * (v > 90)).getbbox()
         if not bb: print('KOSONG', n); continue
         if n[:3] == 'ks_':   # kesan: saiz sebenar dalam dunia, sauh di kaki (atau tengah untuk panah dan serpihan)
             u = dict(percik=30, percik_besar=42, asap_kecil=30, asap_besar=44, api_kecil=24, api_besar=50, serpihan=36, panah=30)[n[3:]]; q = q.crop(bb); z = u * K / q.width; q = tajam(prakali(q, round(q.width * z), round(q.height * z)), 30); F[n] = (q, -q.width / 2, -q.height / (2 if n in ('ks_serpihan', 'ks_panah') else 1)); siap.append(n); continue
+        if g.get('orang') and n.endswith('_1'):   # sauh bingkai melangkah: badan atas dipadankan dengan bingkai berdiri, supaya askar tak terhuyung
+            o0 = next(e for e in g['sel'] if e['sprite'] == n[:-1] + '0'); X0, Y0, w0, h0 = o0['sel']; A0 = np.asarray(im.crop((X0, Y0, X0 + w0, Y0 + h0)).convert('L')).astype(float); B0 = np.asarray(im.crop((c['sel'][0], c['sel'][1], c['sel'][0] + w0, c['sel'][1] + h0)).convert('L')).astype(float); t0, t1 = o0['kotak'][1], o0['kotak'][1] + int((o0['kotak'][3] - o0['kotak'][1]) * .55); gs = {d: np.abs(np.roll(B0, -d, 1)[t0:t1] - A0[t0:t1]).mean() for d in range(-45, 46)}; c['pusat'][0] += min(gs, key=gs.get)
         if g.get('orang'): z = K / c['px_seunit']; q = q.crop(bb); F[n] = potong(tajam(prakali(q, max(1, round(q.width * z)), max(1, round(q.height * z))), 30), (c['pusat'][0] - bb[0]) * z, (c['pusat'][1] - bb[1]) * z); siap.append(n); continue
         if g['ikon']: q = q.crop(bb); z = min(210 / q.width, 260 / q.height) if n[:3] in ('utu', 'pb_', 'kl_', 'kp_', 'pj_') else min(230 / q.width, 200 / q.height); F[n] = (tajam(prakali(q, round(q.width * z), round(q.height * z)), 30), 0, 0); siap.append(n); continue
         r = K / c['px_seunit']; q = q.crop(bb); e = c['kotak']
@@ -43,7 +50,7 @@ for a in 'xy':
     # pintu terbuka: buang daun pintu antara dua tiang. Satah pintu lalu di tengah petak; 1 petak tinggi = 39.2 unit
     n = 'd_pintu_' + a; im, ox, oy = F[n]; e = 1 if a == 'x' else -1; P = lambda t, h: ((e * t * 32) * K - ox, (t * 16 - h * 39.2) * K - oy); m = Image.new('L', (im.width * 4, im.height * 4), 0)
     ImageDraw.Draw(m).polygon([tuple(v * 4 for v in P(t, h)) for t, h in ((-.5, -.17), (.5, -.17), (.5, 1.12), (-.5, 1.12))], fill=255); m = np.asarray(m.resize(im.size, Image.LANCZOS)) / 255; q = np.asarray(im).copy(); q[..., 3] = q[..., 3] * (1 - m); F[n + '_buka'] = (Image.fromarray(q), ox, oy)
-P2 = ('utu', 'pb_', 'kl_', 'kp_', 'pj_')   # potret duduk di halaman kedua, dimuat bila panel pertama dibuka
+P2 = ('utu', 'pb_', 'kl_', 'kp_', 'pj_', 'kt_')   # potret duduk di halaman kedua, dimuat bila panel pertama dibuka
 L = sorted(((n, q) for n, q in F.items() if n[:3] not in P2), key=lambda q: -q[1][0].height); W = 2048; x = y = r = 0; M = {}; O = Image.new('RGBA', (W, 4096))
 for n, (im, ox, oy) in L:
     if x + im.width > W: x = 0; y += r + 2; r = 0
@@ -66,4 +73,4 @@ carta = {}   # carta dunia: lukisan penuh, bukan sprite
 for v in ('selat', 'lautan'):
     f = f'{A}/D03_carta_{v}.png'
     if os.path.exists(f): im = Image.open(f).convert('RGB'); assert im.size == (1536, 1024), f; im = bersihCarta(im); im.resize((1080, 720), Image.LANCZOS).save(f'{G}/carta_{v}.webp', quality=84, method=6); carta[v] = f'carta_{v}.webp?v=1'
-open(G + '/daulat.js', 'w').write('// Dijana oleh alat/pek_daulat.py. siap = sprite yang dah ada lukisan DLT\nself.DAULAT_ART=' + json.dumps(dict(peta=M, potret=M2, siap=siap, carta=carta), separators=(',', ':')) + ';\n'); print(len(M), 'sprite', len(siap), 'lukisan', os.path.getsize(G + '/daulat.webp') // 1024, 'KB')
+open(G + '/daulat.js', 'w').write('// Dijana oleh alat/pek_daulat.py. siap = sprite yang dah ada lukisan DLT\nself.DAULAT_ART=' + json.dumps(dict(peta=M, potret=M2, siap=siap, carta=carta, adegan=adegan), separators=(',', ':')) + ';\n'); print(len(M), 'sprite', len(siap), 'lukisan', os.path.getsize(G + '/daulat.webp') // 1024, 'KB')

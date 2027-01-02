@@ -15,14 +15,42 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D07: expeditions and provinces (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-023 | `D07_adegan.png` | `guides/D07_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-024 | `D07_bandar.png` | `guides/D07_bandar_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-025 | `D07_ikon.png` | `guides/D07_ikon_guide.png` | APPROVED_FOR_CHATGPT |
+
+Draw in this order. All sheets: exactly 1536 x 1024, opaque, no text, no flags or banners with symbols, no logos. Everything is a fictional game scenario set around 1400 to 1450. Buildings are timber, bamboo, thatch, packed earth and a little rough stone. No European castles, brick battlements, domes or modern objects.
+
+### DLT-023: `D07_adegan.png`, four panel scenes (2 x 2, cells 768 x 512)
+
+**This sheet has no magenta.** Each cell is a complete painted scene that fills its cell to all four edges, same hand-painted style, warm light and palette as the game buildings, seen from a raised viewpoint like an illustration. Scenes meet exactly at x = 768 and y = 512 with no border, gap or frame. The guide shows the horizon and where the main shapes go. Phones crop the top and bottom, so keep everything important inside the blue frame. Must read clearly at 360 x 200 px. No people in close-up. Tiny distant figures are fine, but no fighting, injuries, bodies or blood.
+
+1. `adegan_kepung`, 0,0,768,512: a river-mouth town behind an intact palisade of sharpened logs with two timber watchtowers and a closed gate, thatched roofs and palms behind. In the near foreground, our camp on the river bank: two cloth shelters, shields, spear rack and a small bronze lela on a sledge. Early morning. 2. `adegan_pecah`, 768,0,1536,512: the same town, same viewpoint, with a wide gap broken in the middle of the palisade, splintered logs, drifting smoke, one small fire. Late afternoon. 3. `adegan_bantu`, 0,512,768,1024: a friendly port town on the left with its gate shut, the besiegers' tents and cooking smoke on the right, and our boats with red-brown sails arriving at the beach between them. Hopeful golden light. 4. `adegan_damai`, 768,512,1536,1024: an open timber audience hall with carved posts and a thatched roof, woven mats, a low brass tray set with betel and a folded letter in the middle, calm river behind. Nobody in the room. Soft noon light.
+
+### DLT-024: `D07_bandar.png`, four neighbouring ports (2 x 2, cells 768 x 512)
+
+Flat #FF00FF background. Each is a small isometric model town on an island-like piece of ground, same camera angle and light (upper left) as `D01_istana.png`. Fill 75 to 92% of the grey box, whole model inside it, at least 20 px of magenta on every side. No water or shadow spilling into the magenta: the ground ends in a clean edge. No people, animals or flags. Each must be recognisable at 90 px wide, so give each one strong shape and colour.
+
+1. `kt_pasai`: port with a timber mosque with a two-tier square pyramid thatch roof (no dome, no crescent), pepper vines on poles, a short jetty. 2. `kt_kedah`: wide green and golden rice terraces, a raised hall, a low hill behind. 3. `kt_pahang`: deep forest on both sides of a small river village, stacked logs and rattan, a gold-panning trough. 4. `kt_palembang`: houses on floating rafts and tall stilts around a timber hall with a red-brown tiled roof. The water is a small fixed patch inside the model.
+
+### DLT-025: `D07_ikon.png`, six icons (3 x 2, cells 512 x 512)
+
+Flat #FF00FF background. Exactly the style, outline and scale of `D02_ikon.png`. One compact object group per cell, readable at 44 px, at least 30 px of magenta on every side.
+
+1. `ikon_bekal`: rice sack, water jar and dried fish. 2. `ikon_semangat`: a round hide war drum with two sticks. 3. `ikon_ufti`: an open small chest of silver and tin ingots on a folded cloth. 4. `ikon_naung`: a court umbrella (plain yellow cloth, no symbols) over a small carved wooden seat. 5. `ikon_rampas`: a tied bundle of goods with a brass jar and a rolled cloth. 6. `ikon_ampun`: a sheathed keris laid across a folded white cloth with a jasmine garland.
+
 ## DAULAT batch D06: defending Melaka on land (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-018 | `D05_ketua.png`, **cell 3 only** | `guides/D05_ketua_guide.png` | REVISION_NEEDED |
-| DLT-020 | `D06_kubu.png` | `guides/D06_kubu_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-021 | `D06_pasukan.png` | `guides/D06_pasukan_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-022 | `D06_berat.png` | `guides/D06_berat_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-018 | `D05_ketua.png`, **cell 3 only** | `guides/D05_ketua_guide.png` | INTEGRATED, cell 3 corrected (2027-01-02, version 1.6.0) |
+| DLT-020 | `D06_kubu.png` | `guides/D06_kubu_guide.png` | INTEGRATED (2027-01-02, version 1.6.0) |
+| DLT-021 | `D06_pasukan.png` | `guides/D06_pasukan_guide.png` | INTEGRATED (2027-01-02, version 1.6.0) |
+| DLT-022 | `D06_berat.png` | `guides/D06_berat_guide.png` | INTEGRATED (2027-01-02, version 1.6.0) |
 
 All sheets: exactly 1536 x 1024, opaque, flat #FF00FF background, no text, no flags, nothing crossing a cell edge, no flat single-colour patches, no pink or purple.
 
@@ -64,7 +92,7 @@ Row 1, `lela`: small bronze swivel gun on a low wooden sledge, pulled by one gun
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
 | DLT-017 | `D05_penjajap.png` | `guides/D05_penjajap_guide.png` | INTEGRATED (2027-01-02, version 1.5.0) |
-| DLT-018 | `D05_ketua.png` | `guides/D05_ketua_guide.png` | REVISION_NEEDED, cell 3 only (in game meanwhile, version 1.5.0) |
+| DLT-018 | `D05_ketua.png` | `guides/D05_ketua_guide.png` | INTEGRATED, cell 3 corrected (2027-01-02, version 1.6.0) |
 | DLT-019 | `D05_kesan.png` | `guides/D05_kesan_guide.png` | INTEGRATED (2027-01-02, version 1.5.0) |
 
 Draw in this order. All sheets: exactly 1536 x 1024, opaque, flat #FF00FF background, no text, no flags, nothing crossing a cell edge, no flat single-colour patches.
