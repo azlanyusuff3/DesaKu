@@ -44,7 +44,7 @@ const DAULAT = {
     { nama: 'Negeri', syarat: { syahbandar: 1, rumah: 14, lawat: 8, hasil: 1200, hati: 60 }, d: 'Pelabuhan yang dikenali seluruh selat.' },
     { nama: 'Kesultanan', syarat: { istana: 1, jawat: 5, waris: 1, ikat: 2, hati: 65 }, d: 'Istana, pembesar dan perjanjian antara kerajaan.' },
     { nama: 'Empayar', syarat: { wil: 2, menang: 3, pas: 4, hati: 70 }, d: 'Armada, wilayah dan naungan.' },
-    { nama: 'Kuasa Dunia', nanti: 1, d: 'Pangkalan dagang di seberang lautan.' },
+    { nama: 'Kuasa Dunia', syarat: { pang: 3, pengaruh: 90, hati: 75 }, d: 'Pangkalan dagang di seberang lautan.' },
   ],
   RAKAN: { nama: 'Saudagar Selat', kapal: 'Bayu Selatan', d: 'Saudagar yang singgah ikut angin. Suka beras, bawa papan dan batu.', suka: { beras: 1.15, ikan: 1, padi: .85, balak: .9, papan: .95, batu: .95, timah: .8, lada: .8, kain: .8 }, selang: 70, sauh: 14, muatan: 40, untungJual: 1.35 },
   // utusan pertama: satu kali sahaja setiap kempen

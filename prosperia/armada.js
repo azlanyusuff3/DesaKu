@@ -22,7 +22,7 @@ G.ARMADA = (api, pel, ist) => {
   const laks = () => ist ? ist.kuasa('laksamana') : 0, catat = x => { const s = q(); s.log.unshift({ t: S().t, x }); s.log.length = Math.min(6, s.log.length); };
   const hati = n => S().restu = had(-20, 20, (S().restu || 0) + n), nama = n => { const s = S().plb; s.rep = had(-20, 20, s.rep + n); };
   // kapal yang sedang dipakai tak boleh mengiringi atau berdagang
-  const luar = { sibuk: () => 0 };
+  const luar = { sibuk: () => 0, meriam: () => 0 };
   const sibuk = j => { const s = q(); return s ? s.rosak.filter(r => r.j == j).length + (s.op ? s.op[j] : 0) + (s.temp && s.temp.di == 'muara' ? s.temp.n[j] : 0) + luar.sibuk(j) : 0; };
   const ada = () => aktif() ? { l: pel.iring(), p: Math.max(0, q().pjj - sibuk('p')), s: q().op || q().temp ? 0 : KG.filter(k => q().geng[k].st == 'khid').length } : { l: 0, p: 0, s: 0 };
   const kuasaN = n => bul(['l', 'p', 's'].reduce((a, j) => a + n[j] * (KAPAL[j].hp + KAPAL[j].pukul * 5), 0) * (.9 + .3 * laks())), kuasaG = (k, markas) => bul((q().geng[k].k * 6 + 4) * (markas ? 1.25 : 1) + (1.4 + q().geng[k].k * .95) * 5);
@@ -44,7 +44,7 @@ G.ARMADA = (api, pel, ist) => {
   function mulaT(di, g, n) { const s = q(), e = s.geng[g], lh = bul((e.k * 6 + 4) * (di == 'markas' ? 1.25 : 1)), hp = ['l', 'p', 's'].reduce((a, j) => a + n[j] * KAPAL[j].hp, 0); s.temp = { di, g, n: { l: n.l, p: n.p, s: n.s }, hp, hm: hp, lh, lm: lh, pus: 0, t: -5, niat: pilihNiat(g), tk: '', x: di == 'markas' ? 'Armada tiba di ' + GENG[g].markas + '.' : 'Kapal kita keluar menyambut lanun.' }; beri('tempur', { nama: GENG[g].nama, di }); }
   function taktik(t) { const b = aktif() && q().temp; if (!b) return { ok: false, sebab: 'Tiada pertempuran' }; if (t == 'undur') { tamatT('undur'); return { ok: true }; } if (!TAKTIK[t]) return { ok: false, sebab: 'Taktik tak sah' }; b.tk = b.tk == t ? '' : t; return { ok: true }; }
   function pusingan() { const s = q(), b = s.temp; b.pus++; const betul = KT.find(t => TAKTIK[t].kuat == b.niat); let t = b.tk; if (!t) t = rawak() < .38 + .5 * laks() ? betul : KT[Math.floor(rawak() * 3)]; const T = TAKTIK[t], a = T.kuat == b.niat ? [1.45, .45] : T.lemah == b.niat ? [.65, 1.25] : [1, .9];
-    const baki = b.hp / b.hm, kita = ['l', 'p', 's'].reduce((x, j) => x + b.n[j] * KAPAL[j].pukul, 0) * (.45 + .55 * baki) * (.9 + .3 * laks()) * a[0] * (.85 + rawak() * .3), dia = (1.4 + s.geng[b.g].k * .95) * (.45 + .55 * b.lh / b.lm) * a[1] * (.85 + rawak() * .3); b.lh = Math.max(0, b.lh - kita); b.hp = Math.max(0, b.hp - dia);
+    const baki = b.hp / b.hm, kita = ['l', 'p', 's'].reduce((x, j) => x + b.n[j] * KAPAL[j].pukul, 0) * (luar.meriam() ? 1.25 : 1) * (.45 + .55 * baki) * (.9 + .3 * laks()) * a[0] * (.85 + rawak() * .3), dia = (1.4 + s.geng[b.g].k * .95) * (.45 + .55 * b.lh / b.lm) * a[1] * (.85 + rawak() * .3); b.lh = Math.max(0, b.lh - kita); b.hp = Math.max(0, b.hp - dia);
     b.x = T.nama + (a[0] > 1 ? ' mengena tepat.' : a[0] < 1 ? ' tersalah langkah.' : ' bertahan seimbang.'); b.tk = ''; b.akhir = a[0] > 1 ? 1 : a[0] < 1 ? -1 : 0; b.niat = pilihNiat(b.g); if (b.lh < 1) tamatT('menang'); else if (b.hp < 1) tamatT('kalah'); else if (b.pus >= C.maks) tamatT('seri'); }
   function tamatT(h) { const s = q(), b = s.temp, g = s.geng[b.g], N = GENG[b.g], markas = b.di == 'markas', milik = b.n.l + b.n.p; s.temp = null; let x = '';
     // kapal rosak ikut bahagian kekuatan yang hilang; tewas di pangkalan musuh boleh hilang satu kapal

@@ -18,6 +18,11 @@ HELAI = {
  'D02_lancang': dict(id='DLT-007', k=3, b=2, sel=[S('d_lancang_0', 3, 1, 2.6, 395), S('d_lancang_1', 3, 1, 2.6, 395), S('d_lancang_7', 3, 1, 2.6, 395), S('d_lancang_6', 3, 1, 2.6, 395), S('d_lancang_5', 3, 1, 2.6, 395), S('d_lancang_gulung', 3, 1, 2.6, 395)]),
  'D02_ikon': dict(id='DLT-008', k=3, b=2, ikon=1, sel=[dict(sprite='ikon_' + n) for n in 'timah lada kain cengkih sutera tembikar'.split()]),
  'D03_utusan': dict(id='DLT-012', k=4, b=2, ikon=1, sel=[dict(sprite='utus_' + n) for n in 'pasai kedah pahang palembang jawa siam cina gujarat'.split()]),
+ 'D08_nau': dict(id='DLT-026', k=3, b=2, sel=[S('d_nau_' + a, 4, 1, 2.3, 390) for a in '0 1 7 6 5 gulung'.split()]),
+ 'D08_utusan': dict(id='DLT-027', k=4, b=2, ikon=1, sel=[dict(sprite=n) for n in 'kp_feringgi kp_jurubahasa kp_nakhoda utus_makassar utus_benggala utus_kalikut utus_kambay utus_guangzhou'.split()]),
+ 'D08_bandar': dict(id='DLT-028', k=3, b=2, ikon=1, sel=[dict(sprite='kt_' + n) for n in 'cina makassar benggala kalikut kambay feringgi'.split()]),
+ 'D08_ikon': dict(id='DLT-029', k=3, b=2, ikon=1, sel=[dict(sprite='ikon_' + n) for n in 'wangian permata muslin meriam pangkalan pengaruh'.split()]),
+ 'D08_adegan': dict(id='DLT-030', k=2, b=2, penuh=1, sel=[dict(sprite='adegan_' + n) for n in 'ribut pelabuhan feringgi gudang'.split()]),
  'D07_adegan': dict(id='DLT-023', k=2, b=2, penuh=1, sel=[dict(sprite='adegan_' + n) for n in 'kepung pecah bantu damai'.split()]),
  'D07_bandar': dict(id='DLT-024', k=2, b=2, ikon=1, sel=[dict(sprite='kt_' + n) for n in 'pasai kedah pahang palembang'.split()]),
  'D07_ikon': dict(id='DLT-025', k=3, b=2, ikon=1, sel=[dict(sprite='ikon_' + n) for n in 'bekal semangat ufti naung rampas ampun'.split()]),
@@ -82,7 +87,7 @@ for n in nak:
         nm = c['sprite']
         if g.get('ikon'): X, Y = i % k * w, i // k * h; ImageDraw.Draw(o).rounded_rectangle((X + 56, Y + 56, X + w - 56, Y + h - 56), 40, fill=(205, 205, 205)); sel.append(dict(sprite=nm, sel=[X, Y, w, h], kotak=[56, 56, w - 56, h - 56])); continue
         if g.get('penuh'):   # adegan penuh: langit, garis ufuk, kawasan selamat (potongan 3:2 hingga lebih rendah)
-            X, Y = i % k * w, i // k * h; e = ImageDraw.Draw(o); e.rectangle((X, Y, X + w, Y + h), fill=(176, 206, 214)); e.rectangle((X, Y + int(h * .36), X + w, Y + h), fill=(150, 170, 140)); J = {'kepung': [(.2, .22, .95, .58, 'kubu utuh'), (0, .74, 1, 1, 'tebing, khemah kita')], 'pecah': [(.05, .2, .38, .6, 'kubu'), (.62, .2, .95, .6, 'kubu'), (.38, .4, .62, .66, 'bahagian runtuh')], 'bantu': [(.05, .2, .5, .52, 'kota sahabat'), (.58, .5, .97, .84, 'khemah pengepung')], 'damai': [(.04, .1, .96, .5, 'serambi balai'), (.3, .56, .7, .86, 'tikar dan dulang')]}[nm[7:]]
+            X, Y = i % k * w, i // k * h; e = ImageDraw.Draw(o); e.rectangle((X, Y, X + w, Y + h), fill=(176, 206, 214)); e.rectangle((X, Y + int(h * .36), X + w, Y + h), fill=(150, 170, 140)); J = {'kepung': [(.2, .22, .95, .58, 'kubu utuh'), (0, .74, 1, 1, 'tebing, khemah kita')], 'pecah': [(.05, .2, .38, .6, 'kubu'), (.62, .2, .95, .6, 'kubu'), (.38, .4, .62, .66, 'bahagian runtuh')], 'bantu': [(.05, .2, .5, .52, 'kota sahabat'), (.58, .5, .97, .84, 'khemah pengepung')], 'ribut': [(.25, .28, .75, .8, 'jong kita condong, ombak')], 'pelabuhan': [(0, .22, .55, .6, 'gudang dan jeti'), (.55, .4, .97, .8, 'jong berlabuh')], 'feringgi': [(.5, .18, .96, .66, 'nau berlabuh'), (.04, .5, .5, .86, 'pengkalan dan hadiah')], 'gudang': [(.04, .2, .96, .84, 'rak barang mewah, lantai di tengah kosong')], 'damai': [(.04, .1, .96, .5, 'serambi balai'), (.3, .56, .7, .86, 'tikar dan dulang')]}[nm[7:]]
             for a, b_, c2, d, t in J: e.rectangle((X + a * w, Y + b_ * h, X + c2 * w, Y + d * h), fill=(120, 112, 96), outline=(60, 50, 40), width=3); e.text((X + a * w + 12, Y + b_ * h + 10), t, fill=(255, 255, 255))
             e.rectangle((X + 6, Y + h * .1, X + w - 6, Y + h * .9), outline=(0, 90, 255), width=3); sel.append(dict(sprite=nm, sel=[X, Y, w, h], kotak=[0, 0, w, h])); continue
         if g.get('orang'):   # patung mudah: kotak badan, tapak kaki di sauh
@@ -99,7 +104,7 @@ for n in nak:
         from scipy import ndimage as nd
         m = np.asarray(isi.getchannel('A')) > 0; l, j = nd.label(m, np.ones((3, 3))); s = np.bincount(l.ravel()); s[0] = 0; m = (s > 30)[l]; r = np.asarray(isi).copy(); r[..., 3] = m * 255; isi = Image.fromarray(r)
         K0 = kotak(m); assert K0[0] > 20 and K0[1] > 20 and K0[2] < w - 20 and K0[3] < h - 20, (nm, K0, w, h)
-        kpl = nm.startswith(('d_lancang', 'd_jong', 'd_lanun', 'd_penjajap'))
+        kpl = nm.startswith(('d_lancang', 'd_jong', 'd_lanun', 'd_penjajap', 'd_nau'))
         if not kpl: e.polygon(bl, outline=(255, 255, 255, 255), width=3)
         cell.alpha_composite(isi); e = ImageDraw.Draw(cell); kpl or e.line([bl[0], bl[3], bl[2]], fill=(255, 255, 255, 255), width=2)
         info = dict(sprite=nm, sel=[X, Y, w, h], kotak=K0, pusat=[cx, cy], tapak=[a, d2], petak=max(a, d2), px_seunit=u, berlian=[[round(v, 1) for v in t] for t in bl])

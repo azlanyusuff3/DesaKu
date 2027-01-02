@@ -18,7 +18,7 @@ G.DARAT = (api, pel, alam, ist, arm) => {
   const S = () => api.S(), D = api.D, q = () => S().drt, beri = api.beri, P = G.PETA, N = P.N, no = Number.isFinite, B = D.BANGUNAN;
   const rawak = () => { const s = q(); s.sd = Math.imul(s.sd ^ (s.sd >>> 15), 2246822519) + 0x6d2b79f5 | 0; return ((s.sd ^ (s.sd >>> 13)) >>> 0) / 4294967296; };
   const asal = () => ({ v: 1, sd: 6121, sejuk: C.mula, pas: [], latih: null, siasat: 'pagar', serang: null, hp: {}, ptk: [], menang: 0, rompak: 0, log: [] });
-  const luar = { pas: () => 0 };
+  const luar = { pas: () => 0, meriam: () => 0 };
   const aktif = () => !!q(), ada = k => S().b.find(b => b.k == k && api.pintu(b).length), berek = () => ada('berek'), hadP = () => S().tahap >= 3 ? C.hadB : C.had, sel = u => Math.floor(u.y) * N + Math.floor(u.x);
   const catat = x => { const s = q(); s.log.unshift({ t: S().t, x }); s.log.length = Math.min(6, s.log.length); };
   // ---------- medan laluan: kos dari setiap petak ke matlamat
@@ -52,7 +52,7 @@ G.DARAT = (api, pel, alam, ist, arm) => {
       if (g.pagar[h]) { u.a = 3; u.pg = h; s.hp[h] = (s.hp[h] ?? (g.jalan[h] ? C.pintu : C.pagar)) - d.pagar * dt; if (s.hp[h] <= 0) { const L = api.runtuh(h); for (const i of L) { delete s.hp[i]; if (!s.ptk.includes(i)) s.ptk.push(i); } beri('pagarPecah', { x: h % N, y: h / N | 0, jumlah: L.length }); return; } } else gerak(u, h, d.v * (undur ? 1.3 : 1), dt); }
     const hidup = X.filter(u => u.tg <= 0), lepas = !undur && hidup.some(u => dM[sel(u)] < dM[r.tahan] - 6);   // musuh dah melepasi titik tahan: kejar
     for (const p of K) { const d = PASUKAN[p.j]; let m = null, jm = 99; for (const u of hidup) { const e = beza(u, p); if (e < jm) { jm = e; m = u; } } p.a = 0; if (m && jm <= d.r) { pukul(m, d.d * C.rentak * gd * (d.lawan == m.j ? 1.5 : 1) * dt); p.a = 1; continue; } let t = s.siasat == 'serbu' ? m ? sel(m) : r.src : s.siasat == 'gudang' ? tuju()[0] : r.tahan; if (m && (d.r < 3 && jm < 4.5 || lepas)) t = sel(m); if (undur && s.siasat != 'serbu') continue; let dk = jarak([t], 0); if (dk[sel(p)] > 1e8) { t = r.tahan; dk = jarak([t], 0); } if (dk[sel(p)] > 1e8) continue; const h = seterusnya(p, dk); gerak(p, h, d.v, dt); }
-    for (const b of S().b) if (b.k == 'kawal' && b.w > 0) { const o = { x: b.x + 1, y: b.y + 1 }; let m = null, jm = C.menara[0]; for (const u of hidup) { const e = beza(u, o); if (e < jm) { jm = e; m = u; } } if (m) pukul(m, C.menara[1] * C.rentak * dt); }
+    for (const b of S().b) if (b.k == 'kawal' && b.w > 0) { const o = { x: b.x + 1, y: b.y + 1 }; let m = null, jm = C.menara[0]; for (const u of hidup) { const e = beza(u, o); if (e < jm) { jm = e; m = u; } } if (m) pukul(m, C.menara[1] * (luar.meriam() ? 1.6 : 1) * C.rentak * dt); }
     for (const [u, n] of kena) u.hp -= n; const mati = K.filter(p => p.hp <= 0); if (mati.length) { s.pas = K.filter(p => p.hp > 0); for (const p of mati) beri('gugur', { nama: PASUKAN[p.j].nama }); } r.L = X.filter(u => u.hp > 0 && !(undur && beza(u, { x: r.src % N + .5, y: (r.src / N | 0) + .5 }) < 1.2));
     if (!r.L.length) return tamat(); if (undur) { if (r.t <= 0) tamat(); return; } if (r.rp >= C.rampas) return rampas(); if (r.L.reduce((a, u) => a + u.hp, 0) < r.hm * .25 || r.umur > 400) { r.f = 'undur'; r.t = C.undur; beri('daratUndur', { nama: r.nama }); } }
   // ---------- baiki pagar

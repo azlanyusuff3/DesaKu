@@ -1,5 +1,5 @@
 // node prosperia/uji/sim.test.js
-const a = require('assert'); require('../peta.js'); require('../data.js'); require('../data_daulat.js'); require('../pelabuhan.js'); require('../alam.js'); require('../istana.js'); require('../armada.js'); require('../darat.js'); require('../ekspedisi.js'); require('../sim.js'); const M = SIM, D = DATA; let n = 0; const uji = (t, f) => { f(); n++; console.log('ok', t); };
+const a = require('assert'); require('../peta.js'); require('../data.js'); require('../data_daulat.js'); require('../pelabuhan.js'); require('../alam.js'); require('../istana.js'); require('../armada.js'); require('../darat.js'); require('../ekspedisi.js'); require('../jauh.js'); require('../sim.js'); const M = SIM, D = DATA; let n = 0; const uji = (t, f) => { f(); n++; console.log('ok', t); };
 const jum = g => { let q = 0; for (const b of M.S.b) q += (b.s[g] || 0) + (b.o[g] || 0); for (const k of M.S.k) if (k.g == g) q += k.n; return q; };
 const mainkan = s => { for (let i = 0; i < s / D.LANGKAH; i++) M.langkah(); };
 const asas = () => { M.baru(); a(M.binaan('sawah', 30, 34).ok, JSON.stringify(M.semak('sawah', 30, 34))); a(M.binaan('kilangpadi', 19, 31).ok); };

@@ -15,13 +15,64 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D08: across the ocean (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-026 | `D08_nau.png` | `guides/D08_nau_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-027 | `D08_utusan.png` | `guides/D08_utusan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-028 | `D08_bandar.png` | `guides/D08_bandar_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-029 | `D08_ikon.png` | `guides/D08_ikon_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-030 | `D08_adegan.png` | `guides/D08_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+
+Draw in this order. All sheets: exactly 1536 x 1024, opaque, no text, no flags, no crosses, crescents, coats of arms or other religious or national symbols. All people are fictional. Every sheet except DLT-030 uses a flat #FF00FF background with clean edges and no pink or purple.
+
+### DLT-026: `D08_nau.png`, the Feringgi ship (3 x 2)
+
+Same rules, cell order and mirroring as DLT-013: 1 bow down-right, 2 toward the viewer, 3 right, 4 up-right, 5 away, 6 as cell 1 with all sails furled. Hull, castles, three masts and waterline within 4 px of the guide. No water, wake, shadow or people.
+
+It must look foreign beside every Melaka ship: a tall, heavy, rounded dark-tarred hull, high stern castle with two levels, smaller bow castle, a bowsprit, two **square** plain cream sails on the fore and main masts and one triangular sail at the stern. Three closed gun ports a side with small bronze muzzles. Sails completely plain. No gold gunwale, no green or red strake, no woven-mat sails.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Length guide | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_nau_0` | 0, 0, 512, 512 | 4 x 1 | 2.3 | (256, 390) | (72, 335), (146, 298), (440, 445), (366, 482) | 89, 146, 411, 455 | none |
+| 2 | `d_nau_1` | 512, 0, 1024, 512 | 4 x 1 | 2.3 | (768, 390) | (584, 335), (658, 298), (952, 445), (878, 482) | 695, 123, 841, 482 | none |
+| 3 | `d_nau_7` | 1024, 0, 1536, 512 | 4 x 1 | 2.3 | (1280, 390) | (1096, 335), (1170, 298), (1464, 445), (1390, 482) | 1094, 158, 1497, 409 | none |
+| 4 | `d_nau_6` | 0, 512, 512, 1024 | 4 x 1 | 2.3 | (256, 902) | (72, 847), (146, 810), (440, 957), (366, 994) | 89, 675, 411, 967 | none |
+| 5 | `d_nau_5` | 512, 512, 1024, 1024 | 4 x 1 | 2.3 | (768, 902) | (584, 847), (658, 810), (952, 957), (878, 994) | 695, 660, 841, 994 | none |
+| 6 | `d_nau_gulung` | 1024, 512, 1536, 1024 | 4 x 1 | 2.3 | (1280, 902) | (1096, 847), (1170, 810), (1464, 957), (1390, 994) | 1113, 671, 1435, 967 | none |
+
+### DLT-027: `D08_utusan.png`, people from across the ocean (4 x 2, cells 384 x 512)
+
+Portrait rules, painter, light and framing exactly as DLT-012 and DLT-014. Dignified, calm, covered and modest. At least 12 px of magenta above every headdress. Period clothing, not caricature, and no weapon in hand.
+
+1. `kp_feringgi`: sea captain about 45, pale weathered face, short brown beard, dark wool doublet with a plain white collar, flat dark cap. 2. `kp_jurubahasa`: interpreter about 35, local man, grey headcloth, plain cream robe, writing board and reed pen held at the chest. 3. `kp_nakhoda`: Melaka jong master about 50, sun-dark, white moustache, deep blue headcloth, brown jacket, brass compass bowl in one hand. 4. `utus_makassar`: man about 40, tall folded dark red headcloth, checked red and black cloth over the shoulder. 5. `utus_benggala`: woman merchant about 38, fine white muslin veil over dark hair, green dress, silver necklace. 6. `utus_kalikut`: man about 48, trimmed black beard, cream turban, white cotton shawl with a narrow gold edge, pearl earring. 7. `utus_kambay`: Arab perfume merchant about 55, grey beard, white turban, sand-coloured robe, small glass vial in hand. 8. `utus_guangzhou`: port official about 42, thin moustache, black gauze cap, plain teal robe with a round collar.
+
+### DLT-028: `D08_bandar.png`, far ports (3 x 2, cells 512 x 512)
+
+Same model-town rules as DLT-024: compact isometric diorama on a clean-edged piece of ground, at least 20 px of magenta on every side, no people, recognisable at 90 px.
+
+1. `kt_cina`: grey-tiled curved-roof customs hall, red pillars, stone quay, a small garden wall. 2. `kt_makassar`: tall stilt houses with steep crossed-end gables, spice sacks drying on mats, palm grove. 3. `kt_benggala`: brick hall with a gently curved roof, weaving sheds with long white cloth drying, river bank. 4. `kt_kalikut`: whitewashed warehouses with red-brown tiled roofs, pepper heaps, coconut palms, sandy beach. 5. `kt_kambay`: sandstone trading hall with carved balconies, rows of cloth bales, a stepped water tank. 6. `kt_feringgi`: a small square fort of rough stone with one low round corner tower, a timber gate, two bronze cannon and a plain warehouse, beside a palm.
+
+### DLT-029: `D08_ikon.png`, six icons (3 x 2, cells 512 x 512)
+
+Exactly the style, outline and scale of `D02_ikon.png` and `D07_ikon.png`, readable at 40 px.
+
+1. `ikon_wangian`: two small glass perfume flasks with a dish of resin. 2. `ikon_permata`: open pouch of cut red, blue and green gems. 3. `ikon_muslin`: folded stack of very fine white cloth with a thin gold edge. 4. `ikon_meriam`: bronze cannon on a simple timber carriage with three iron balls. 5. `ikon_pangkalan`: small timber warehouse with a jetty and two bales. 6. `ikon_pengaruh`: brass compass bowl on a rolled sea chart with plain coastline lines and no writing.
+
+### DLT-030: `D08_adegan.png`, four panel scenes (2 x 2, cells 768 x 512)
+
+Same rules as DLT-023: **no magenta**, each cell a complete scene to every edge, no border, important things inside the blue frame, readable at 360 x 200 px, no people in close-up.
+
+1. `adegan_ribut`: our three-masted jong with woven-mat sails leaning through steep dark green waves, heavy rain cloud on one side and a band of light on the horizon. Dramatic but not sinking. 2. `adegan_pelabuhan`: a busy foreign harbour at golden hour: warehouses and a stone quay on the left, our jong with sails furled moored on the right, bales and jars on the quay. 3. `adegan_feringgi`: the tall dark ship from DLT-026 with plain cream square sails anchored off Melaka beach, seen past a timber jetty with a chest, folded cloth and a small bronze cannon as gifts. Uneasy late light. 4. `adegan_gudang`: inside a timber warehouse: shelves and mats with silk rolls, blue and white porcelain, clove baskets and perfume jars, sun through slats, the middle of the floor clear.
+
 ## DAULAT batch D07: expeditions and provinces (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-023 | `D07_adegan.png` | `guides/D07_adegan_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-024 | `D07_bandar.png` | `guides/D07_bandar_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-025 | `D07_ikon.png` | `guides/D07_ikon_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-023 | `D07_adegan.png` | `guides/D07_adegan_guide.png` | INTEGRATED (2027-01-02, version 1.7.0) |
+| DLT-024 | `D07_bandar.png` | `guides/D07_bandar_guide.png` | INTEGRATED (2027-01-02, version 1.7.0) |
+| DLT-025 | `D07_ikon.png` | `guides/D07_ikon_guide.png` | INTEGRATED (2027-01-02, version 1.7.0) |
 
 Draw in this order. All sheets: exactly 1536 x 1024, opaque, no text, no flags or banners with symbols, no logos. Everything is a fictional game scenario set around 1400 to 1450. Buildings are timber, bamboo, thatch, packed earth and a little rough stone. No European castles, brick battlements, domes or modern objects.
 
