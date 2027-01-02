@@ -23,6 +23,7 @@ Game bina bandar dan empayar maritim Melayu, latar sekitar 1400. Dibina atas enj
 | `laut.js` | Pintasan di laut, konvoi, perang diisytihar, penaja lanun, rusuhan luar dan hadiah sahabat (`S.lt`) |
 | `bandar.js` | Terusan (`S.tr`), tahap rumah, tukang besi, pustaka, penjara dan taman |
 | `zaman.js` | Empat peristiwa zaman dan pangkalan pesaing (`S.zmn`) |
+| `kehidupan.js` | Babak harian penduduk: halaman, pasar, pengkalan. Hiasan sahaja, tak menulis simulasi atau simpanan |
 | `muzik.js` | Muzik dan bunyi alam dijana dengan Web Audio, tiada fail bunyi |
 | `pindah.js` | Kod simpanan untuk pindah telefon: mampat, semak, tapis |
 | `panduan.js` | Teks Buku panduan |

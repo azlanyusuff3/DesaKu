@@ -1,6 +1,6 @@
 # DAULAT: apa yang belum ada
 
-Dikemas kini 2027-01-02, versi 2.4.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
+Dikemas kini 2027-01-02, versi 2.5.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
 
 ## Siap dalam 2.4.0
 - [x] 17. Muzik latar dan bunyi alam
@@ -30,3 +30,13 @@ Dikemas kini 2027-01-02, versi 2.4.0. Claude kemas kini fail ini setiap pusingan
 
 ## A. Perlu sebelum dianggap siap
 - [ ] 1. Ujian pada iPhone dan Safari sebenar
+
+## B. Kehidupan Melaka (arah baru, DAULAT_KEHIDUPAN_CLAUDE.md)
+- [x] 20. Pusingan pertama: penjadual babak, halaman rumah, pasar dan pengkalan dengan lukisan sedia ada
+- [ ] 21. D14 halaman rumah: 16 orang baru, haiwan, gasing, sepak raga, batu seremban, tali, menyapu, belah kayu, memasak (menunggu lukisan)
+- [ ] 22. D15 pasar dan warung: penjual dan pembeli sebenar, serahan barang, waktu sibuk
+- [ ] 23. D16 pengkalan: angkat dan letak muatan, timbunan, kerani, pedati lembu berbingkai penuh
+- [ ] 24. D17 kerja seluruh bandar
+- [ ] 25. D18 haiwan dan pertemuan spontan
+- [ ] 26. D19 masa, cuaca dan keadaan negeri
+- [ ] 27. Sekurang-kurangnya 80 orang berlainan (sekarang 19, pelan dalam prosperia/art/WATAK.md)
