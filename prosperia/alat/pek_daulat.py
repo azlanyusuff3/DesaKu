@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 D = os.path.dirname(os.path.abspath(__file__)); G = D + '/../gambar'; A = D + '/../art/sumber'; B = '/tmp/bake'; K = 2.5
 # pose tunduk yang dilukis sedikit besar: kepala disamakan dengan bingkai berdiri orang yang sama
-SKALA = dict(wt_awang_7=.8, wt_kakmas_7=.88, wt_pakngah_7=.86, wt_intan_6=.86, wt_intan_7=.86, wt_pakda_6=.89, wt_pakda_7=.89, wt_saad_7=.82, wt_daud_7=.93)
+SKALA = dict(wt_awang_7=.8, wt_kakmas_7=.88, wt_pakngah_7=.86, wt_intan_6=.86, wt_intan_7=.86, wt_pakda_6=.89, wt_pakda_7=.89, wt_saad_7=.82, wt_daud_7=.93, wt_tukdin_6=1.07, pr_landasan_1=1.28)
 # kain biru yang termakan semasa latar dibuang: [sel], baris atas dan bawah yang ditampal dengan warna kain di sebelahnya
 TAMPAL = {**{f'wt_ahsin_{i}': (60, 208) for i in range(8)}, **{f'wt_bakar_{i}': (116, 205) for i in range(8)}, 'wt_maksu_2': (80, 155)}
 def tampal(im, x, y, y0, y1):

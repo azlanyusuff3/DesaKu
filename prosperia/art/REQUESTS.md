@@ -15,15 +15,58 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D18: animals and chance meetings (approved 2027-01-03)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-083 | `D18_orang_a.png` | `guides/D18_orang_a_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-084 | `D18_orang_b.png` | `guides/D18_orang_b_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-085 | `D18_burung.png` | `guides/D18_burung_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-086 | `D18_ternak.png` | `guides/D18_ternak_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-087 | `D18_prop.png` | `guides/D18_prop_guide.png` | APPROVED_FOR_CHATGPT |
+
+All general rules, the row and column table and the mirroring rule of batch D14 apply. D17 was the best batch so far: keep that skin, outline and finish. Lessons from D17:
+
+1. **Cells 7 and 8 always face the same way as cell 1** (to the right). Tijah turned to the left in cell 8, so only one of her two weaving poses can be used.
+2. **Objects in one growing or changing set keep the same scale.** The hot anvil was smaller than the cold one because its sparks were counted in the box. Sparks, steam and flames may leave the grey box, but the object itself never shrinks.
+
+### DLT-083: `D18_orang_a.png`
+
+1. `lajis`, buffalo boy about 12, sunburnt, messy hair, small palm-leaf hat hanging on his back, torn mud-coloured shirt, short checked sarong. 7: tugging a short lead rope. 8: waving.
+2. `pawang`, elephant handler about 50, calm, silver earring, dark green headcloth, sleeveless brown vest, blue-grey waist cloth, short wooden guide stick in the sash (no sharp hook). 7: pointing the way. 8: stroking his chin.
+3. `seri`, bride about 22, gold-yellow songket blouse and sarong, flower headpiece, thin gold-coloured necklace, modest and serene. 7: sitting on her heels, hands in her lap. 8: standing, hands folded.
+4. `hashim`, groom about 24, folded yellow headcloth, deep red tunic, songket waist cloth, sheathed kris. 7: sitting cross-legged. 8: standing, arms folded politely low.
+
+### DLT-084: `D18_orang_b.png`
+
+1. `munah`, wedding guest about 42, cheerful, full figure, plum blouse, green flowered sarong, shawl over one shoulder. 7: offering a small covered tray. 8: laughing.
+2. `jusoh`, wedding guest about 57, round belly, white cap of folded cloth, mustard tunic, striped sarong. 7: sitting cross-legged and talking. 8: laughing.
+3. `buyung`, musician about 34, dreamy, moustache, dark blue headcloth, cream tunic. 7 and 8: sitting with an upright three-string rebab, bow to the right, then to the left. The fiddle stays in the same place.
+4. `nadir`, lost merchant from Persia about 45, tall, neat brown beard, tall wrapped turban, travel-worn rose-brown coat, shoulder bag. 7: pointing with a puzzled look. 8: both hands open, asking.
+
+### DLT-085: `D18_burung.png` (8 x 4, cells 192 x 256)
+
+Rows: 1 `bangau` white egret. 2 `merpati` grey-green pigeon. 3 `pipit` small brown sparrow. 4 `rama` one yellow and black butterfly. All face right.
+Cells of rows 1 to 3: 1 standing, 2 pecking, 3 perching with feathers settled, 4 flying with wings up, 5 flying with wings level, 6 flying with wings down, 7 gliding, 8 landing with legs forward and wings spread. Body size stays the same in all cells. In the flying cells the lowest point of the bird still rests on the blue cross line, as in the guide. The game lifts it into the air.
+Cells of row 4: 1 resting, wings closed. 2 resting, wings open. 3 to 5 flying seen from the front left: wings up, level, down. 6 to 8 flying seen from the side: up, level, down.
+
+### DLT-086: `D18_ternak.png` (4 x 4, cells 384 x 256)
+
+Same 2:1 isometric view and the same walk phases as `D16_pedati.png`. Row 1 dark grey water buffalo walking to the lower right. Row 2 the same buffalo to the upper right, seen from behind. Row 3 working elephant with a plain cloth and rope harness, no rider, lower right. Row 4 the same elephant, upper right. Columns: near front leg forward, legs passing, far front leg forward, legs passing. Body, head and harness stay within 2 px. Only legs, tail and ear tips move. The buffalo has no plough and no yoke. The elephant is calm, with short natural tusks.
+
+### DLT-087: `D18_prop.png` (6 x 4, cells 256 x 256)
+
+Rules of DLT-061. Order, left to right, top to bottom: 1 `pr_pelamin` small wooden wedding seat for two with yellow cloth. 2 `pr_bungamanggar` pole with coconut-palm streamers. 3 `pr_nasikunyit` tiered yellow rice on a stand. 4 `pr_dulanghantaran` gift trays. 5 `pr_hidangan` row of food on banana leaves. 6 `pr_tikarkenduri` long woven mat in 2:1 isometric view. 7 `pr_periukbesar_0` large cooking pot on stones, no fire. 8 `pr_periukbesar_1` same pot with fire and steam. 9 `pr_kompang` two hand drums. 10 `pr_gong` bronze gong on a carved frame. 11 `pr_rebab` rebab leaning on its stand. 12 `pr_payungiring` open yellow ceremonial umbrella on a pole. 13 `pr_tanduk` fallen coconut frond. 14 `pr_palung` wooden water trough. 15 `pr_rumputikat` bundle of cut grass. 16 `pr_sarangburung` nest with three eggs. 17 `pr_pacak` tethering post with a rope loop. 18 `pr_tali` loose rope on the ground. 19 `pr_bekalan` merchant's travel bundle. 20 `pr_petalipat` folded cloth map, no readable marks. 21 `pr_tangga2` leaning bamboo ladder. 22 `pr_atapikat` tied roof thatch. 23 `pr_kayubaiki` repair poles and a mallet. 24 `pr_bungatabur` scattered flower petals.
+
 ## DAULAT batch D17: work around town (approved 2027-01-03)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-078 | `D17_kerja_a.png` | `guides/D17_kerja_a_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-079 | `D17_kerja_b.png` | `guides/D17_kerja_b_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-080 | `D17_kerja_c.png` | `guides/D17_kerja_c_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-081 | `D17_kerja_d.png` | `guides/D17_kerja_d_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-082 | `D17_prop.png` | `guides/D17_prop_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-078 | `D17_kerja_a.png` | `guides/D17_kerja_a_guide.png` | INTEGRATED (2027-01-03, version 3.3.0) |
+| DLT-079 | `D17_kerja_b.png` | `guides/D17_kerja_b_guide.png` | INTEGRATED (2027-01-03, version 3.3.0) |
+| DLT-080 | `D17_kerja_c.png` | `guides/D17_kerja_c_guide.png` | INTEGRATED (2027-01-03, version 3.3.0) |
+| DLT-081 | `D17_kerja_d.png` | `guides/D17_kerja_d_guide.png` | INTEGRATED (2027-01-03, version 3.3.0) |
+| DLT-082 | `D17_prop.png` | `guides/D17_prop_guide.png` | INTEGRATED (2027-01-03, version 3.3.0) |
 
 All general rules, the row and column table and the mirroring rule of batch D14 apply. Lessons from D16:
 

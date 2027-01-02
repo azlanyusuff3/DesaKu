@@ -4,7 +4,7 @@ One row in `kehidupan.js` (`WATAK`) makes a person available. A person whose spr
 
 ## In the game today
 
-61 painted people used by the daily-life scheduler: the sixteen each of D14, D15 and D16, and `budak`, `dara`, `abu`, `lelaki`, `perempuan`, `senah`, `aina`, `petani`, `datuk`, `baldi`, `kuli`, `saudagar`, `pelajar`. Six more appear only in special events: `payung`, `tabib`, `gendang`, `bunga`, `tari`, `pengawal`. The recoloured walkers on ordinary routes are interim and do not count. They leave as painted people arrive.
+77 painted people used by the daily-life scheduler: the sixteen each of D14, D15, D16 and D17, and `budak`, `dara`, `abu`, `lelaki`, `perempuan`, `senah`, `aina`, `petani`, `datuk`, `baldi`, `kuli`, `saudagar`, `pelajar`. Six more appear only in special events: `payung`, `tabib`, `gendang`, `bunga`, `tari`, `pengawal`. The recoloured walkers on ordinary routes are interim and do not count. They leave as painted people arrive.
 
 ## Rollout
 
@@ -15,7 +15,7 @@ One row in `kehidupan.js` (`WATAK`) makes a person available. A person whose spr
 | D15 | market, food stall | Daud, Halimah, Saad, Zainab, Osman, Minah, Kassim, Lela (sellers); Rokiah, Timah, Deris, Bakar, Tok Ki, Amat, Karim, Ah Sin (buyers and visitors) | 51 |
 | D16 | jetty, road | Mamat, Salim, Kalsom, Ujang (porters, empty and loaded); Leman, Sudin, Rahim, Biajid (ship and customs); Pak Long, Seman, Yunus, Mak Ngah (river); Dolah, Yusof, Som, Jali (road and quay) | 67 |
 | D17 | work | Jamilah, Hamid (field); Tuk Din, Ali (forge); Musa, Ismail, Tahir, Wahab (timber); Yam, Tijah, Uda, Lebai (craft, garden, teaching); Aman, Hawa (pupils); Ranggi, Sabri (silat) | 83 |
-| D18 | encounters | buffalo boy, elephant handler, bride, groom, two wedding guests, musician with rebab, lost merchant | 91 |
+| D18 | encounters | Lajis (buffalo boy), Pawang (elephant handler), Seri and Hashim (bride and groom), Munah and Jusoh (guests), Buyung (rebab), Nadir (lost merchant) | 91 |
 | D19 | visitors, time and weather | Javanese, Gujarati, Chinese, Tamil and Bugis visitors, lamp lighter, night watchman, court lady, court page, flood helper | 101 |
 
 Common roles always get at least two builds. Each person differs from neighbours in at least three of: height, build, headwear, sleeve, lower garment, main colour, posture, tool.

@@ -1,6 +1,6 @@
 # DAULAT: apa yang belum ada
 
-Dikemas kini 2027-01-03, versi 3.2.1. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
+Dikemas kini 2027-01-03, versi 3.3.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
 
 ## Siap dalam 2.4.0
 - [x] 17. Muzik latar dan bunyi alam
@@ -36,10 +36,10 @@ Dikemas kini 2027-01-03, versi 3.2.1. Claude kemas kini fail ini setiap pusingan
 - [x] 21. D14 halaman rumah: 16 orang baru, haiwan, gasing, sepak raga, batu seremban, tali, menyapu, belah kayu, menganyam, memasak
 - [x] 22. D15 pasar dan gerai makan: lapan lapak, tawar-menawar, serahan bungkusan, penjaja kuih, budak suruhan, tetamu asing, pagi sibuk
 - [x] 23. D16 pengkalan: angkat dan letak muatan, timbunan naik turun, kerani, pegawai timbang, nakhoda, keluarga nelayan, pedati lembu berbingkai penuh
-- [ ] 24. D17 kerja seluruh bandar (menunggu lukisan DLT-078 hingga 082)
-- [ ] 25. D18 haiwan dan pertemuan spontan
+- [x] 24. D17 kerja seluruh bandar: sawah, tukang besi, gergaji, bengkel, limbungan, tembikar, tenun, siram, mengaji, silat
+- [ ] 25. D18 haiwan dan pertemuan spontan (menunggu lukisan DLT-083 hingga 087)
 - [ ] 26. D19 masa, cuaca dan keadaan negeri
-- [ ] 27. Sekurang-kurangnya 80 orang berlainan (sekarang 67, jadi 83 selepas D17, pelan dalam prosperia/art/WATAK.md)
+- [x] 27. Sekurang-kurangnya 80 orang berlainan (sekarang 83, jadi 91 selepas D18, pelan dalam prosperia/art/WATAK.md)
 
 ## Alam Melaka (mulai versi 3.0.0, ikut DAULAT_ALAM_MELAKA_CLAUDE.md)
 
