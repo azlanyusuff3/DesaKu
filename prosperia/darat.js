@@ -19,7 +19,7 @@ G.DARAT = (api, pel, alam, ist, arm) => {
   const S = () => api.S(), D = api.D, q = () => S().drt, beri = api.beri, P = G.PETA, N = P.N, no = Number.isFinite, B = D.BANGUNAN;
   const rawak = () => { const s = q(); s.sd = Math.imul(s.sd ^ (s.sd >>> 15), 2246822519) + 0x6d2b79f5 | 0; return ((s.sd ^ (s.sd >>> 13)) >>> 0) / 4294967296; };
   const asal = () => ({ v: 1, sd: 6121, sejuk: C.mula, pas: [], latih: null, siasat: 'pagar', serang: null, hp: {}, ptk: [], menang: 0, rompak: 0, log: [] });
-  const luar = { pas: () => 0, meriam: () => 0 };
+  const luar = { pas: () => 0, meriam: () => 0, besi: () => 1 };
   const aktif = () => !!q(), ada = k => S().b.find(b => b.k == k && api.pintu(b).length), berek = () => ada('berek'), hadP = () => S().tahap >= 3 ? C.hadB : C.had, sel = u => Math.floor(u.y) * N + Math.floor(u.x);
   const catat = x => { const s = q(); s.log.unshift({ t: S().t, x }); s.log.length = Math.min(6, s.log.length); };
   // ---------- medan laluan: kos dari setiap petak ke matlamat
@@ -34,7 +34,7 @@ G.DARAT = (api, pel, alam, ist, arm) => {
   function latih(j) { const m = perluP(j); if (m) return { ok: false, sebab: m }; const d = PASUKAN[j]; S().wang -= d.kos; if (d.papan) api.ambil('papan', d.papan); q().latih = { j, t: d.t }; return { ok: true }; }
   function bubar(id) { const s = q(); if (!s || s.serang) return { ok: false, sebab: 'Tunggu serangan tamat' }; const n = s.pas.length; s.pas = s.pas.filter(p => p.id != id); return n == s.pas.length ? { ok: false, sebab: 'Pasukan tiada' } : { ok: true }; }
   function setSiasat(k) { if (!aktif() || !SIASAT[k]) return { ok: false, sebab: 'Tak boleh sekarang' }; q().siasat = k; return { ok: true }; }
-  const ganda = () => (.9 + .3 * (ist ? ist.kuasa('panglima') : 0)) * (ada('gelanggang') ? 1.15 : 1);
+  const ganda = () => (.9 + .3 * (ist ? ist.kuasa('panglima') : 0)) * (ada('gelanggang') ? 1.15 : 1) * luar.besi();
   const kuasa = L => bul(L.reduce((a, p) => { const d = PASUKAN[p.j] || MUSUH[p.j]; return a + (p.hp ?? d.hp) + d.d * 9 * (d.r > 3 ? 1.3 : 1); }, 0)), upah = () => aktif() ? q().pas.length * C.upah : 0;
   // ---------- pendaratan
   function sasaran() { const g = api.grid(), L = S().b.filter(b => ['gudang', 'pasar'].includes(b.k) && api.pintu(b).length); return L.sort((a, b) => Object.values(b.s).reduce((x, y) => x + y, 0) - Object.values(a.s).reduce((x, y) => x + y, 0) || a.id - b.id)[0]; }

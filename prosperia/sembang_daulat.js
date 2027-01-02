@@ -138,6 +138,10 @@ const T = [
   { id: 'e_negeri', e: 'negeriBaru', p: 6, r: 500, m: [[['lina', 'Ada utusan baru lagi! Bahasa dia lain, tapi senyum dia sama', 0], ['senah', 'Kalau dah senyum, mesti dah lapar', 1]]] },
   { id: 'e_penaja', e: 'penaja', p: 8, r: 600, m: [[['farid', 'Patut la lanun tu kapal dia baru je. Ada orang bayar rupanya', 0]]] },
   { id: 'e_besar', e: 'kapalBesar', p: 8, r: 300, m: [[['din', 'Kapal baru kita turun air tadi. Satu muara jadi beralun', 0], ['farid', 'Saya yang tarik tali. Tangan dah macam tali', 0]]] },
+  { id: 'e_zaman', e: 'zamanTiba', p: 12, r: 200, m: [[['yati', 'Semua orang berlari ke kuala. Ada berita besar!', 0], ['abu', 'Seumur hidup pakcik, baru sekali nampak macam ni', 2]]] },
+  { id: 'e_zamant', e: 'zamanTamat', p: 12, r: 200, m: [[['senah', 'Mak cik kira anak cucu dulu, lepas tu baru mak cik nangis', 1], ['aina', 'Semua ada, mak cik. Semua ada', 1]]] },
+  { id: 'e_saing', e: 'saingMula', p: 7, r: 500, m: [[['din', 'Dengar kata ada orang lain buka gudang sebelah gudang kita kat seberang sana', 0], ['farid', 'Takpe. Lada kita lagi wangi', 0]]] },
+  { id: 'e_terusan', e: 'terusan', p: 6, r: 900, m: [[['abu', 'Air dah sampai ke sawah. Tak payah pikul lagi', 1], ['lina', 'Anak-anak dah terjun dulu sebelum padi dapat air', 1]]] },
   // ---- sembang kosong
   { id: 's_hujan', p: 1, r: 1500, m: [[['yati', 'Siapa jemur kain kat tepi pasar? Langit gelap tu', 0], ['farid', 'Bukan saya', 0], ['yati', 'Kain ni bau macam Farid', 0], ['farid', 'Saya datang', 0]]] },
   { id: 's_ayam', p: 1, r: 1500, m: [[['abu', 'Siapa nampak ayam tok? Warna perang', 2], ['lina', 'Semua ayam warna perang tok', 0], ['abu', 'Yang ni muka dia garang', 0], ['din', 'Ouh ada, dia kejar saya tadi', 0]]] },

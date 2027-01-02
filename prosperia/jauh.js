@@ -30,7 +30,7 @@ const SUSUL = {
 const C = { jong: { kos: 1500, papan: 50, t: 110, had: 3, upah: 9 }, muat: 30, balik: 18, jawab: 40, buka: 40, kosP: lv => 900 * lv, hadP: 30, simpan: 60, luar: 260, envoi: 240, susul: 420, mahu: 1.45, lain: 1.1 };
 const had = (a, b, v) => Math.max(a, Math.min(b, v)), bul = Math.round, no = Number.isFinite;
 G.JAUH = (api, pel, alam, ist, arm, drt, eks) => {
-  const luarL = { tahan: () => false };
+  const luarL = { tahan: () => false, faktor: () => 1 };
   const S = () => api.S(), D = api.D, q = () => S().jauh, beri = api.beri, KM = Object.keys(MEWAH), KT = Object.keys(TUJU);
   const rawak = () => { const s = q(); s.sd = Math.imul(s.sd ^ (s.sd >>> 15), 2246822519) + 0x6d2b79f5 | 0; return ((s.sd ^ (s.sd >>> 13)) >>> 0) / 4294967296; };
   const aktif = () => !!q(), asal = () => ({ v: 1, sd: 7349, t: 0, jong: 0, bina: 0, lyr: [], mewah: Object.fromEntries(KM.map(k => [k, 0])), pasar: Object.fromEntries(KM.map(k => [k, 1])), tj: Object.fromEntries(KT.map(k => [k, { pc: 10, n: 0, lv: 0, kr: 0, lp: 0 }])), luar: { f: 'belum', p: '', t: C.luar, m: 0, pajak: 0 }, untung: 0, log: [] });
@@ -40,7 +40,7 @@ G.JAUH = (api, pel, alam, ist, arm, drt, eks) => {
   // kesan kepada bahagian lain
   const kesan = { meriam: () => aktif() && q().luar.m ? 1 : 0, tarikan: () => aktif() ? Math.min(8, bilP() * 2) + (jenis() >= 2 ? 4 : 0) + (q().luar.p == 'gudang' && q().luar.f != 'perang' && !q().luar.halau ? 5 : 0) : 0, hati: () => aktif() && jenis() >= 2 ? 3 : 0 };
   const binaJong = () => { const s = q(), J = C.jong; if (!s || !pel.bil('limbungan')) return { ok: false, sebab: 'Perlu Limbungan dengan pekerja' }; if (s.bina > 0) return { ok: false, sebab: 'Satu jong sedang dibina' }; if (s.jong >= J.had) return { ok: false, sebab: 'Dah cukup ' + J.had + ' jong' }; if (S().wang < J.kos) return { ok: false, sebab: 'Duit tak cukup, perlu ' + D.duit(J.kos) }; if (api.jumlah('papan') < J.papan) return { ok: false, sebab: 'Papan tak cukup, perlu ' + J.papan }; S().wang -= J.kos; api.ambil('papan', J.papan); s.bina = J.t; return { ok: true }; };
-  const nilai = (k, g, n) => bul(n * D.BARANG[g].harga * (TUJU[k].mahu.includes(g) ? C.mahu : C.lain)), kosM = (k, m) => MEWAH[m].h * (.58 - q().tj[k].pc / 800);
+  const nilai = (k, g, n) => bul(luarL.faktor(k) * n * D.BARANG[g].harga * (TUJU[k].mahu.includes(g) ? C.mahu : C.lain)), kosM = (k, m) => MEWAH[m].h * (.58 - q().tj[k].pc / 800);
   function ramal(k, g, n, m) { const w = nilai(k, g, n), b = Math.min(C.balik, Math.floor(w * .8 / kosM(k, m))); return { w, b, baki: bul(w - b * kosM(k, m)), masa: TUJU[k].lama * 2, modal: bul(n * D.BARANG[g].harga) }; }
   const bolehLayar = (k, g, n, m) => { const s = q(), T = TUJU[k]; return !s || !T || !T.beri.includes(m) || !D.BARANG[g] || !(n > 0) || n > C.muat ? 'Tak boleh sekarang' : lapang() < 1 ? 'Tiada jong yang lapang' : s.lyr.some(l => l.k == k) ? 'Jong kita dah menuju ke sana' : !anginOk(k) ? 'Tunggu angin ' + T.angin : T.kuasa && S().alam.r[T.kuasa].h < -30 ? 'Mereka tak menerima kapal kita' : api.jumlah(g) < n ? 'Stok tak cukup' : ''; };
   function layar(k, g, n, m) { const x = bolehLayar(k, g, n, m); if (x) return { ok: false, sebab: x }; api.ambil(g, n); q().lyr.push({ id: S().idn++, k, g, n, m, b: 0, w: 0, f: 'pergi', t: 0, lama: TUJU[k].lama, hal: null, hl: 0, kur: 1, modal: bul(n * D.BARANG[g].harga) }); beri('jongPergi', { nama: TUJU[k].nama }); return { ok: true }; }

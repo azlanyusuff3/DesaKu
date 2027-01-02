@@ -14,6 +14,7 @@ const JENIS = {
 };
 const no = Number.isFinite;
 G.HIDUP = (api, pel, arm, drt) => {
+  const luar = { air: () => false, sawah: () => false };
   const S = () => api.S(), q = () => S().hdp, D = api.D, beri = api.beri, SUNGAI = G.PETA.SUNGAI, N = G.PETA.N;
   const rawak = () => { const s = q(); s.sd = Math.imul(s.sd ^ (s.sd >>> 15), 2246822519) + 0x6d2b79f5 | 0; return ((s.sd ^ (s.sd >>> 13)) >>> 0) / 4294967296; };
   const aktif = () => !!q(), kini = (j, f = 'jadi') => { const h = q() && q().h; return h && h.f == f && (!j || h.j == j) ? h : null; };
@@ -28,10 +29,10 @@ G.HIDUP = (api, pel, arm, drt) => {
   // bahagian rumah yang dekat dengan perigi: kurangkan peluang demam
   const bersih = () => { const W = S().b, R = W.filter(b => b.k == 'rumah'), L = W.filter(b => b.k == 'perigi' && api.pintu(b).length); return R.length ? R.filter(r => L.some(p => jarak(p, r) <= C.perigi)).length / R.length : 0; };
   // ---------- kesan kepada bandar
-  function kadar(b) { if (!aktif()) return 1; const h = kini(); let k = rosak(b) ? .5 : 1; if (!h) return k; if (h.j == 'ribut' && b.k == 'nelayan' || membakar(b)) return 0; if (h.j == 'banjir' && rendah(b)) k *= h.sd ? .5 : 0; if (h.j == 'kemarau' && b.k == 'sawah') k *= h.sd ? .8 : .4; return k; }
+  function kadar(b) { if (!aktif()) return 1; const h = kini(); let k = rosak(b) ? .5 : 1; if (!h) return k; if (h.j == 'ribut' && b.k == 'nelayan' || membakar(b)) return 0; if (h.j == 'banjir' && rendah(b)) k *= h.sd ? .5 : 0; if (h.j == 'kemarau' && b.k == 'sawah') k *= luar.sawah(b) ? .9 : h.sd ? .8 : .4; return k; }
   const tenaga = () => { const h = kini(); return !h ? 1 : h.j == 'demam' ? h.sd ? .92 : .75 : h.j == 'api' && h.sd ? .85 : 1; };
   const hati = () => { const h = kini(); return (!h || h.sd ? 0 : { banjir: -3, kemarau: -2, demam: -4, api: -2 }[h.j] || 0) - (aktif() && q().rosak.length > 1 ? 2 : 0); };
-  const status = b => { if (!aktif()) return null; if (membakar(b)) return ['merah', 'Sedang terbakar']; if (rosak(b)) return ['merah', 'Rosak, kerja tinggal separuh']; const h = kini(); return h && h.j == 'ribut' && b.k == 'nelayan' ? ['rehat', 'Menunggu ribut reda'] : h && h.j == 'banjir' && rendah(b) ? ['rehat', h.sd ? 'Banjir, kerja separuh' : 'Banjir, kerja berhenti'] : h && h.j == 'kemarau' && b.k == 'sawah' ? ['rehat', 'Kekurangan air'] : h && h.j == 'demam' ? null : null; };
+  const status = b => { if (!aktif()) return null; if (membakar(b)) return ['merah', 'Sedang terbakar']; if (rosak(b)) return ['merah', 'Rosak, kerja tinggal separuh']; const h = kini(); return h && h.j == 'ribut' && b.k == 'nelayan' ? ['rehat', 'Menunggu ribut reda'] : h && h.j == 'banjir' && rendah(b) ? ['rehat', h.sd ? 'Banjir, kerja separuh' : 'Banjir, kerja berhenti'] : h && h.j == 'kemarau' && b.k == 'sawah' && !luar.sawah(b) ? ['rehat', 'Kekurangan air'] : h && h.j == 'demam' ? null : null; };
   // ---------- pilihan pemain
   const bolehSedia = () => { const h = aktif() && q().h, d = h && JENIS[h.j]; return !d || !d.sedia || h.sd || (h.j == 'api' ? h.f != 'jadi' : h.f != 'amaran') ? 'Tiada yang perlu disediakan' : S().wang < d.kos ? 'Duit tak cukup, perlu ' + D.duit(d.kos) : api.jumlah('papan') < d.papan ? 'Papan tak cukup, perlu ' + d.papan : ''; };
   function sedia() { const m = bolehSedia(); if (m) return { ok: false, sebab: m }; const h = q().h, d = JENIS[h.j]; S().wang -= d.kos; if (d.papan) api.ambil('papan', d.papan); h.sd = 1; if (h.j == 'api') h.t = Math.min(h.t, 12); beri('cuacaSedia', { j: h.j, x: d.guna + '.' }); return { ok: true }; }
@@ -44,7 +45,7 @@ G.HIDUP = (api, pel, arm, drt) => {
   function jadi() { const s = q(), h = s.h, d = JENIS[h.j], W = S(); h.f = 'jadi'; h.t = d.lama; let x = d.jadi; const L = W.b.filter(boleh);
     if (h.j == 'ribut' && !h.sd) for (let i = 0; i < 2 && L.length; i++) if (rawak() < .75) { const b = L.splice(Math.floor(rawak() * L.length), 1)[0]; rosakkan(b.id); }
     if (h.j == 'banjir' && !h.sd) { let n = 0; for (const b of W.b) if (rendah(b)) for (const o of [b.s, b.o]) for (const g of ['ikan', 'beras', 'padi']) if (o && o[g] > 0) { const m = Math.floor(o[g] * .25); o[g] -= m; n += m; } if (n) x += ' ' + n + ' makanan hanyut.'; }
-    if (h.j == 'api') { const b = L[Math.floor(rawak() * L.length)]; if (!b) { s.h = null; s.t = C.sela[0]; return; } h.L = [b.id]; const air = W.b.some(p => p.k == 'perigi' && api.pintu(p).length && jarak(p, b) <= C.perigi); if (air) { h.t = 14; h.sd = 1; } x += (b.k == 'rumah' ? D.RUMAH[b.lv].nama : D.BANGUNAN[b.k].nama) + '.' + (air ? ' ' + 'Perigi dekat, jadi orang terus menyiram.' : ''); }
+    if (h.j == 'api') { const b = L[Math.floor(rawak() * L.length)]; if (!b) { s.h = null; s.t = C.sela[0]; return; } h.L = [b.id]; const air = W.b.some(p => p.k == 'perigi' && api.pintu(p).length && jarak(p, b) <= C.perigi) || luar.air(b); if (air) { h.t = 14; h.sd = 1; } x += (b.k == 'rumah' ? D.RUMAH[b.lv].nama : D.BANGUNAN[b.k].nama) + '.' + (air ? ' ' + 'Air dekat, jadi orang terus menyiram.' : ''); }
     beri('cuacaJadi', { j: h.j, nama: d.nama, x, sd: h.sd, id: h.L[0] || 0 }); }
   function tamat() { const s = q(), h = s.h, n = s.rosak.length; if (h.j == 'api' && !h.sd) h.L.forEach(rosakkan); const r = s.rosak.length; s.lepas = h.j; s.h = null; s.t = C.sela[0] + rawak() * (C.sela[1] - C.sela[0]); s.n++; if (h.j == 'hujan') return; if (h.sd) S().restu = Math.min(20, (S().restu || 0) + 1); const x = h.j == 'api' ? h.sd ? 'Api dapat dipadamkan tanpa kerosakan.' : 'Api padam sendiri. ' + h.L.length + ' bangunan rosak.' : JENIS[h.j].nama + ' berakhir.' + (r ? ' ' + r + ' bangunan perlu dibaiki.' : ''); catat(x); beri('cuacaTamat', { j: h.j, x, rosak: r }); }
   function langkah(dt) { const W = S(); if (!W.hdp) { if (W.tahap < 1) return; W.hdp = { v: 1, sd: 5171, t: C.mula, h: null, lepas: '', n: 0, rosak: [], log: [] }; }
@@ -54,6 +55,6 @@ G.HIDUP = (api, pel, arm, drt) => {
     if ((h.t -= dt) <= 0) h.f == 'amaran' ? jadi() : tamat(); }
   const ramalan = () => pel.angin() == 'timur' ? 'Angin timur: musim hujan. Ribut dan banjir lebih kerap.' : 'Angin barat: musim panas. Kemarau dan kebakaran lebih kerap.';
   function masalah(a) { const J = h => !!h && !!JENIS[h.j] && ['amaran', 'jadi'].includes(h.f) && [h.t, h.sd, h.mr].every(no) && Array.isArray(h.L) && h.L.every(no); return !a || a.v !== 1 || ![a.sd, a.t, a.n].every(no) || a.h && !J(a.h) || !Array.isArray(a.log) || !Array.isArray(a.rosak) || a.rosak.some(r => !r || !no(r.id) || !no(r.t)) ? 'hidup' : ''; }
-  return { C, JENIS, aktif, kini, malam, petakBanjir, rendah, bersih, rosak, membakar, kadar, tenaga, hati, status, bolehSedia, sedia, bolehBaiki, baiki, mula, ramalan, langkah, masalah };
+  return { luar, C, JENIS, aktif, kini, malam, petakBanjir, rendah, bersih, rosak, membakar, kadar, tenaga, hati, status, bolehSedia, sedia, bolehBaiki, baiki, mula, ramalan, langkah, masalah };
 };
 })(typeof globalThis !== 'undefined' ? globalThis : self);

@@ -19,15 +19,17 @@ H4, H5 and H6 stay archived and are never used in DAULAT.
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-051 | `D13_rumah.png` | `guides/D13_rumah_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-052 | `D13_bandar.png` | `guides/D13_bandar_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-053 | `D13_tokoh.png` | `guides/D13_tokoh_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-054 | `D13_ikon.png` | `guides/D13_ikon_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-055 | `D13_adegan.png` | `guides/D13_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-051 | `D13_rumah.png` | `guides/D13_rumah_guide.png` | INTEGRATED (2027-01-02, version 2.3.0) |
+| DLT-052 | `D13_bandar.png` | `guides/D13_bandar_guide.png` | INTEGRATED (2027-01-02, version 2.3.0) |
+| DLT-053 | `D13_tokoh.png` | `guides/D13_tokoh_guide.png` | INTEGRATED (2027-01-02, version 2.3.0) |
+| DLT-054 | `D13_ikon.png` | `guides/D13_ikon_guide.png` | INTEGRATED (2027-01-02, version 2.3.0) |
+| DLT-055 | `D13_adegan.png` | `guides/D13_adegan_guide.png` | INTEGRATED (2027-01-02, version 2.3.0) |
 
 DLT-046 to DLT-050 passed every check (the galley with 0 px of deviation in all six cells) and are in the game. No revision needed.
 
 Draw in this order. All sheets: exactly 1536 x 1024, opaque, no readable text, no flags, no crosses, crescents, coats of arms or other religious or national symbols. All people are fictional, dignified, covered and modest, never caricature. DLT-051 to DLT-054 use a flat #FF00FF background with clean edges and no magenta, pink or purple on any object.
+
+All five D13 sheets passed every check and are in the game. No revision needed. No new batch is open: the next round (music, guide for new players, moving saves) reuses art already delivered.
 
 ### DLT-051: `D13_rumah.png`, six finer homes (3 x 2, cells 512 x 512)
 
