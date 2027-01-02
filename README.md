@@ -2,7 +2,7 @@
 
 Game utama di alamat ini ialah **DAULAT - Empayar Melaka** (`prosperia/`): bina muara nelayan sekitar 1400 jadi empayar maritim Melayu. Reka bentuk dalam [DAULAT.md](DAULAT.md), cara kerja dalam [prosperia/README.md](prosperia/README.md).
 
-DAULAT dibina atas enjin Prosperia. `PROSPERIA.md` dah digantikan dan disimpan sebagai sejarah. Simpanan Prosperia lama boleh dibuka dari menu utama.
+DAULAT dibina atas enjin Prosperia. `PROSPERIA.md` dah digantikan dan disimpan sebagai sejarah. Mod Prosperia sudah bersara dalam versi 3.0.0. Simpanannya kekal dalam telefon dan tak pernah ditulis.
 
 Dua game lama masih ada dan save lama tak disentuh, cuma tak dipautkan dari game: `kebun/` (DesaKu Kebun) dan `bina.html` (kampung builder asal).
 

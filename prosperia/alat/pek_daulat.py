@@ -33,6 +33,8 @@ for f in sorted(glob.glob(D + '/../art/guides/D[01][0-9]_*.json')):
         continue
     for c in g['sel']:
         if c['sprite'] in TAMPAL: im = tampal(im, c['sel'][0], c['sel'][1], *TAMPAL[c['sprite']])
+    for c in g['sel']:   # cili belum sampai ke Asia sekitar 1400: mangkuk kedua jadi halia dan kunyit kering
+        if c['sprite'] == 'pr_rempah': a = np.asarray(im).copy(); x, y, w, h = c['sel']; s = a[y:y + h, x + 88:x + 128].astype(float); m = (s[..., 0] > s[..., 1] * 2.1) & (s[..., 0] > 90) & (s[..., 2] < 90) & (np.arange(h)[:, None] < 222 - 24); l = s.max(2) / 255; s[m] = (np.dstack([l * 214, l * 176, l * 112]))[m]; a[y:y + h, x + 88:x + 128] = s.clip(0, 255); im = Image.fromarray(a.astype('uint8'))
     im = kunci(im)
     for c in g['sel']:
         n = c['sprite']; x, y, w, h = c['sel']; q = im.crop((x, y, x + w, y + h)); bb = q.getchannel('A').point(lambda v: 255 * (v > 90)).getbbox()

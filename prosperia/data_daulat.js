@@ -8,7 +8,7 @@ const u = (k, o) => ({ ...salin(L[k]), ...o });
 const DAULAT = {
   // barang pelabuhan (port: 1) cuma muncul dalam Dagang selepas Rumah Syahbandar dibuka
   BARANG: { ...salin(D.BARANG), timah: { nama: 'Timah', harga: 30, simpan: 10, port: 1 }, lada: { nama: 'Lada', harga: 28, simpan: 20, port: 1 }, kain: { nama: 'Kain', harga: 40, simpan: 20, port: 1 } },
-  tempat: 'Muara Melaka', gelaran: 'DAULAT', arkib: 'Warkah Rakyat', tahunMula: 1400, setahun: 360,
+  tempat: 'Muara Melaka', gelaran: 'DAULAT', arkib: 'Warkah Melaka', tahunMula: 1400, setahun: 360,
   BANGUNAN: {
     jalan: u('jalan', { d: 'Seret untuk sambung. Atas sungai jadi jambatan kayu.' }),
     rumah: u('rumah', { d: 'Keluarga baru menetap di sini. Mereka makan dari pasar yang bersambung jalan.' }),

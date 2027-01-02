@@ -1,0 +1,396 @@
+{
+ "id": "DLT-076",
+ "fail": "U01_ikon.png",
+ "saiz": [
+  1536,
+  1024
+ ],
+ "ui": 1,
+ "kunci": "#FF00FF",
+ "sel": [
+  {
+   "sprite": "ui_warkah",
+   "sel": [
+    0,
+    0,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_warkah_baru",
+   "sel": [
+    256,
+    0,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_bina",
+   "sel": [
+    512,
+    0,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_dagang",
+   "sel": [
+    768,
+    0,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_istana",
+   "sel": [
+    1024,
+    0,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_tentera",
+   "sel": [
+    1280,
+    0,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_dunia",
+   "sel": [
+    0,
+    256,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_khazanah",
+   "sel": [
+    256,
+    256,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_rakyat",
+   "sel": [
+    512,
+    256,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_makanan",
+   "sel": [
+    768,
+    256,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_stabil",
+   "sel": [
+    1024,
+    256,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_masa",
+   "sel": [
+    1280,
+    256,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_tetapan",
+   "sel": [
+    0,
+    512,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_pergi",
+   "sel": [
+    256,
+    512,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_segera",
+   "sel": [
+    512,
+    512,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_aduan",
+   "sel": [
+    768,
+    512,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_catatan",
+   "sel": [
+    1024,
+    512,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_cuaca",
+   "sel": [
+    1280,
+    512,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_jalan",
+   "sel": [
+    0,
+    768,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ui_roboh",
+   "sel": [
+    256,
+    768,
+    256,
+    256
+   ],
+   "kotak": [
+    30,
+    30,
+    226,
+    226
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "meterai_lilin",
+   "sel": [
+    512,
+    768,
+    256,
+    256
+   ],
+   "kotak": [
+    48,
+    48,
+    208,
+    208
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "meterai_tembaga",
+   "sel": [
+    768,
+    768,
+    256,
+    256
+   ],
+   "kotak": [
+    48,
+    48,
+    208,
+    208
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "dakwat",
+   "sel": [
+    1024,
+    768,
+    256,
+    256
+   ],
+   "kotak": [
+    68,
+    68,
+    188,
+    188
+   ],
+   "jenis": "ikon"
+  },
+  {
+   "sprite": "ikatan",
+   "sel": [
+    1280,
+    768,
+    256,
+    256
+   ],
+   "kotak": [
+    43,
+    43,
+    213,
+    213
+   ],
+   "jenis": "ikon"
+  }
+ ]
+}

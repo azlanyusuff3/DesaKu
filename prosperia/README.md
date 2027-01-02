@@ -24,6 +24,9 @@ Game bina bandar dan empayar maritim Melayu, latar sekitar 1400. Dibina atas enj
 | `bandar.js` | Terusan (`S.tr`), tahap rumah, tukang besi, pustaka, penjara dan taman |
 | `zaman.js` | Empat peristiwa zaman dan pangkalan pesaing (`S.zmn`) |
 | `kehidupan.js` | Babak harian penduduk: halaman, pasar, pengkalan. Hiasan sahaja, tak menulis simulasi atau simpanan |
+| `lorong.js` | Rupa denai, jalan tanah, titian dan ambang batu. `anjak(x, y)` menganjak jalan dan semua yang bergerak di atasnya. Simulasi tak disentuh |
+| `warkah.js` | Warkah Melaka: menyusun rekod `S.smb.log` jadi khabar, catatan dan warkah semasa dipapar |
+| `alat/tekstur.py`, `alat/panduan_ui.py` | Tekstur kayu, lontar dan anyaman; panduan kit antara muka U01 |
 | `muzik.js` | Muzik dan bunyi alam dijana dengan Web Audio, tiada fail bunyi |
 | `pindah.js` | Kod simpanan untuk pindah telefon: mampat, semak, tapis |
 | `panduan.js` | Teks Buku panduan |
@@ -36,8 +39,8 @@ Game bina bandar dan empayar maritim Melayu, latar sekitar 1400. Dibina atas enj
 
 ## Simpanan
 - DAULAT: `daulat_v1`, sandaran `daulat_v1_sandaran` (disegarkan setiap 3 minit), rosak disimpan dalam `daulat_v1_rosak`. Sampul `v:1, skema:1`.
-- Prosperia lama: dimainkan sebagai salinan dalam `daulat_warisan_v1`. `prosperia_v1`, `prosperia_v1_sandaran`, `prosperia_tetapan`, `desaku_v1` dan `desaku_kebun_v1` hanya dibaca, tak pernah ditulis.
-- `daulat_aktif` ingat kempen terakhir, `daulat_tetapan` simpan tetapan.
+- Mod Prosperia bersara dalam 3.0.0. `daulat_warisan_v1`, `prosperia_v1`, `prosperia_v1_sandaran`, `prosperia_tetapan`, `desaku_v1` dan `desaku_kebun_v1` hanya dibaca, tak pernah ditulis.
+- `daulat_aktif` yang menunjuk ke mod lama ditukar sendiri kepada `daulat`, `daulat_tetapan` simpan tetapan.
 
 ## Keluaran
 Naikkan `VERSI` dalam `../sw.js` dan `versiMain` dalam `utama.js` (mesti sama), serta `?v=` fail yang berubah dalam `index.html` **dan** `../sw.js`. Gambar daulat dan bukit: `?v=` dalam `lukis.js` dan `../sw.js`. Awalan `prosperia-` pada `VERSI` mesti kekal supaya app versi lama boleh kemas kini.

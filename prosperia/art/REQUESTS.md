@@ -15,6 +15,44 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch U01: interface kit "Alam Melaka" (approved 2027-01-02)
+
+Paint this batch **after D16 is finished**. Version 3.0.0 already works with plain woven, timber and paper textures, so nothing is blocked.
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-074 | `U01_kayu.png` | `guides/U01_kayu_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-075 | `U01_lejar.png` | `guides/U01_lejar_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-076 | `U01_ikon.png` | `guides/U01_ikon_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-077 | `U01_subuh.png` | `guides/U01_subuh_guide.png` | APPROVED_FOR_CHATGPT |
+
+### Rules for the whole kit
+
+- Canvas 1536 x 1024. Flat #FF00FF outside every part, except the full-bleed cells named below. No shadow on the magenta.
+- Same hand, outline weight and light (upper left) as the painted buildings and icons. Materials: dark chengal timber, rattan ties, split-bamboo weaving, palm-leaf paper, brown-black ink, madder red, a little aged brass.
+- **No text, letters, numbers, Jawi or fake writing anywhere.** The game prints its own live text. Ink marks on a ledger are ruled lines only.
+- No European heraldry, scroll ends with tassels, glossy gradients, gems or heavy gold. Brass is thin and worn. Royal red and brass appear only in parts named `diraja` or `tembaga`.
+- **9-slice parts.** The grey box is the exact outer size (7% tolerance). Blue lines are the inset in the JSON (`inset`: left, top, right, bottom). Ornament stays inside the four corners. Between the corners the edges are even so they can stretch. The centre (`teks` in the JSON) is quiet, low contrast, with no knots, stains or marks.
+- **Repeating strips** fill the cell from edge to edge. The left and right edge (green) join without a seam.
+- Pressed states keep the same outline, 2 to 3 px lower surface, darker, with the top highlight removed.
+
+### DLT-074: `U01_kayu.png` (4 x 4, cells 384 x 256)
+
+1 `rel_biasa` plain timber rail with rattan ties at both ends. 2 `rel_ukir` same rail, shallow carved leaf at the corners. 3 `rel_diraja` carved rail, thin brass edge, dark red ground. 4 `kotak_kayu` square timber plaque. 5 `kepala_biasa` panel header board, woven band along the lower edge. 6 `kepala_ukir` same, carved. 7 `kepala_diraja` same, dark red and brass. 8 `bingkai` empty timber frame, the centre is magenta. 9 `btn_kayu` timber button. 10 `btn_kayu_tekan` pressed. 11 `btn_saga` madder red main button with a thin brass line. 12 `btn_saga_tekan` pressed. 13 `jalur_anyam` woven bamboo strip. 14 `jalur_rotan` twisted rattan strip. 15 `jalur_rebung` carved bamboo-shoot triangles. 16 `jalur_awan` carved trailing leaf.
+
+### DLT-075: `U01_lejar.png` (3 x 2, cells 512 x 512)
+
+1 `lontar` full cell, no magenta: plain palm-leaf paper that tiles in both directions. 2 `lejar` account-book page, sewn binding on the left, two faint red margin lines inside the left inset. 3 `warkah_lipat` letter that was folded in three, soft creases only. 4 `petisyen` rougher village petition, a thread hole at the top. 5 `warkah_diraja` court letter, narrow painted floral border in red and brown. 6 `khabar` small torn slip of paper.
+
+### DLT-076: `U01_ikon.png` (6 x 4, cells 256 x 256)
+
+Each icon fills its circle to about 196 px and must read at 24 px: one clear object, strong silhouette, few small details. 1 `ui_warkah` tied letter. 2 `ui_warkah_baru` same letter with a fresh red wax seal. 3 `ui_bina` adze and chisel over a beam. 4 `ui_dagang` hand scale. 5 `ui_istana` yellow royal umbrella. 6 `ui_tentera` sheathed kris crossed with a spear head. 7 `ui_dunia` sea chart with a small sail. 8 `ui_khazanah` tin coins. 9 `ui_rakyat` timber house on posts with a jar. 10 `ui_makanan` rice basket. 11 `ui_stabil` kettledrum. 12 `ui_masa` water clock: a coconut bowl floating in a jar. 13 `ui_tetapan` small box of carving tools. 14 `ui_pergi` footprints on a path. 15 `ui_segera` beacon fire. 16 `ui_aduan` folded petition held by a hand. 17 `ui_catatan` palm-leaf book and stylus. 18 `ui_cuaca` rain cloud over a palm. 19 `ui_jalan` earth path between grass. 20 `ui_roboh` mallet and broken post. 21 `meterai_lilin` red wax seal with a simple flower. 22 `meterai_tembaga` brass seal, same flower. 23 `dakwat` ink blot. 24 `ikatan` rattan knot.
+
+### DLT-077: `U01_subuh.png` (one full-bleed painting, no magenta)
+
+Opening screen: the mouth of the Melaka River around 1400 just before sunrise. A modest timber landing, three thatched houses on posts, tied sampans, mist over the water, coconut and nipah palms, a thin line of cooking smoke, two or three tiny people. Warm peach sky low on the left, cool blue water below. Isometric hints are not needed, this is a landscape view from the river. No palace, fort, mosque, large ship, flags or crowds.
+Blue rectangle: what a portrait phone shows, so landing and houses sit inside it, between y 380 and 680. Red rectangle: calm sky for the title. Green rectangle: calm, darker water behind the menu board.
+
 ## DAULAT batch D16: jetty, river and road (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |

@@ -1,6 +1,6 @@
 # DAULAT: apa yang belum ada
 
-Dikemas kini 2027-01-02, versi 2.7.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
+Dikemas kini 2027-01-02, versi 3.0.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
 
 ## Siap dalam 2.4.0
 - [x] 17. Muzik latar dan bunyi alam
@@ -40,3 +40,15 @@ Dikemas kini 2027-01-02, versi 2.7.0. Claude kemas kini fail ini setiap pusingan
 - [ ] 25. D18 haiwan dan pertemuan spontan
 - [ ] 26. D19 masa, cuaca dan keadaan negeri
 - [ ] 27. Sekurang-kurangnya 80 orang berlainan (sekarang 51, pelan dalam prosperia/art/WATAK.md)
+
+## Alam Melaka (mulai versi 3.0.0, ikut DAULAT_ALAM_MELAKA_CLAUDE.md)
+
+- [x] 28. Pas pertama: mod Prosperia bersara dengan selamat, kampung awal 1400, jalan tanah berliku, Warkah Melaka, antara muka kayu dan lontar
+- [ ] 29. U01 kit antara muka (DLT-074 hingga 077, dilukis selepas D16): papan, butang, lejar, ikon, lukisan subuh di menu
+- [ ] 30. D20 sisa pakaian moden: ikon "rakyat" lama, reka rumah bertangga batu dan atap zink yang masih boleh dipilih sendiri, pemandu pedati, nelayan sampan
+- [ ] 31. D21 jalan dilukis: lopak selepas hujan, bekas roda, peralihan ke jambatan, titian kayu
+- [ ] 32. D22 rumah: kolong berisi barang, dapur luar, halaman kerja (susunan barang asas sudah ada)
+- [ ] 33. D23 tumbuhan: kelapa pelbagai umur, pinang, nipah, bakau, pandan, tunggul, tepi basah
+- [ ] 34. D24 tepi sungai: rumah air, pengkalan kecil, tempat membasuh, lalu lintas sungai (sampan tertambat dan satu sampan ulang-alik sudah ada)
+- [ ] 35. D25 Upeh: jalan dagang, gerai berbumbung, jambatan pasar, perkampungan saudagar
+- [ ] 36. D26 rupa ikut zaman sepanjang cerita
