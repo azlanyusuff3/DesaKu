@@ -15,15 +15,70 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D10: people of the port (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-036 | `D10_bandar.png` | `guides/D10_bandar_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-037 | `D10_orang.png` | `guides/D10_orang_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-038 | `D10_tokoh.png` | `guides/D10_tokoh_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-039 | `D10_ikon.png` | `guides/D10_ikon_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-040 | `D10_adegan.png` | `guides/D10_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+
+DLT-031 to DLT-035 passed every check and are in the game. No revision needed.
+
+Draw in this order. All sheets: exactly 1536 x 1024, opaque, no readable text, no flags, no crosses, crescents, idols or other religious or national symbols. All people are fictional, dignified, covered and modest, never caricature. Every sheet except DLT-040 uses a flat #FF00FF background with clean edges and no magenta, pink or purple on any object.
+
+### DLT-036: `D10_bandar.png`, mosque, school, hall of justice and three merchant quarters (3 x 2, cells 512 x 512)
+
+"Rules for all DLT sheets" apply. Same painter as `D01_kerja.png` and `D02_pelabuhan.png`. Keep roof masses, width and ground contact within 20 px of the object bounds. No people, no water, no shadow, no grass.
+
+1. `d_masjid`: large timber mosque of the 1400s, **three stacked square pyramid roofs** in red-brown shingles with clear gaps between tiers, a plain carved wooden finial, low stone base, carved shutters, a water jar. No dome, no minaret, no crescent. 2. `d_madrasah`: raised timber school, tall thatched main roof and lower front roof over an open veranda with low reading desks and plain books, central steps. 3. `d_pengadilan`: Balai Temenggung, raised dark-timber hall, broad thatched roof, open front gallery with rail, red shutters, a large bronze gong on a stand at the right front. No prison, no weapons. 4. `d_kgjawa`: Javanese merchant compound, house with a wide low roof rising to a steep centre in terracotta tiles, small thatched forge shed with an anvil, teak log and plank stack, short fence. 5. `d_kggujarat`: Gujarati merchant house, pale lime-plastered warehouse with arched openings, blue shutters, a small tiled upper room, a cream cloth awning over rolls of indigo, red and ochre cotton, two cloth bales. 6. `d_kgcina`: Chinese merchant house, grey-tiled gently curved roof ridge, cream walls, red pillars and doors, small side shelter, blue-and-white jars and one crate. Cells 4 to 6 keep a thin packed-earth yard inside the footprint.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_masjid` | 0, 0, 512, 512 | 3 x 3 | 2.3 | (256, 350) | (35, 350), (256, 240), (477, 350), (256, 460) | 57, 128, 458, 444 | entrance (146, 405) |
+| 2 | `d_madrasah` | 512, 0, 1024, 512 | 2 x 2 | 3.2 | (768, 355) | (563, 355), (768, 253), (973, 355), (768, 457) | 579, 99, 960, 429 | entrance (666, 406) |
+| 3 | `d_pengadilan` | 1024, 0, 1536, 512 | 2 x 2 | 3.2 | (1280, 355) | (1075, 355), (1280, 253), (1485, 355), (1280, 457) | 1097, 137, 1469, 437 | entrance (1178, 406) |
+| 4 | `d_kgjawa` | 0, 512, 512, 1024 | 3 x 3 | 2.3 | (256, 862) | (35, 862), (256, 752), (477, 862), (256, 972) | 56, 691, 456, 963 | none |
+| 5 | `d_kggujarat` | 512, 512, 1024, 1024 | 3 x 3 | 2.3 | (768, 862) | (547, 862), (768, 752), (989, 862), (768, 972) | 568, 631, 968, 963 | none |
+| 6 | `d_kgcina` | 1024, 512, 1536, 1024 | 3 x 3 | 2.3 | (1280, 862) | (1059, 862), (1280, 752), (1501, 862), (1280, 972) | 1080, 658, 1480, 963 | none |
+
+### DLT-037: `D10_orang.png`, procession and townspeople (6 columns x 4 rows, cells 256 x 256)
+
+Same style, directions, frame logic and cell order as DLT-032 (`D09_orang.png`). Feet on the blue anchor, body height within 10% of the mannequin, at least 6 px inside the cell.
+
+Columns: 1 `gendang` drummer, dark red headcloth, yellow-brown shirt, a long two-headed drum across the waist. 2 `bunga` woman in a green top and long ochre skirt, carrying a tall pole of paper flower sprays in yellow, red and white. The pole may rise up to 35 px above the mannequin. 3 `tari` dancer, woman in a deep red top and gold-brown long skirt, arms gracefully raised to shoulder height. 4 `pengawal` palace guard, black headcloth with a gold edge, dark green jacket, upright spear, calm. 5 `pelajar` student about 15, plain white headcloth, cream shirt, checked sarong, one book held at the chest. 6 `saudagar` foreign merchant, cream turban, long blue robe, a roll of cloth under one arm.
+
+Rows: 1 toward the **lower right**, seen from the front, feet together. 2 same, mid-step. 3 toward the **upper right**, seen from behind, feet together. 4 same, mid-step. The two frames show the same person with only limbs moving.
+
+### DLT-038: `D10_tokoh.png`, six portraits (4 x 2, cells 384 x 512, **cells 7 and 8 stay empty #FF00FF**)
+
+Portrait rules, painter, light and framing exactly as DLT-012 and DLT-027. At least 12 px of magenta above every headdress.
+
+1. `kp_kgjawa`: head of the Javanese quarter, man about 50, patterned brown headcloth, dark brown jacket, kind tired eyes. 2. `kp_kggujarat`: head of the Gujarati quarter, man about 46, neat black beard, white turban, ivory robe, small wooden abacus in hand. 3. `kp_kgcina`: head of the Chinese quarter, man about 52, thin grey beard, plain black cloth cap, dark blue robe, small porcelain cup in hand. 4. `kp_penjaga`: night watchman about 35, dark headcloth, brown jacket, holding a small oil lantern with a solid small flame, no glow. 5. `kp_guru`: teacher about 60, white beard, white headcloth, grey-green robe, closed book in hand. 6. `kp_ibupasar`: market woman about 48, brick-red headcloth, ochre top, wooden hand scales.
+
+### DLT-039: `D10_ikon.png`, six icons (3 x 2, cells 512 x 512)
+
+Exactly the style, outline and scale of `D09_ikon.png`. Readable at 40 px.
+
+1. `ikon_kanun`: thick closed law book with a plain wooden cover, and a balance scale. 2. `ikon_ubat`: open book with a leaf drawing and a small medicine jar. 3. `ikon_layar`: brass star-navigation disc and a small sail. 4. `ikon_kira`: wooden abacus and three gold coins. 5. `ikon_hikayat`: rolled manuscript, reed pen and ink pot. Writing may appear only as soft unreadable strokes. 6. `ikon_ramai`: long drum with a spray of yellow and red paper flowers.
+
+### DLT-040: `D10_adegan.png`, four scenes (2 x 2, cells 768 x 512)
+
+**Opaque full scenes, no magenta**, same hand as `D09_adegan.png`. Each cell is a complete picture, no border or gap line, important parts inside the blue frame.
+
+1. `adegan_kampung`: morning at the port, a merchant elder and a Melaka official measuring an empty plot with a rope, shop houses and a pale warehouse behind, ships far away. 2. `adegan_pengadilan`: open timber hall, a calm Temenggung in dark headcloth seated on a low platform, two people stating their cases on either side, a scribe. No punishment, no weapons drawn. 3. `adegan_madrasah`: shaded veranda, an older teacher and five students around low desks with books, garden light. 4. `adegan_ramai`: early evening procession through the thatched town, drums, tall flower poles, children watching, many small oil lamps.
+
 ## DAULAT batch D09: the living town (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-031 | `D09_hidup.png` | `guides/D09_hidup_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-032 | `D09_orang.png` | `guides/D09_orang_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-033 | `D09_haiwan.png` | `guides/D09_haiwan_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-034 | `D09_ikon.png` | `guides/D09_ikon_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-035 | `D09_adegan.png` | `guides/D09_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-031 | `D09_hidup.png` | `guides/D09_hidup_guide.png` | INTEGRATED (2027-01-02, version 1.9.0) |
+| DLT-032 | `D09_orang.png` | `guides/D09_orang_guide.png` | INTEGRATED (2027-01-02, version 1.9.0) |
+| DLT-033 | `D09_haiwan.png` | `guides/D09_haiwan_guide.png` | INTEGRATED (2027-01-02, version 1.9.0) |
+| DLT-034 | `D09_ikon.png` | `guides/D09_ikon_guide.png` | INTEGRATED (2027-01-02, version 1.9.0) |
+| DLT-035 | `D09_adegan.png` | `guides/D09_adegan_guide.png` | INTEGRATED (2027-01-02, version 1.9.0) |
 
 DLT-026 to DLT-030 passed every check and are in the game. No revision needed.
 

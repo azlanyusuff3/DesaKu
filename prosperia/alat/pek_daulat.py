@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 D = os.path.dirname(os.path.abspath(__file__)); G = D + '/../gambar'; A = D + '/../art/sumber'; B = '/tmp/bake'; K = 2.5
 F = {}; s = open(D + '/pek.py').read(); exec(s[s.index('def potong'):s.index('# 1. model')]); exec(s[s.index('def bintik'):s.index('def pekat')])
 # model yang dipakai sementara. Yang lain guna lukisan Prosperia sedia ada sampai helaian DLT sampai
-SEMENTARA = ['d_lesung', 'd_bengkel', 'd_gerai', 'd_surau', 'd_syahbandar', 'd_tumpangan', 'd_api', 'd_limbungan', 'd_lombong', 'd_berek', 'd_gelanggang', 'd_kandang', 'd_puing', 'd_perigi', 'd_ampaian', 'd_jala', 'd_wakaf', 'd_pelita', 'd_rosak'] + [f'd_lancang_{i}' for i in range(8)] + ['d_lancang_gulung'] + ['ikon_timah', 'ikon_lada', 'ikon_kain']; siap = []
+SEMENTARA = ['d_lesung', 'd_bengkel', 'd_gerai', 'd_surau', 'd_syahbandar', 'd_tumpangan', 'd_api', 'd_limbungan', 'd_lombong', 'd_berek', 'd_gelanggang', 'd_kandang', 'd_puing', 'd_masjid', 'd_madrasah', 'd_pengadilan', 'd_kgjawa', 'd_kggujarat', 'd_kgcina', 'd_perigi', 'd_ampaian', 'd_jala', 'd_wakaf', 'd_pelita', 'd_rosak'] + [f'd_lancang_{i}' for i in range(8)] + ['d_lancang_gulung'] + ['ikon_timah', 'ikon_lada', 'ikon_kain']; siap = []
 S = json.load(open(B + '/senarai.json')) if os.path.exists(B + '/senarai.json') else {}
 SEMENTARA = [n for n in SEMENTARA if n in S]   # tanpa /tmp/bake, cuma lukisan yang dipek
 for n in SEMENTARA:
@@ -15,7 +15,7 @@ for n in SEMENTARA:
     p[..., 3] = np.where(gelap, np.clip((a - 34) * 1.05, 0, 255), a); l = p[..., :3] / 255; l = np.clip(l, 0, 1) ** 1.18 * np.array([1.0, .93, .8]); p[..., :3] = l * 255   # jerami sedikit lebih tua supaya sepadan dengan lukisan
     im = tajam(prakali(Image.fromarray(p.clip(0, 255).astype('uint8'), 'RGBA'), px // 2, px // 2)); F[n] = potong(im, px / 4, px / 2 * by)
 adegan = {}   # lukisan penuh dalam panel, dimuat bila perlu
-for f in sorted(glob.glob(D + '/../art/guides/D0[0-9]_*.json')):
+for f in sorted(glob.glob(D + '/../art/guides/D[01][0-9]_*.json')):
     g = json.load(open(f)); src = f"{A}/{g['fail']}"
     if not os.path.exists(src): print('belum sampai', g['id']); continue
     im = Image.open(src).convert('RGB'); assert im.size == (1536, 1024), (src, im.size)
@@ -50,7 +50,7 @@ for a in 'xy':
     # pintu terbuka: buang daun pintu antara dua tiang. Satah pintu lalu di tengah petak; 1 petak tinggi = 39.2 unit
     n = 'd_pintu_' + a; im, ox, oy = F[n]; e = 1 if a == 'x' else -1; P = lambda t, h: ((e * t * 32) * K - ox, (t * 16 - h * 39.2) * K - oy); m = Image.new('L', (im.width * 4, im.height * 4), 0)
     ImageDraw.Draw(m).polygon([tuple(v * 4 for v in P(t, h)) for t, h in ((-.5, -.17), (.5, -.17), (.5, 1.12), (-.5, 1.12))], fill=255); m = np.asarray(m.resize(im.size, Image.LANCZOS)) / 255; q = np.asarray(im).copy(); q[..., 3] = q[..., 3] * (1 - m); F[n + '_buka'] = (Image.fromarray(q), ox, oy)
-P2N = {'ikon_' + n for n in 'bekal semangat ufti naung rampas ampun wangian permata muslin meriam pangkalan pengaruh'.split()}; P2 = ('utu', 'pb_', 'kl_', 'kp_', 'pj_', 'kt_', 'mw_')   # potret duduk di halaman kedua, dimuat bila panel pertama dibuka
+P2N = {'ikon_' + n for n in 'bekal semangat ufti naung rampas ampun wangian permata muslin meriam pangkalan pengaruh hujan ribut banjir kemarau api demam kanun ubat layar kira hikayat ramai'.split()}; P2 = ('utu', 'pb_', 'kl_', 'kp_', 'pj_', 'kt_', 'mw_')   # potret duduk di halaman kedua, dimuat bila panel pertama dibuka
 P3 = ('ps_', 'ks_', 'or_', 'd_nau', 'd_jong', 'd_penjajap', 'd_lanun', 'd_lancang', 'd_kapal')   # halaman ketiga: kapal, askar, orang dan kesan, dimuat awal bersama peta
 W = 2048
 def pek(nama, pilih, k, kualiti):
