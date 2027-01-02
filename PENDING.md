@@ -1,6 +1,11 @@
 # DAULAT: apa yang belum ada
 
-Dikemas kini 2027-01-02, versi 2.3.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
+Dikemas kini 2027-01-02, versi 2.4.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
+
+## Siap dalam 2.4.0
+- [x] 17. Muzik latar dan bunyi alam
+- [x] 18. Panduan untuk pemain baru
+- [x] 19. Pindah simpanan antara telefon
 
 ## Siap dalam 2.3.0
 - [x] 13. Pangkalan dagang pesaing
@@ -25,8 +30,3 @@ Dikemas kini 2027-01-02, versi 2.3.0. Claude kemas kini fail ini setiap pusingan
 
 ## A. Perlu sebelum dianggap siap
 - [ ] 1. Ujian pada iPhone dan Safari sebenar
-
-## C. Kemasan
-- [ ] 17. Muzik latar dan bunyi alam
-- [ ] 18. Panduan untuk pemain baru
-- [ ] 19. Pindah simpanan antara telefon
