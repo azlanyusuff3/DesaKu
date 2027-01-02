@@ -211,3 +211,5 @@ dialog::backdrop{background:rgba(20,14,6,.55)}dialog h2{color:var(--emas2);font-
 .lima{gap:3px}.lima button{font-size:12px}.mewah canvas{flex:none;width:40px;height:40px}.mewah .btn.k{padding:0 10px;font-size:13px;white-space:nowrap}
 #lTahun.awas{color:#ffb39a;font-weight:700}#lTahun.jaga{color:var(--emas2)}h3.iko{display:flex;align-items:center;gap:7px}h3.iko canvas{width:26px;height:24px}.rupa.kecil{width:64px;height:60px}.rupa.kecil canvas{width:100%;height:100%}
 .thn,.stat .cip{position:relative}.thn.ada::after,.stat .cip.ada::after{content:'';position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:#e0573c;box-shadow:0 0 0 1.5px var(--arang)}
+.tiang{display:flex;gap:10px;align-items:center;margin:0 0 9px}.tiang>div{flex:1;min-width:0}.tiang canvas{flex:none;width:38px;height:38px}.kotak.warisan{text-align:center;box-shadow:inset 0 0 0 1.5px var(--emas)}.kotak.warisan .besar{display:block;margin:2px 0;font-family:Marcellus,serif}
+.tiang .mtr{grid-template-columns:86px 1fr 30px}.tiang .mtr>span:first-child{flex:0 0 86px;width:86px}

@@ -15,15 +15,64 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D12: legacy, war and new neighbours (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-046 | `D12_tamat.png` | `guides/D12_tamat_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-047 | `D12_peristiwa.png` | `guides/D12_peristiwa_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-048 | `D12_ikon.png` | `guides/D12_ikon_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-049 | `D12_utusan.png` | `guides/D12_utusan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-050 | `D12_ghali.png` | `guides/D12_ghali_guide.png` | APPROVED_FOR_CHATGPT |
+
+DLT-041 to DLT-045 passed every check with 0 to 1 px of deviation and are in the game. No revision needed.
+
+Draw in this order. All sheets: exactly 1536 x 1024, opaque, no readable text, no flags, no crosses, crescents, coats of arms or other religious or national symbols. All people are fictional, dignified, covered and modest, never caricature. DLT-048 to DLT-050 use a flat #FF00FF background with clean edges and no magenta, pink or purple on any object.
+
+### DLT-046: `D12_tamat.png`, four ending scenes (2 x 2, cells 768 x 512)
+
+**Opaque full scenes, no magenta**, same hand as `D11_adegan.png`, but grander and warmer: these close the campaign. Each cell is a complete picture, no border or gap line, important parts inside the blue frame.
+
+1. `adegan_w_makmur`: golden morning over a crowded Melaka harbour, jong, lancang and foreign ships together, quay full of bales, jars and traders of many lands. 2. `adegan_w_rakyat`: a great communal feast under palms, three generations of one family in front, stilt houses full of life behind. 3. `adegan_w_ilmu`: courtyard between the three-tier timber mosque and the school, teachers and students of all ages with books, soft light. 4. `adegan_w_pengaruh`: open royal audience hall on the hill, envoys in many styles of dress seated in two rows before a calm ruler seen from a distance, sea beyond.
+
+### DLT-047: `D12_peristiwa.png`, one ending and three event scenes (2 x 2, cells 768 x 512)
+
+Same rules as DLT-046. 1. `adegan_w_daulat`: evening over the stone walls and the fort with bronze cannon, guards at ease, Melaka ships anchored in formation. 2. `adegan_konvoi`: at sea, a trading jong between two approaching raider perahu, a Melaka galley (DLT-050) rowing in to protect it. Tense, before any fighting. 3. `adegan_perang`: night council, the ruler, a naval commander and two officers around a painted sea chart by oil lamps. 4. `adegan_rusuh`: a foreign port town square, a worried crowd around a speaker on a cart, closed stalls. No fire, no violence.
+
+### DLT-048: `D12_ikon.png`, six icons (3 x 2, cells 512 x 512)
+
+Exactly the style, outline and scale of `D11_ikon.png`. Readable at 38 px. 1. `ikon_w_makmur`: merchant scales with gold coins and a small bale. 2. `ikon_w_rakyat`: three simple clay figures of different heights around a rice bowl. 3. `ikon_w_ilmu`: open book on a carved wooden stand with a lit oil lamp. 4. `ikon_w_pengaruh`: gold folded royal headcloth ornament on a small cushion beside a rolled letter. 5. `ikon_w_daulat`: round bronze-studded shield in front of a stone battlement. 6. `ikon_konvoi`: small jong with two smaller boats beside it.
+
+### DLT-049: `D12_utusan.png`, eight new neighbours (4 x 2, cells 384 x 512)
+
+Portrait rules, painter, light and framing exactly as DLT-012 and DLT-027. At least 12 px of magenta above every headdress. Plausible clothing of the 1400s and 1500s.
+
+1. `utus_aceh`: man about 44, tall folded black and gold headcloth, black jacket with gold trim. 2. `utus_brunei`: man about 50, pale gold folded headcloth, ivory jacket, green shoulder cloth. 3. `utus_patani`: woman about 42, court lady of Patani, hair covered by a green silk scarf, gold earrings, green and gold cloth. 4. `utus_champa`: man about 38, wrapped white headcloth, rust-red robe with a patterned sash. 5. `utus_pegu`: man about 55, white cloth tied around a high hair knot, pale orange robe, large earrings. 6. `utus_demak`: man about 36, dark blue patterned headcloth, white shirt, brown checked shoulder cloth. 7. `utus_maluku`: man about 46, dark curly hair, red headcloth, necklace of shells, deep red jacket, a clove branch in hand. 8. `utus_jepun`: merchant about 48, hair tied in a topknot, plain dark grey kimono with a brown coat, calm.
+
+### DLT-050: `D12_ghali.png`, Melaka's war galley (3 x 2, cells 512 x 512)
+
+Same rules, cell order and mirroring as DLT-017 (`D05_penjajap.png`): 1 bow down-right, 2 toward the viewer, 3 right, 4 up-right, 5 away, 6 as cell 1 with both sails furled. Hull, masts, sails, oars and waterline within 4 px of the guide in every cell. No water, wake, splash, shadow or people.
+
+The pride of the fleet: very long low mid-brown hull, **dark red strake** and ochre gunwale, nine slim oars a side held at the same angle, two tilted rectangular woven-mat sails in warm cream with a dark red edge band, thatched stern cabin, three bronze cannon side by side on a low bow platform. Magenta shows cleanly between the oars.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_ghali_0` | 0, 0, 512, 512 | 4 x 1 | 2.3 | (256, 380) | (72, 325), (146, 288), (440, 435), (366, 472) | 99, 187, 400, 451 | none |
+| 2 | `d_ghali_1` | 512, 0, 1024, 512 | 4 x 1 | 2.3 | (768, 380) | (584, 325), (658, 288), (952, 435), (878, 472) | 691, 171, 845, 479 | none |
+| 3 | `d_ghali_7` | 1024, 0, 1536, 512 | 4 x 1 | 2.3 | (1280, 380) | (1096, 325), (1170, 288), (1464, 435), (1390, 472) | 1080, 191, 1480, 417 | none |
+| 4 | `d_ghali_6` | 0, 512, 512, 1024 | 4 x 1 | 2.3 | (256, 892) | (72, 837), (146, 800), (440, 947), (366, 984) | 98, 679, 400, 963 | none |
+| 5 | `d_ghali_5` | 512, 512, 1024, 1024 | 4 x 1 | 2.3 | (768, 892) | (584, 837), (658, 800), (952, 947), (878, 984) | 691, 659, 845, 991 | none |
+| 6 | `d_ghali_gulung` | 1024, 512, 1536, 1024 | 4 x 1 | 2.3 | (1280, 892) | (1096, 837), (1170, 800), (1464, 947), (1390, 984) | 1122, 717, 1424, 963 | none |
+
 ## DAULAT batch D11: stone walls, western ships and families (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-041 | `D11_tembok.png` | `guides/D11_tembok_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-042 | `D11_galeon.png` | `guides/D11_galeon_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-043 | `D11_tokoh.png` | `guides/D11_tokoh_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-044 | `D11_ikon.png` | `guides/D11_ikon_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-045 | `D11_adegan.png` | `guides/D11_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-041 | `D11_tembok.png` | `guides/D11_tembok_guide.png` | INTEGRATED (2027-01-02, version 2.1.0) |
+| DLT-042 | `D11_galeon.png` | `guides/D11_galeon_guide.png` | INTEGRATED (2027-01-02, version 2.1.0) |
+| DLT-043 | `D11_tokoh.png` | `guides/D11_tokoh_guide.png` | INTEGRATED (2027-01-02, version 2.1.0) |
+| DLT-044 | `D11_ikon.png` | `guides/D11_ikon_guide.png` | INTEGRATED (2027-01-02, version 2.1.0) |
+| DLT-045 | `D11_adegan.png` | `guides/D11_adegan_guide.png` | INTEGRATED (2027-01-02, version 2.1.0) |
 
 DLT-036 to DLT-040 passed every check and are in the game. No revision needed.
 

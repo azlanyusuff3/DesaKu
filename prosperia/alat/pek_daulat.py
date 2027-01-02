@@ -34,13 +34,13 @@ for f in sorted(glob.glob(D + '/../art/guides/D[01][0-9]_*.json')):
         if g.get('orang'): z = K / c['px_seunit']; q = q.crop(bb); F[n] = potong(tajam(prakali(q, max(1, round(q.width * z)), max(1, round(q.height * z))), 30), (c['pusat'][0] - bb[0]) * z, (c['pusat'][1] - bb[1]) * z); siap.append(n); continue
         if g['ikon']: q = q.crop(bb); z = min(210 / q.width, 260 / q.height) if n[:3] in ('utu', 'pb_', 'kl_', 'kp_', 'pj_') else min(230 / q.width, 200 / q.height); F[n] = (tajam(prakali(q, round(q.width * z), round(q.height * z)), 30), 0, 0); siap.append(n); continue
         r = K / c['px_seunit']; q = q.crop(bb); e = c['kotak']
-        if g['id'] in TEMBOK and n != 'd_kububatu' or n.startswith(('d_lancang', 'd_jong', 'd_lanun', 'd_penjajap', 'd_nau', 'd_galeon')): z = r; ax, ay = (c['pusat'][0] - bb[0]) * r, (c['pusat'][1] - bb[1]) * r   # dinding: kedudukan asal dikekalkan supaya bersambung
+        if g['id'] in TEMBOK and n != 'd_kububatu' or n.startswith(('d_lancang', 'd_jong', 'd_lanun', 'd_penjajap', 'd_nau', 'd_galeon', 'd_ghali')): z = r; ax, ay = (c['pusat'][0] - bb[0]) * r, (c['pusat'][1] - bb[1]) * r   # dinding: kedudukan asal dikekalkan supaya bersambung
         else: z = (e[2] - e[0]) / q.width * r; ax = q.width * z / 2 - ((e[0] + e[2]) / 2 - c['pusat'][0]) * r; ay = q.height * z - (e[3] - c['pusat'][1]) * r
         q = tajam(prakali(q, round(q.width * z), round(q.height * z)), 30); hw = c['petak'] * 32 * K * .84
-        F[n] = potong(q, ax, ay) if n in ('d_pengkalan', 'd_limbungan') or n.startswith(('d_lancang', 'd_jong', 'd_lanun', 'd_penjajap', 'd_nau', 'd_galeon')) or g['id'] in TEMBOK and n != 'd_kububatu' else potong(bayang(q, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60); siap.append(n)
+        F[n] = potong(q, ax, ay) if n in ('d_pengkalan', 'd_limbungan') or n.startswith(('d_lancang', 'd_jong', 'd_lanun', 'd_penjajap', 'd_nau', 'd_galeon', 'd_ghali')) or g['id'] in TEMBOK and n != 'd_kububatu' else potong(bayang(q, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60); siap.append(n)
 # kapal: lima arah dilukis, tiga lagi dicerminkan (paksi x dan y bertukar, jadi arah i jadi 2 - i)
 from PIL import ImageOps
-for kp in ('lancang', 'jong', 'lanun', 'penjajap', 'nau', 'galeon'):
+for kp in ('lancang', 'jong', 'lanun', 'penjajap', 'nau', 'galeon', 'ghali'):
     if f'd_{kp}_0' not in siap: continue
     for a, b in ((0, 2), (7, 3), (6, 4)): im, ox, oy = F[f'd_{kp}_{a}']; F[f'd_{kp}_{b}'] = (ImageOps.mirror(im), -(ox + im.width), oy); siap.append(f'd_{kp}_{b}')
 # pagar: belah dua tepat di tengah petak supaya selekoh dan simpang boleh dibina dari separuh kiri + separuh kanan
@@ -51,8 +51,8 @@ for a, pg, pn in [(a, *k) for k in (('d_pagar_', 'd_pintu_'), ('d_batu_', 'd_pin
     # pintu terbuka: buang daun pintu antara dua tiang. Satah pintu lalu di tengah petak; 1 petak tinggi = 39.2 unit
     n = pn + a; im, ox, oy = F[n]; e = 1 if a == 'x' else -1; P = lambda t, h: ((e * t * 32) * K - ox, (t * 16 - h * 39.2) * K - oy); m = Image.new('L', (im.width * 4, im.height * 4), 0)
     ImageDraw.Draw(m).polygon([tuple(v * 4 for v in P(t, h)) for t, h in ((-.5, -.17), (.5, -.17), (.5, 1.12), (-.5, 1.12))], fill=255); m = np.asarray(m.resize(im.size, Image.LANCZOS)) / 255; q = np.asarray(im).copy(); q[..., 3] = q[..., 3] * (1 - m); F[n + '_buka'] = (Image.fromarray(q), ox, oy)
-P2N = {'ikon_' + n for n in 'bekal semangat ufti naung rampas ampun wangian permata muslin meriam pangkalan pengaruh hujan ribut banjir kemarau api demam kanun ubat layar kira hikayat ramai perisik keluarga mahir besi perak kontrak'.split()}; P2 = ('utu', 'pb_', 'kl_', 'kp_', 'pj_', 'kt_', 'mw_')   # potret duduk di halaman kedua, dimuat bila panel pertama dibuka
-P3 = ('ps_', 'ks_', 'or_', 'd_nau', 'd_galeon', 'd_jong', 'd_penjajap', 'd_lanun', 'd_lancang', 'd_kapal')   # halaman ketiga: kapal, askar, orang dan kesan, dimuat awal bersama peta
+P2N = {'ikon_' + n for n in 'bekal semangat ufti naung rampas ampun wangian permata muslin meriam pangkalan pengaruh hujan ribut banjir kemarau api demam kanun ubat layar kira hikayat ramai perisik keluarga mahir besi perak kontrak w_makmur w_rakyat w_ilmu w_pengaruh w_daulat konvoi'.split()}; P2 = ('utu', 'pb_', 'kl_', 'kp_', 'pj_', 'kt_', 'mw_')   # potret duduk di halaman kedua, dimuat bila panel pertama dibuka
+P3 = ('ps_', 'ks_', 'or_', 'd_nau', 'd_galeon', 'd_ghali', 'd_jong', 'd_penjajap', 'd_lanun', 'd_lancang', 'd_kapal')   # halaman ketiga: kapal, askar, orang dan kesan, dimuat awal bersama peta
 W = 2048
 def pek(nama, pilih, k, kualiti):
     L = sorted(((n, q) for n, q in F.items() if pilih(n)), key=lambda q: (-q[1][0].height, q[0])); x = y = r = 0; M = {}; O = Image.new('RGBA', (W, 4096))

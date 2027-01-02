@@ -26,7 +26,7 @@ function baru(mod) {
 }
 // Muara sekitar 1400: tiga keluarga, sebuah pengkalan dan jambatan kayu. Pemain bina yang lain. Simpanan permulaan cukup untuk siapkan rantaian beras.
 function baruDaulat() {
-  Object.assign(S, { mod: 'daulat', skema: 1, wang: 8000, restu: 0, pg: [], makanOk: 0, untung: 0, tiba: 0, seberang: 0, bukit: 0, utusan: null, notis: { makan: 0, t: -999 }, kapal: { f: 'laut', t: 45, u: 0, siap: false } }); bina();
+  Object.assign(S, { mod: 'daulat', skema: 1, mv: 2, wang: 8000, restu: 0, pg: [], makanOk: 0, untung: 0, tiba: 0, seberang: 0, bukit: 0, utusan: null, notis: { makan: 0, t: -999 }, kapal: { f: 'laut', t: 45, u: 0, siap: false } }); bina();
   for (let y = 29; y <= 38; y++) letakJalan(14, y); for (let x = 9; x <= 32; x++) letakJalan(x, 33);
   for (const [k, x, y] of [['jeti', 13, 39], ['rumah', 12, 31], ['rumah', 15, 31], ['rumah', 12, 34]]) tambah(k, x, y);
   for (const b of S.b) if (b.k == 'rumah') { b.p = 5; b.kny = 1; }
@@ -202,10 +202,12 @@ const MISI_D = [
   { t: 'Ikut guni pertama ke seberang', d: 'Tengok pedati bawa hasil sawah melintas jambatan.', a: 'ikut', ok: () => S.seberang > 0 && (S.statistik.hasil.beras || 0) > 0, h: 200 },
   { t: 'Untung dari kapal pertama', d: 'Beras ni untuk keluarga atau untuk kapal? Kau tetapkan berapa disimpan dan berapa dijual.', k: 'dagang', ok: () => S.untung > 0, h: 300 },
   { t: 'Jadikan Muara sebuah Pekan', d: 'Semak syarat rumah, makanan dan dagang.', a: 'dunia', ok: () => S.tahap >= 1, h: 800 },
+  { b: 1, t: 'Gali perigi pertama', d: 'Api yang dekat dengan perigi padam terus. Letak antara rumah dan tepi jalan.', k: 'perigi', ok: () => S.b.some(b => b.k == 'perigi' && pintu(b).length > 0), h: 250 },
   { t: 'Tempah Bukit Diraja', d: 'Simpan puncak bukit di tebing timur untuk istana.', a: 'istana', ok: () => !!S.bukit, h: 200 },
   { t: 'Bina Balai Penghadapan', d: 'Atas puncak bukit. Sambung jalan sampai tangga di kaki bukit.', a: 'istana', ok: () => S.b.some(b => b.k == 'balai' && pintu(b).length > 0), h: 500 },
   { t: 'Terima utusan pertama', d: 'Bila tiba, dia menghadap di balai. Jawapan kau direkod dalam Warkah Rakyat.', a: 'istana', ok: () => !!S.utusan && S.utusan.f == 'selesai', h: 300 },
   { t: 'Naik taraf lima rumah', d: 'Rumah yang cukup beras dan kerja akan tunjuk anak panah emas.', ok: () => S.b.filter(b => b.k == 'rumah' && b.lv > 0).length >= 5, h: 500 },
+  { b: 1, t: 'Lahirkan keluarga mahir', d: 'Tekan sebuah rumah untuk kenal keluarganya. Yang kekal dengan satu kerja akan jadi mahir.', a: 'rakyat', ok: () => !!S.klg && Object.values(S.klg.r).some(r => r.m >= 45), h: 400 },
   { t: 'Papan dan batu sendiri', d: 'Tempat balak dekat hutan, bengkel papan, dan kuari di kawasan berbatu.', k: 'pembalak', ok: () => (S.statistik.hasil.papan || 0) > 0 && (S.statistik.hasil.batu || 0) > 0, h: 600 },
   { t: 'Lantik Syahbandar', d: 'Bina Rumah Syahbandar supaya kapal dari banyak negeri boleh singgah.', k: 'syahbandar', ok: () => pel.buka(), h: 600 },
   { t: 'Tetapkan dasar pelabuhan', d: 'Lihat anggaran hasil dulu, kemudian tandatangan duti dan yuran.', a: 'dasar', ok: () => !!S.plb && S.plb.sah > 0, h: 300 },
@@ -216,17 +218,27 @@ const MISI_D = [
   { t: 'Kenali kuasa sekeliling', d: 'Buka Nusantara, pilih satu negeri dan hantar utusan.', a: 'nusantara', ok: () => !!S.alam && (!!S.alam.utus || Object.values(S.alam.r).some(r => r.hd || r.dg || r.sb)), h: 400 },
   { t: 'Ikat perjanjian dagang', d: 'Hubungan 20 ke atas. Hadiah dan dagangan yang jujur membantu.', a: 'nusantara', ok: () => !!S.alam && Object.values(S.alam.r).some(r => r.dg), h: 700 },
   { t: 'Jadikan Muara sebuah Negeri', d: 'Semak syarat pelabuhan, rumah dan kestabilan.', a: 'dunia', ok: () => S.tahap >= 2, h: 1500 },
+  { b: 1, t: 'Beri tanah kepada saudagar', d: 'Kapal yang kerap singgah membawa saudagar yang mahu menetap. Jawab permohonan mereka.', a: 'rakyat', ok: () => !!S.rky && Object.values(S.rky.km).some(r => r.iz), h: 900 },
+  { b: 1, t: 'Tegakkan keadilan', d: 'Bina Balai Temenggung dan turunkan jenayah ke 35% atau kurang.', k: 'pengadilan', ok: () => !!S.rky && S.rky.jy <= 35 && S.b.some(b => b.k == 'pengadilan' && b.w > 0), h: 1000 },
+  { b: 1, t: 'Kuasai satu ilmu', d: 'Bina Madrasah, pilih satu ilmu dan tunggu guru selesai mengkaji.', k: 'madrasah', ok: () => !!S.rky && S.rky.il.length > 0, h: 1200 },
   { t: 'Bina Istana Kayu', d: 'Kumpul 45 papan dan 20 batu. Balai digeser sendiri supaya muat di puncak.', a: 'istana', ok: () => !!S.ist, h: 1200 },
   { t: 'Lantik lima pembesar', d: 'Pilih ikut kemahiran. Yang paling mahir tak semestinya paling setia.', a: 'istana', ok: () => ist.bilJawat() >= 5, h: 800 },
   { t: 'Pastikan ada pewaris', d: 'Perkahwinan diraja, kemudian namakan anakanda sebagai pewaris.', a: 'istana', ok: () => !!S.ist && !!S.ist.waris, h: 1000 },
+  { b: 1, t: 'Adakan keramaian', d: 'Perarakan dari pasar. Rakyat gembira dan lebih banyak kapal singgah.', a: 'rakyat', ok: () => !!S.rky && (S.rky.rt > 0 || S.rky.rs > 0), h: 700 },
   { t: 'Jadikan Melaka sebuah Kesultanan', d: 'Semak syarat istana, pembesar, pewaris dan perjanjian.', a: 'dunia', ok: () => S.tahap >= 3, h: 2500 },
   { t: 'Amankan selat', d: 'Menang satu pertempuran dan turunkan bahaya selat ke 25% atau kurang.', a: 'tentera', ok: () => !!S.arm && S.arm.menang > 0 && pel.bahaya() <= 25, h: 1500 },
   { t: 'Pertahankan Melaka', d: 'Bina Berek Hulubalang, latih tiga pasukan dan patahkan satu serangan darat.', a: 'tentera', ok: () => !!S.drt && S.drt.menang > 0 && S.drt.pas.length + drt.luar.pas() >= 3, h: 1800 },
+  { b: 1, t: 'Hantar perisik pertama', d: 'Buka satu negeri dalam Dunia, upah perisik dan intip niat mereka.', a: 'nusantara', ok: () => !!S.rsk && (S.rsk.log.length > 0 || Object.keys(S.rsk.th).length > 0), h: 1200 },
   { t: 'Belayar sebagai kuasa selat', d: 'Hantar ekspedisi: bantu sahabat yang dikepung, atau tundukkan musuh.', a: 'dunia', ok: () => !!S.eks && S.eks.menang > 0, h: 2000 },
   { t: 'Bina sebuah Empayar', d: 'Dua negeri bernaung dan rakyat yang kekal percaya.', a: 'dunia', ok: () => S.tahap >= 4, h: 4000 },
+  { b: 1, t: 'Ganti pagar dengan batu', d: 'Naik taraf sekurang-kurangnya 10 petak pagar dalam Tentera, tab Kota.', a: 'tentera', ok: () => !!S.drt && (S.drt.bt || []).length >= 10, h: 2500 },
   { t: 'Hantar jong merentas lautan', d: 'Bina jong di Limbungan dan bawa pulang barang mewah pertama.', a: 'dunia', ok: () => !!S.jauh && Object.values(S.jauh.tj).some(r => r.n > 0), h: 2500 },
   { t: 'Jadi Kuasa Dunia', d: 'Tiga pangkalan dagang, pengaruh yang luas dan keputusan tentang Feringgi.', a: 'dunia', ok: () => S.tahap >= 5, h: 8000 },
+  { b: 1, t: 'Jawab empat kuasa dari jauh', d: 'Uthmaniyah, Sepanyol, Belanda dan Inggeris akan datang seorang demi seorang.', a: 'dunia', ok: () => !!S.brt && Object.values(S.brt.r).every(r => r.f == 'tamat'), h: 6000 },
+  { b: 1, t: 'Tinggalkan warisan', d: 'Kumpul 360 mata warisan dan kekalkan kestabilan 70%. Buka Warisan untuk lihat lima tiang.', a: 'warisan', ok: () => !!S.wrs && !!S.wrs.tamat, h: 10000 },
 ];
+// simpanan sebelum 2.1.0 kira misi tanpa yang bertanda b: pindahkan ke misi yang sama dalam senarai baru
+const pindahMisi = i => { const L = MISI_D.map((m, j) => m.b ? -1 : j).filter(j => j >= 0); return i < L.length ? L[i] : L[L.length - 1] + 1; };
 const misi = () => daulat() ? MISI_D : MISI_P;
 /* ---------- DAULAT: tahap, bukit, utusan, amaran ---------- */
 const makanan = () => jumlah('ikan') + jumlah('beras');
@@ -274,10 +286,11 @@ const drt = G.DARAT && arm ? G.DARAT(apiL, pel, alam, ist, arm) : null, eks = G.
 const hdp = G.HIDUP && drt ? G.HIDUP(apiL, pel, arm, drt) : null;
 const rky = G.RAKYAT && hdp ? G.RAKYAT({ ...apiL, kerja: () => kerja }, pel, alam, ist, drt, hdp) : null; if (rky) { const t1 = pel.luar.tarikan, b2 = pel.luar.bahaya; pel.luar.tarikan = () => t1() + rky.kesan.tarikan(); pel.luar.bahaya = () => b2() + rky.kesan.bahaya(); }
 const klg = G.KELUARGA && rky ? G.KELUARGA(apiL) : null, rsk = G.RISIK && rky ? G.RISIK(apiL, alam, ist, rky, hdp) : null, brt = G.BARAT && jauh ? G.BARAT({ ...apiL, tahun: () => tahun() }, jauh, drt) : null; if (brt) { const t2 = pel.luar.tarikan, m0 = jauh.kesan.meriam; pel.luar.tarikan = () => t2() + brt.kesan.tarikan(); arm.luar.meriam = drt.luar.meriam = () => m0() || brt.kesan.meriam(); }
+const wrs = G.WARISAN && brt ? G.WARISAN(apiL, { ist, jauh, eks, klg }) : null;
 let kira = 0;
 function langkah() { const dt = D.LANGKAH; S.t += dt; for (const b of S.b) b.k == 'rumah' ? rumah(b, dt) : keluar(b, dt); for (const k of S.k) jalanKereta(k, dt); if (S.k.some(k => k.mati)) S.k = S.k.filter(k => !k.mati); kapal(dt); if (S.sejuk > 0) S.sejuk -= dt;
   if (S.bantu > 0 && (S.bantu -= dt) <= 0) { S.bantu = 0; const b = cari('pasar') || cari('jeti'); if (b) { b.s.beras = (b.s.beras || 0) + 20; if (jumlah('papan') < 10) b.s.papan = (b.s.papan || 0) + 15; beri('bantuan', {}); } }
-  if (daulat()) { pel.langkah(dt); alam.langkah(dt); ist.langkah(dt); arm && arm.langkah(dt); drt && drt.langkah(dt); eks && eks.langkah(dt); jauh && jauh.langkah(dt); hdp && hdp.langkah(dt); rky && rky.langkah(dt); klg && klg.langkah(dt); rsk && rsk.langkah(dt); brt && brt.langkah(dt); } if (Math.round(S.t / dt) % 4 == 0) { kerahan(); kiraHati(); for (const b of S.b) if (b.k == 'rumah') { const L = keperluan(b); b.sd = L.length && L.every(q => q.ok) ? Math.min(60, b.sd + 1) : Math.max(0, b.sd - 2); if (Math.round(S.t) % 5 == 0) { b.skl = dekat(b, 'sekolah') ? 1 : 0; b.kln = dekat(b, 'klinik') ? 1 : 0; } } else hantar(b); const n = D.TAHAP[S.tahap + 1]; if (daulat()) { S.makanOk = n && n.syarat && makanan() >= n.syarat.makan ? S.makanOk + 1 : 0; amaranMakan(); utusanHidup(1); } if (n && !n.nanti && syaratTahap().every(q => q.ok)) { S.tahap++; beri('tahap', { ke: S.tahap }); } const m = misi()[S.misi]; if (m && m.ok()) { S.misi++; S.wang += m.h; beri('misi', { m }); } } }
+  if (daulat()) { pel.langkah(dt); alam.langkah(dt); ist.langkah(dt); arm && arm.langkah(dt); drt && drt.langkah(dt); eks && eks.langkah(dt); jauh && jauh.langkah(dt); hdp && hdp.langkah(dt); rky && rky.langkah(dt); klg && klg.langkah(dt); rsk && rsk.langkah(dt); brt && brt.langkah(dt); wrs && wrs.langkah(dt); } if (Math.round(S.t / dt) % 4 == 0) { kerahan(); kiraHati(); for (const b of S.b) if (b.k == 'rumah') { const L = keperluan(b); b.sd = L.length && L.every(q => q.ok) ? Math.min(60, b.sd + 1) : Math.max(0, b.sd - 2); if (Math.round(S.t) % 5 == 0) { b.skl = dekat(b, 'sekolah') ? 1 : 0; b.kln = dekat(b, 'klinik') ? 1 : 0; } } else hantar(b); const n = D.TAHAP[S.tahap + 1]; if (daulat()) { S.makanOk = n && n.syarat && makanan() >= n.syarat.makan ? S.makanOk + 1 : 0; amaranMakan(); utusanHidup(1); } if (n && !n.nanti && syaratTahap().every(q => q.ok)) { S.tahap++; beri('tahap', { ke: S.tahap }); } const m = misi()[S.misi]; if (m && m.ok()) { S.misi++; S.wang += m.h; beri('misi', { m }); } } }
 let lebih = 0;
 function maju(saat) { lebih += saat; let n = 0; while (lebih >= D.LANGKAH && n < 400) { langkah(); lebih -= D.LANGKAH; n++; } if (n >= 400) lebih = 0; return n; }
 
@@ -297,7 +310,7 @@ function masalah(s) { if (!s || typeof s != 'object' || s.v !== VER) return 'ver
   if (dl && s.arm && arm) { const m = arm.masalah(s.arm, s); if (m) return m; }
   if (dl && s.jauh && jauh) { const m = !s.plb || !s.alam ? 'jauh' : jauh.masalah(s.jauh); if (m) return m; }
   if (dl && s.eks && eks) { const m = !s.drt || !s.arm || !s.alam ? 'ekspedisi' : eks.masalah(s.eks); if (m) return m; }
-  for (const [k, m, perlu] of [['klg', klg, 1], ['rsk', rsk, s.alam], ['brt', brt, s.jauh && s.plb]]) if (dl && s[k] && m) { const e = !perlu ? k : m.masalah(s[k]); if (e) return e; }
+  for (const [k, m, perlu] of [['klg', klg, 1], ['rsk', rsk, s.alam], ['brt', brt, s.jauh && s.plb], ['wrs', wrs, 1]]) if (dl && s[k] && m) { const e = !perlu ? k : m.masalah(s[k]); if (e) return e; }
   if (dl && s.rky && rky) { const m = !s.plb || !s.alam ? 'rakyat' : rky.masalah(s.rky); if (m) return m; }
   if (dl && s.hdp && hdp) { const m = hdp.masalah(s.hdp); if (m) return m; }
   if (dl && s.drt && drt) { const m = drt.masalah(s.drt, s); if (m) return m; }
@@ -306,6 +319,6 @@ function masalah(s) { if (!s || typeof s != 'object' || s.v !== VER) return 'ver
 const sah = s => !masalah(s);
 // syarat asal Prosperia 0.5: dipakai hanya bila salinan simpanan lama gagal semakan penuh, supaya ia masih boleh dimainkan
 const sahLama = s => { const BB = D.set().BANGUNAN; return !!s && s.v === VER && s.mod === undefined && no(s.wang) && no(s.t) && [s.b, s.jl, s.k].every(Array.isArray) && !!s.dagang && !!s.dagang.pesan && !!s.dagang.f && !!s.kapal && s.b.every(b => b && BB[b.k] && no(b.x) && no(b.y) && dalam(b.x, b.y) && dalam(b.x + BB[b.k].s - 1, b.y + BB[b.k].s - 1) && b.s && b.o) && s.jl.every(petakAda) && s.k.every(k => Array.isArray(k.jl) && k.jl.length && D.BARANG[k.g]); };
-function muat(teks, longgar) { let s; try { s = JSON.parse(teks); } catch (e) { return false; } if (!sah(s) && !(longgar && sahLama(s))) return false; tukar(s.mod); S = s; for (const g of kunci()) { S.dagang.pesan[g] ??= { m: '', simpan: D.BARANG[g].simpan, kuota: 40 }; S.dagang.f[g] ??= 1; } S.tb ??= {}; S.statistik ??= { hasil: {}, makan: 0 }; if (daulat()) { S.notis ??= { makan: 0, t: -999 }; S.restu ??= 0; S.makanOk ??= 0; S.untung ??= 0; S.tiba ??= 0; S.seberang ??= 0; S.bukit ??= 0; S.pg ??= []; } lebih = 0; acara = []; bina(); kerahan(); return true; }
-G.SIM = { suasana, get S() { return S; }, get jalan() { return jalan; }, get isi() { return isi; }, get pokok() { return pokok; }, get vj() { return vj; }, get kerja() { return kerja; }, get lebih() { return lebih; }, get T() { return T; }, get pagar() { return pagar; }, paksiPintu, semakPagar, binaPagar, buangPagar, hadB, pel, alam, ist, arm, drt, eks, jauh, hdp, rky, klg, rsk, brt, semakIstana, binaIstana, get daulat() { return daulat(); }, masalah, syaratTahap, tempahBukit, jawabUtusan, makanan, tahun, punca, kunciT, kakiBukit, bolehRoboh, N, idx, dalam, baru, muat, simpan, sah, maju, langkah, semak, binaan, semakJalan, binaJalan, roboh, pindah, buangJalan, buangPokok, dgn, cari, pop, jumlah, status, keperluan, bolehNaik, naik, terbuka, pintu, sambung, laluan, hargaJual, hargaBeli, kapalLagi, kecemasan, get MISI() { return misi(); }, petak, datang, ambilAcara: () => { const a = acara; acara = []; return a; } };
+function muat(teks, longgar) { let s; try { s = JSON.parse(teks); } catch (e) { return false; } if (!sah(s) && !(longgar && sahLama(s))) return false; tukar(s.mod); S = s; for (const g of kunci()) { S.dagang.pesan[g] ??= { m: '', simpan: D.BARANG[g].simpan, kuota: 40 }; S.dagang.f[g] ??= 1; } S.tb ??= {}; S.statistik ??= { hasil: {}, makan: 0 }; if (daulat()) { S.notis ??= { makan: 0, t: -999 }; S.restu ??= 0; S.makanOk ??= 0; S.untung ??= 0; S.tiba ??= 0; S.seberang ??= 0; S.bukit ??= 0; S.pg ??= []; if (S.mv !== 2) { S.misi = pindahMisi(S.misi); S.mv = 2; } } lebih = 0; acara = []; bina(); kerahan(); return true; }
+G.SIM = { suasana, get S() { return S; }, get jalan() { return jalan; }, get isi() { return isi; }, get pokok() { return pokok; }, get vj() { return vj; }, get kerja() { return kerja; }, get lebih() { return lebih; }, get T() { return T; }, get pagar() { return pagar; }, paksiPintu, semakPagar, binaPagar, buangPagar, hadB, pel, alam, ist, arm, drt, eks, jauh, hdp, rky, klg, rsk, brt, wrs, pindahMisi, semakIstana, binaIstana, get daulat() { return daulat(); }, masalah, syaratTahap, tempahBukit, jawabUtusan, makanan, tahun, punca, kunciT, kakiBukit, bolehRoboh, N, idx, dalam, baru, muat, simpan, sah, maju, langkah, semak, binaan, semakJalan, binaJalan, roboh, pindah, buangJalan, buangPokok, dgn, cari, pop, jumlah, status, keperluan, bolehNaik, naik, terbuka, pintu, sambung, laluan, hargaJual, hargaBeli, kapalLagi, kecemasan, get MISI() { return misi(); }, petak, datang, ambilAcara: () => { const a = acara; acara = []; return a; } };
 })(typeof globalThis !== 'undefined' ? globalThis : self);
