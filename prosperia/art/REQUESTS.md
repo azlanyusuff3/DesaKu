@@ -15,15 +15,73 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D13: finer homes, new workplaces and four turning points (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-051 | `D13_rumah.png` | `guides/D13_rumah_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-052 | `D13_bandar.png` | `guides/D13_bandar_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-053 | `D13_tokoh.png` | `guides/D13_tokoh_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-054 | `D13_ikon.png` | `guides/D13_ikon_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-055 | `D13_adegan.png` | `guides/D13_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+
+DLT-046 to DLT-050 passed every check (the galley with 0 px of deviation in all six cells) and are in the game. No revision needed.
+
+Draw in this order. All sheets: exactly 1536 x 1024, opaque, no readable text, no flags, no crosses, crescents, coats of arms or other religious or national symbols. All people are fictional, dignified, covered and modest, never caricature. DLT-051 to DLT-054 use a flat #FF00FF background with clean edges and no magenta, pink or purple on any object.
+
+### DLT-051: `D13_rumah.png`, six finer homes (3 x 2, cells 512 x 512)
+
+Same painter, light and materials as `D01_rumah.png` and `D10_bandar.png`. Footprint corners and object bounds within 4 px of the guide. No people, loose scenery or ground outside the footprint, no shadow on magenta. The ladder keeps its place.
+
+Top row, homes of comfortable families: good mid-brown timber, neat thick nipah thatch, carved shutters, clean verandah. 1. `dr_6`: low hipped roof, small potted plants on the verandah. 2. `dr_7`: front gable and lower side wing, pale woven-bamboo front wall. 3. `dr_8`: long ridge with a lower front roof over a full verandah. Bottom row, homes of nobles and great merchants: darker polished timber, fine dark red-brown shingles, green painted shutters, carved gable edges with restrained gilt. 4. `dr_9`: two-tier hipped roof. 5. `dr_10`: L-shaped house with an open corner verandah. 6. `dr_11`: wide cream-walled house with a small raised gable over the door. Rows must read as two clearly different ranks at small size.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `dr_6` | 0, 0, 512, 512 | 2 x 2 | 3.2 | (256, 365) | (51, 365), (256, 263), (461, 365), (256, 467) | 77, 128, 445, 436 | entrance (154, 416) |
+| 2 | `dr_7` | 512, 0, 1024, 512 | 2 x 2 | 3.2 | (768, 365) | (563, 365), (768, 263), (973, 365), (768, 467) | 584, 82, 948, 435 | entrance (666, 416) |
+| 3 | `dr_8` | 1024, 0, 1536, 512 | 2 x 2 | 3.2 | (1280, 365) | (1075, 365), (1280, 263), (1485, 365), (1280, 467) | 1109, 85, 1475, 436 | entrance (1178, 416) |
+| 4 | `dr_9` | 0, 512, 512, 1024 | 2 x 2 | 3.2 | (256, 877) | (51, 877), (256, 775), (461, 877), (256, 979) | 65, 612, 457, 958 | entrance (154, 928) |
+| 5 | `dr_10` | 512, 512, 1024, 1024 | 2 x 2 | 3.2 | (768, 877) | (563, 877), (768, 775), (973, 877), (768, 979) | 591, 574, 974, 956 | entrance (666, 928) |
+| 6 | `dr_11` | 1024, 512, 1536, 1024 | 2 x 2 | 3.2 | (1280, 877) | (1075, 877), (1280, 775), (1485, 877), (1280, 979) | 1104, 577, 1494, 958 | entrance (1178, 928) |
+
+### DLT-052: `D13_bandar.png`, workplaces, garden and foreign trading house (3 x 2, cells 512 x 512)
+
+Same rules as DLT-051. 1. `d_besi`: blacksmith, packed earth, open shed, stone forge with a small orange glow, anvil on a stump, water tub, iron bars on a rack. 2. `d_pustaka`: library on a low stone base, two-tier dark shingle roof, green shutters, writing desk with rolled paper in front. 3. `d_penjara`: plain low stone lock-up, thatched roof, heavy door, two small barred windows, short stake fence; sober, nobody inside. 4. `d_pintuair`: timber sluice gate between two stone banks, a little blue-green water at its foot. 5. `d_taman`: royal garden, square stone pool with a small open pavilion in the middle, paved cross paths, four flower beds of yellow, white and red. Keep the beds neat and low, inside the footprint; the spiky grey shapes in the guide are only bushes. 6. `d_loji`: foreign merchants' trading house, lime-washed wall, clay-tile roof, small open weighing shelter, bales, chests and barrels in the yard.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_besi` | 0, 0, 512, 512 | 2 x 2 | 3.2 | (256, 355) | (51, 355), (256, 253), (461, 355), (256, 457) | 66, 99, 458, 450 | none |
+| 2 | `d_pustaka` | 512, 0, 1024, 512 | 2 x 2 | 3.2 | (768, 365) | (563, 365), (768, 263), (973, 365), (768, 467) | 579, 105, 963, 454 | entrance (666, 416) |
+| 3 | `d_penjara` | 1024, 0, 1536, 512 | 2 x 2 | 3.2 | (1280, 355) | (1075, 355), (1280, 253), (1485, 355), (1280, 457) | 1090, 120, 1470, 450 | none |
+| 4 | `d_pintuair` | 0, 512, 512, 1024 | 1 x 1 | 5 | (256, 872) | (96, 872), (256, 792), (416, 872), (256, 952) | 106, 629, 406, 943 | none |
+| 5 | `d_taman` | 512, 512, 1024, 1024 | 3 x 3 | 2.3 | (768, 852) | (547, 852), (768, 742), (989, 852), (768, 962) | 558, 728, 978, 958 | none |
+| 6 | `d_loji` | 1024, 512, 1536, 1024 | 3 x 3 | 2.3 | (1280, 862) | (1059, 862), (1280, 752), (1501, 862), (1280, 972) | 1070, 628, 1490, 968 | entrance (1133, 899) |
+
+### DLT-053: `D13_tokoh.png`, eight portraits (4 x 2, cells 384 x 512)
+
+Portrait rules, painter, light and framing exactly as DLT-012 and `D12_utusan.png`. At least 12 px of magenta above every headdress.
+
+1. `utus_kelantan`: woman about 40, court envoy, hair covered by a deep blue silk scarf, silver and gold woven shoulder cloth. 2. `kp_besi`: blacksmith about 45, strong, plain brown headcloth, leather apron over a dark shirt, hammer on the shoulder. 3. `kp_pustaka`: librarian, woman about 50, cream headscarf, calm, holding a leather-bound book. 4. `kp_penjara`: prison warden about 48, black headcloth, dark green jacket, ring of iron keys, stern but fair. 5. `kp_taman`: gardener, man about 60, straw hat, light shirt, basket of white and yellow flowers. 6. `kp_saingan`: rival harbour master about 44, slim, clever smile, dark blue headcloth with gold thread, maroon jacket, holding a small brass weight. 7. `kp_nujum`: palace chronicler about 65, white beard, white headcloth, pale grey robe, rolled manuscript. 8. `kp_pandu`: harbour girl about 20, guide for new players, friendly, leaf-green headscarf, simple yellow blouse, open hand as if welcoming.
+
+### DLT-054: `D13_ikon.png`, six icons (3 x 2, cells 512 x 512)
+
+Exactly the style, outline and scale of `D12_ikon.png`. Readable at 38 px. 1. `ikon_zaman`: brass hourglass beside a rolled manuscript. 2. `ikon_saingan`: two small trading jetties facing each other with one bale between them. 3. `ikon_pandu`: lit bamboo torch over a small painted map. 4. `ikon_pindah`: carved wooden chest with a large brass key and a curved arrow made of rope. 5. `ikon_muzik`: round frame drum with a bamboo flute across it. 6. `ikon_terusan`: short stretch of blue-green canal between two stone banks with a tiny sampan.
+
+### DLT-055: `D13_adegan.png`, four turning points (2 x 2, cells 768 x 512)
+
+**Opaque full scenes, no magenta**, same hand as `D12_tamat.png`. Each cell is a complete picture, no border or gap line, important parts inside the blue frame. No blood, no bodies, no recognisable real person.
+
+1. `adegan_z1405`: bright morning, a vast fleet of Chinese treasure ships with ribbed tan sails fills the strait; on the young wooden jetty Melaka officials receive a dignified envoy and chests of silk. 2. `adegan_z1456`: night on a riverbank, hundreds of small lamps tied to the trees make the defenders look like a huge army, Melaka war boats in front, distant enemy lamps turning away. 3. `adegan_z1511`: heavy dusk, a line of western galleons on the horizon, Melaka defenders with shields and bronze cannon ready on the town bridge, families led inland calmly. Tense, before any fighting. 4. `adegan_z1641`: grey dawn beside old weathered stone walls, a Melaka leader and western officers in plain dark coats talk over a map on a barrel, smoke-free, ships waiting offshore.
+
 ## DAULAT batch D12: legacy, war and new neighbours (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-046 | `D12_tamat.png` | `guides/D12_tamat_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-047 | `D12_peristiwa.png` | `guides/D12_peristiwa_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-048 | `D12_ikon.png` | `guides/D12_ikon_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-049 | `D12_utusan.png` | `guides/D12_utusan_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-050 | `D12_ghali.png` | `guides/D12_ghali_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-046 | `D12_tamat.png` | `guides/D12_tamat_guide.png` | INTEGRATED (2027-01-02, version 2.2.0) |
+| DLT-047 | `D12_peristiwa.png` | `guides/D12_peristiwa_guide.png` | INTEGRATED (2027-01-02, version 2.2.0) |
+| DLT-048 | `D12_ikon.png` | `guides/D12_ikon_guide.png` | INTEGRATED (2027-01-02, version 2.2.0) |
+| DLT-049 | `D12_utusan.png` | `guides/D12_utusan_guide.png` | INTEGRATED (2027-01-02, version 2.2.0) |
+| DLT-050 | `D12_ghali.png` | `guides/D12_ghali_guide.png` | INTEGRATED (2027-01-02, version 2.2.0) |
 
 DLT-041 to DLT-045 passed every check with 0 to 1 px of deviation and are in the game. No revision needed.
 

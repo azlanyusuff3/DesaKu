@@ -132,6 +132,12 @@ const T = [
   { id: 'e_darat', e: 'mendarat', p: 10, r: 200, m: [[['farid', 'Mereka dah naik ke pantai! Semua masuk dalam pagar', 0], ['senah', 'Kira budak-budak. Kira sekali lagi', 2]]] },
   { id: 'e_jong', e: 'jongPulang', p: 5, r: 900, m: [[['din', 'Jong kita balik! Bau rempah sampai ke darat', 0], ['yati', 'Saya dah berdiri kat pengkalan dari pagi', 0]]] },
   { id: 'e_warisan', e: 'wariskan', p: 10, r: 60, m: [[['abu', 'Tok sampai sini masa semuanya semak. Sekarang tok tak kenal semua muka di pasar. Tok suka', 1], ['senah', 'Periuk mak cik dah tukar tiga kali. Tuanku masih sama', 1], ['lina', 'Nanti orang cerita pasal kita tak?', 0], ['aina', 'Mereka dah mula cerita', 1]]] },
+  { id: 'e_perang', e: 'perangMula', p: 10, r: 300, m: [[['abu', 'Perang senang diisytihar. Yang susah, menunggu orang balik', 2], ['senah', 'Mak cik dah mula jemur nasi kering', 2]]] },
+  { id: 'e_damai', e: 'perangTamat', p: 10, r: 300, m: [[['yati', 'Betul ke dah damai? Saya dengar loceng lain macam', 0], ['aina', 'Betul. Malam ni kita tidur dengan pintu terbuka', 1]]] },
+  { id: 'e_cegat', e: 'cegat', p: 8, r: 600, m: [[['din', 'Sampan laju baru sampai. Kapal kita kena halang kat luar sana', 0], ['abu', 'Laksamana tahu kerja dia. Kita doakan', 2]]] },
+  { id: 'e_negeri', e: 'negeriBaru', p: 6, r: 500, m: [[['lina', 'Ada utusan baru lagi! Bahasa dia lain, tapi senyum dia sama', 0], ['senah', 'Kalau dah senyum, mesti dah lapar', 1]]] },
+  { id: 'e_penaja', e: 'penaja', p: 8, r: 600, m: [[['farid', 'Patut la lanun tu kapal dia baru je. Ada orang bayar rupanya', 0]]] },
+  { id: 'e_besar', e: 'kapalBesar', p: 8, r: 300, m: [[['din', 'Kapal baru kita turun air tadi. Satu muara jadi beralun', 0], ['farid', 'Saya yang tarik tali. Tangan dah macam tali', 0]]] },
   // ---- sembang kosong
   { id: 's_hujan', p: 1, r: 1500, m: [[['yati', 'Siapa jemur kain kat tepi pasar? Langit gelap tu', 0], ['farid', 'Bukan saya', 0], ['yati', 'Kain ni bau macam Farid', 0], ['farid', 'Saya datang', 0]]] },
   { id: 's_ayam', p: 1, r: 1500, m: [[['abu', 'Siapa nampak ayam tok? Warna perang', 2], ['lina', 'Semua ayam warna perang tok', 0], ['abu', 'Yang ni muka dia garang', 0], ['din', 'Ouh ada, dia kejar saya tadi', 0]]] },

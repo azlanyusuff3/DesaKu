@@ -20,6 +20,7 @@ Game bina bandar dan empayar maritim Melayu, latar sekitar 1400. Dibina atas enj
 | `risik.js` | Perisik kita dan perisik asing (`S.rsk`) |
 | `barat.js` | Uthmaniyah, Sepanyol, Belanda, Inggeris dan kontrak lada (`S.brt`) |
 | `warisan.js` | Belanja negeri, lima tiang warisan dan penamat kempen (`S.wrs`) |
+| `laut.js` | Pintasan di laut, konvoi, perang diisytihar, penaja lanun, rusuhan luar dan hadiah sahabat (`S.lt`) |
 | `alam.js`, `carta.js` | Fasa 3: lapan kuasa, hubungan, utusan, tuntutan (`S.alam`), dan carta dunia. `alam.js` mengubah pelabuhan hanya melalui `pel.luar` |
 | `sembang.js`, `sembang_daulat.js` | Enjin suara rakyat, dan ayat DAULAT. Topik baru masuk `T` dalam `sembang_daulat.js`. Jangan guna benda yang belum wujud sekitar 1400 |
 | `lukis.js` | Kamera dan lukisan. `SPRD` pilih sprite DAULAT, `rupaDaulat` pilih pokok |
