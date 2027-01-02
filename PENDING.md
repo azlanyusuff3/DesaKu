@@ -1,6 +1,6 @@
 # DAULAT: apa yang belum ada
 
-Dikemas kini 2027-01-03, versi 3.1.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
+Dikemas kini 2027-01-03, versi 3.2.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
 
 ## Siap dalam 2.4.0
 - [x] 17. Muzik latar dan bunyi alam
@@ -35,17 +35,17 @@ Dikemas kini 2027-01-03, versi 3.1.0. Claude kemas kini fail ini setiap pusingan
 - [x] 20. Pusingan pertama: penjadual babak, halaman rumah, pasar dan pengkalan dengan lukisan sedia ada
 - [x] 21. D14 halaman rumah: 16 orang baru, haiwan, gasing, sepak raga, batu seremban, tali, menyapu, belah kayu, menganyam, memasak
 - [x] 22. D15 pasar dan gerai makan: lapan lapak, tawar-menawar, serahan bungkusan, penjaja kuih, budak suruhan, tetamu asing, pagi sibuk
-- [ ] 23. D16 pengkalan: angkat dan letak muatan, timbunan, kerani, pedati lembu berbingkai penuh (menunggu lukisan D16)
-- [ ] 24. D17 kerja seluruh bandar
+- [x] 23. D16 pengkalan: angkat dan letak muatan, timbunan naik turun, kerani, pegawai timbang, nakhoda, keluarga nelayan, pedati lembu berbingkai penuh
+- [ ] 24. D17 kerja seluruh bandar (menunggu lukisan DLT-078 hingga 082)
 - [ ] 25. D18 haiwan dan pertemuan spontan
 - [ ] 26. D19 masa, cuaca dan keadaan negeri
-- [ ] 27. Sekurang-kurangnya 80 orang berlainan (sekarang 51, pelan dalam prosperia/art/WATAK.md)
+- [ ] 27. Sekurang-kurangnya 80 orang berlainan (sekarang 67, jadi 83 selepas D17, pelan dalam prosperia/art/WATAK.md)
 
 ## Alam Melaka (mulai versi 3.0.0, ikut DAULAT_ALAM_MELAKA_CLAUDE.md)
 
 - [x] 28. Pas pertama: mod Prosperia bersara dengan selamat, kampung awal 1400, jalan tanah berliku, Warkah Melaka, antara muka kayu dan lontar
-- [ ] 29. U01 kit antara muka (DLT-074 hingga 077, dilukis selepas D16): papan, butang, lejar, ikon, lukisan subuh di menu
-- [ ] 30. D20 sisa pakaian moden: ikon "rakyat" lama, reka rumah bertangga batu dan atap zink yang masih boleh dipilih sendiri, pemandu pedati, nelayan sampan
+- [x] 29. U01 kit antara muka: papan, butang, lejar, warkah, petisyen, ikon, lukisan subuh di menu
+- [ ] 30. D20 sisa pakaian moden: ikon "rakyat" lama, reka rumah bertangga batu dan atap zink yang masih boleh dipilih sendiri, nelayan sampan (pedati dan pemandunya sudah ikut zaman)
 - [ ] 31. D21 jalan dilukis: bekas roda dan peralihan ke jambatan dengan lukisan sebenar (lopak selepas hujan, titian kayu dan tepi berumput sudah ada)
 - [ ] 32. D22 rumah: kolong berisi barang, dapur luar, halaman kerja (susunan barang asas sudah ada)
 - [ ] 33. D23 tumbuhan: pinang, pandan, paku, tunggul, kelapa condong pelbagai umur (rumpun nipah, lalang, bakau dan anak kelapa di tebing sudah ada)

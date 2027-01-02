@@ -35,6 +35,10 @@ for f in sorted(glob.glob(D + '/../art/guides/D[01][0-9]_*.json')):
         if c['sprite'] in TAMPAL: im = tampal(im, c['sel'][0], c['sel'][1], *TAMPAL[c['sprite']])
     for c in g['sel']:   # cili belum sampai ke Asia sekitar 1400: mangkuk kedua jadi halia dan kunyit kering
         if c['sprite'] == 'pr_rempah': a = np.asarray(im).copy(); x, y, w, h = c['sel']; s = a[y:y + h, x + 88:x + 128].astype(float); m = (s[..., 0] > s[..., 1] * 2.1) & (s[..., 0] > 90) & (s[..., 2] < 90) & (np.arange(h)[:, None] < 222 - 24); l = s.max(2) / 255; s[m] = (np.dstack([l * 214, l * 176, l * 112]))[m]; a[y:y + h, x + 88:x + 128] = s.clip(0, 255); im = Image.fromarray(a.astype('uint8'))
+    if g['id'] in ('DLT-067', 'DLT-068', 'DLT-069', 'DLT-070', 'DLT-071'):   # D16 dilukis lebih merah daripada D14 dan D15: kulit dan kain diselaraskan. Latar magenta tak disentuh
+        a = np.asarray(im).astype(float); lt = np.minimum(a[..., 0], a[..., 2]) - a[..., 1] > 90; b = a.copy(); mr = np.clip((a[..., 0] - a[..., 1]) / 255, 0, 1); b[..., 1] += a[..., 0] * mr * .2; b[..., 2] += a[..., 0] * mr * .04; b[..., 0] *= .97; b[lt] = a[lt]; im = Image.fromarray(b.clip(0, 255).astype('uint8'))
+    for c in g['sel']:   # jaring: sisa warna latar di celah mata jaring jadi benang kelabu
+        if c['sprite'] in ('pr_jala', 'pr_jalagantung', 'pr_ikanjemur', 'wt_seman_6', 'wt_makngah_6', 'wt_makngah_7'): a = np.asarray(im).astype(float); x, y, w, h = c['sel']; q = a[y:y + h, x:x + w]; t = np.minimum(q[..., 0], q[..., 2]) - q[..., 1]; m = (t > 14) & (t < 200) & (q[..., 2] > q[..., 1] * 1.12); l = q.mean(2) * .72; q[m] = np.dstack([l * 1.08, l * .98, l * .8])[m]; im = Image.fromarray(a.clip(0, 255).astype('uint8'))
     im = kunci(im)
     for c in g['sel']:
         n = c['sprite']; x, y, w, h = c['sel']; q = im.crop((x, y, x + w, y + h)); bb = q.getchannel('A').point(lambda v: 255 * (v > 90)).getbbox()
@@ -50,6 +54,11 @@ for f in sorted(glob.glob(D + '/../art/guides/D[01][0-9]_*.json')):
         else: z = (e[2] - e[0]) / q.width * r; ax = q.width * z / 2 - ((e[0] + e[2]) / 2 - c['pusat'][0]) * r; ay = q.height * z - (e[3] - c['pusat'][1]) * r
         q = tajam(prakali(q, round(q.width * z), round(q.height * z)), 30); hw = c['petak'] * 32 * K * .84
         F[n] = potong(q, ax, ay) if n in ('d_pengkalan', 'd_limbungan') or n.startswith(('d_lancang', 'd_jong', 'd_lanun', 'd_penjajap', 'd_nau', 'd_galeon', 'd_ghali')) or g['id'] in TEMBOK and n != 'd_kububatu' else potong(bayang(q, 0, 0, [(ax - hw, ay), (ax, ay + hw / 2), (ax + hw * 1.3, ay - hw * .15), (ax + hw * .5, ay - hw * .62)], .5, 9), ax + 80, ay + 60); siap.append(n)
+# ikon antara muka U01: kecil, di halaman ketiga supaya ada sebaik peta dibuka
+f = f'{A}/U01_ikon.png'
+if os.path.exists(f):
+    g = json.load(open(D + '/../art/guides/U01_ikon.json')); im = kunci(Image.open(f).convert('RGB'))
+    for c in g['sel']: x, y, w, h = c['sel']; q = im.crop((x, y, x + w, y + h)); q = q.crop(q.getchannel('A').point(lambda v: 255 * (v > 90)).getbbox()); z = 116 / max(q.size); F[c['sprite']] = (tajam(prakali(q, round(q.width * z), round(q.height * z)), 40), 0, 0); siap.append(c['sprite'])
 # kapal: lima arah dilukis, tiga lagi dicerminkan (paksi x dan y bertukar, jadi arah i jadi 2 - i)
 from PIL import ImageOps
 for kp in ('lancang', 'jong', 'lanun', 'penjajap', 'nau', 'galeon', 'ghali'):
@@ -64,7 +73,7 @@ for a, pg, pn in [(a, *k) for k in (('d_pagar_', 'd_pintu_'), ('d_batu_', 'd_pin
     n = pn + a; im, ox, oy = F[n]; e = 1 if a == 'x' else -1; P = lambda t, h: ((e * t * 32) * K - ox, (t * 16 - h * 39.2) * K - oy); m = Image.new('L', (im.width * 4, im.height * 4), 0)
     ImageDraw.Draw(m).polygon([tuple(v * 4 for v in P(t, h)) for t, h in ((-.5, -.17), (.5, -.17), (.5, 1.12), (-.5, 1.12))], fill=255); m = np.asarray(m.resize(im.size, Image.LANCZOS)) / 255; q = np.asarray(im).copy(); q[..., 3] = q[..., 3] * (1 - m); F[n + '_buka'] = (Image.fromarray(q), ox, oy)
 P2N = {'ikon_' + n for n in 'bekal semangat ufti naung rampas ampun wangian permata muslin meriam pangkalan pengaruh hujan ribut banjir kemarau api demam kanun ubat layar kira hikayat ramai perisik keluarga mahir besi perak kontrak w_makmur w_rakyat w_ilmu w_pengaruh w_daulat konvoi zaman saingan pandu pindah muzik'.split()}; P2 = ('utu', 'pb_', 'kl_', 'kp_', 'pj_', 'kt_', 'mw_')   # potret duduk di halaman kedua, dimuat bila panel pertama dibuka
-P3 = ('wt_', 'hw_', 'pr_', 'ps_', 'ks_', 'or_', 'd_nau', 'd_galeon', 'd_ghali', 'd_jong', 'd_penjajap', 'd_lanun', 'd_lancang', 'd_kapal')   # halaman ketiga: kapal, askar, orang dan kesan, dimuat awal bersama peta
+P3 = ('ui_', 'meterai_', 'dakwat', 'ikatan', 'wt_', 'hw_', 'pr_', 'ps_', 'ks_', 'or_', 'd_nau', 'd_galeon', 'd_ghali', 'd_jong', 'd_penjajap', 'd_lanun', 'd_lancang', 'd_kapal')   # halaman ketiga: kapal, askar, orang dan kesan, dimuat awal bersama peta
 W = 2048
 def pek(nama, pilih, k, kualiti):
     L = sorted(((n, q) for n, q in F.items() if pilih(n)), key=lambda q: (-q[1][0].height, q[0])); x = y = r = 0; M = {}; O = Image.new('RGBA', (W, 4096))

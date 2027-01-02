@@ -14,7 +14,7 @@
 <link rel="icon" sizes="32x32" type="image/png" href="../ikon-32.png?v=5">
 <link rel="icon" sizes="192x192" type="image/png" href="../ikon-192.png?v=5">
 <link rel="apple-touch-icon" sizes="180x180" type="image/png" href="../ikon-180.png?v=5">
-<link rel="stylesheet" href="gaya.css?v=27">
+<link rel="stylesheet" href="gaya.css?v=28">
 </head>
 <body>
 <canvas id="cv" aria-label="Peta bandar"></canvas>
@@ -24,10 +24,10 @@
 <section class="misi" id="misi" aria-live="polite"></section>
 
 <div class="stat">
-  <button class="cip" data-p="khazanah" aria-label="Khazanah"><canvas class="ik" data-ik="ikon_duit"></canvas><span><small>Khazanah</small><b id="hWang">0</b></span></button>
-  <button class="cip" data-p="rakyat" aria-label="Rakyat"><canvas class="ik" data-ik="ikon_keluarga" data-ik2="ikon_penduduk"></canvas><span><small>Rakyat</small><b id="hPop">0</b></span></button>
-  <button class="cip" data-p="hasil" aria-label="Makanan"><canvas class="ik" data-ik="ikon_beras"></canvas><span><small>Makanan</small><b id="hMakan">0</b></span></button>
-  <button class="cip" data-p="rakyat" aria-label="Kestabilan"><canvas class="ik" data-ik="ikon_semangat" data-ik2="d_balai"></canvas><span><small>Kestabilan</small><b id="hStabil">0</b></span></button>
+  <button class="cip" data-p="khazanah" aria-label="Khazanah"><canvas class="ik" data-ik="ui_khazanah" data-ik2="ikon_duit"></canvas><span><small>Khazanah</small><b id="hWang">0</b></span></button>
+  <button class="cip" data-p="rakyat" aria-label="Rakyat"><canvas class="ik" data-ik="ui_rakyat" data-ik2="ikon_keluarga"></canvas><span><small>Rakyat</small><b id="hPop">0</b></span></button>
+  <button class="cip" data-p="hasil" aria-label="Makanan"><canvas class="ik" data-ik="ui_makanan" data-ik2="ikon_beras"></canvas><span><small>Makanan</small><b id="hMakan">0</b></span></button>
+  <button class="cip" data-p="rakyat" aria-label="Kestabilan"><canvas class="ik" data-ik="ui_stabil" data-ik2="ikon_semangat"></canvas><span><small>Kestabilan</small><b id="hStabil">0</b></span></button>
   <button class="cip thn" data-p="tahun" aria-label="Tahun"><span><small id="lTahun">Tahun</small><b id="hTahun">1400</b></span></button>
   <div class="laju" id="laju" role="group" aria-label="Kelajuan">
     <button data-l="0" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><button data-l="1">1×</button><button data-l="2">2×</button><button data-l="5">5×</button>
@@ -37,7 +37,7 @@
 
 <nav class="bar" id="bar"></nav>
 
-<button class="warkahB" id="bWarkah" data-p="warkah" aria-label="Warkah Melaka"><canvas data-ik="ikon_hikayat" data-ik2="ikon_pandu"></canvas><i aria-hidden="true"></i></button>
+<button class="warkahB" id="bWarkah" data-p="warkah" aria-label="Warkah Melaka"><canvas data-ik="ui_warkah" data-ik2="ikon_hikayat"></canvas><i aria-hidden="true"></i></button>
 <div class="khabar" id="khabar" aria-live="polite"></div>
 <section class="segera" id="segera" role="alert" hidden></section>
 
@@ -65,6 +65,6 @@
 <script src="armada.js?v=4"></script>
 <script src="darat.js?v=5"></script>
 <script src="ekspedisi.js?v=2"></script>
-<script src="jauh.js?v=3"></script><script src="hidup.js?v=2"></script><script src="rakyat.js?v=2"></script><script src="keluarga.js?v=1"></script><script src="risik.js?v=2"></script><script src="barat.js?v=1"></script><script src="warisan.js?v=2"></script><script src="laut.js?v=1"></script><script src="bandar.js?v=1"></script><script src="zaman.js?v=1"></script><script src="carta.js?v=7"></script><script src="sim.js?v=18"></script><script src="warkah.js?v=1"></script><script src="sembang_daulat.js?v=7"></script><script src="sembang.js?v=17"></script><script src="gambar/atlas.js?v=3"></script><script src="gambar/daulat.js?v=16"></script><script src="lorong.js?v=2"></script><script src="kehidupan.js?v=4"></script><script src="lukis.js?v=30"></script><script src="muzik.js?v=1"></script><script src="pindah.js?v=1"></script><script src="panduan.js?v=1"></script><script src="utama.js?v=32"></script>
+<script src="jauh.js?v=3"></script><script src="hidup.js?v=2"></script><script src="rakyat.js?v=2"></script><script src="keluarga.js?v=1"></script><script src="risik.js?v=2"></script><script src="barat.js?v=1"></script><script src="warisan.js?v=2"></script><script src="laut.js?v=1"></script><script src="bandar.js?v=1"></script><script src="zaman.js?v=1"></script><script src="carta.js?v=7"></script><script src="sim.js?v=18"></script><script src="warkah.js?v=1"></script><script src="sembang_daulat.js?v=7"></script><script src="sembang.js?v=17"></script><script src="gambar/atlas.js?v=3"></script><script src="gambar/daulat.js?v=17"></script><script src="lorong.js?v=2"></script><script src="kehidupan.js?v=5"></script><script src="lukis.js?v=31"></script><script src="muzik.js?v=1"></script><script src="pindah.js?v=1"></script><script src="panduan.js?v=1"></script><script src="utama.js?v=33"></script>
 </body>
 </html>

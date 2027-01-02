@@ -235,3 +235,29 @@ body:is([data-tahap="3"],[data-tahap="4"]) .panel>header{background:linear-gradi
 @media (prefers-reduced-motion:reduce){.khabar{transition:none}}
 @media (orientation:landscape) and (max-width:780px){.adaP .cip .ik{display:none}.adaP .cip,.adaP .cip+.cip{padding:0 7px}.adaP .stat{padding:0 2px}}
 .istanaK{border-radius:3px;background:linear-gradient(#b9b08a,#8d8a5a)}.kapalK{border-radius:3px}.mini{border-radius:3px}
+/* ============================================================
+   Kit U01: bingkai kayu berikat rotan, lejar, warkah. Semuanya 9-slice, jadi saiz sentuhan dan teks tak berubah
+   ============================================================ */
+:root{--rel:url(gambar/kit_rel_biasa.webp?v=1);--kepala:url(gambar/kit_kepala_biasa.webp?v=1)}
+body:is([data-tahap="1"],[data-tahap="2"]){--rel:url(gambar/kit_rel_ukir.webp?v=1);--kepala:url(gambar/kit_kepala_ukir.webp?v=1)}
+body:is([data-tahap="3"],[data-tahap="4"]){--rel:url(gambar/kit_rel_ukir.webp?v=1);--kepala:url(gambar/kit_kepala_diraja.webp?v=1)}
+.stat,.misi,.laju,.nama,.daulat .nama,.letak,.bar,.papanM,body[data-tahap] :is(.stat,.bar,.misi,.laju,.nama,.letak){border:0 solid transparent;border-image:var(--rel) 16 22 14 22 fill/8px 11px 7px 11px/2px stretch;background:none;box-shadow:none;filter:drop-shadow(0 3px 5px rgba(20,12,4,.45))}
+.nama:before,.misi:before,.bar:before,.papanM:before{display:none}
+.stat{padding-left:9px;padding-right:9px}.bar{padding:5px 8px 4px!important}.misi{padding-left:5px;padding-right:5px}
+.warkahB,body[data-tahap] .warkahB{border:0 solid transparent;border-image:url(gambar/kit_kotak_kayu.webp?v=1) 22 fill/11px/1px stretch;background:none;box-shadow:none;filter:drop-shadow(0 3px 5px rgba(20,12,4,.45))}.warkahB canvas{width:42px;height:38px}
+.warkahB.lilin i{width:26px;height:26px;right:-7px;top:-8px;background:url(gambar/kit_meterai_lilin.webp?v=1) center/contain no-repeat;box-shadow:none;border-radius:0}.warkahB.lilin i:after{display:none}
+.panel>header,body[data-tahap] .panel>header{border:0 solid transparent;border-image:var(--kepala) 14 22 18 22 fill/7px 11px 9px 11px/3px 4px 2px 4px stretch;background:none;padding:2px 6px 6px 16px;min-height:52px;z-index:1}.panel>header:after{display:none}
+#panel[data-p=istana]>header:before{background:url(gambar/kit_meterai_lilin.webp?v=1) center/contain no-repeat;box-shadow:none;border-radius:0;right:60px;top:9px;width:32px;height:32px}
+.btn{border:0 solid transparent;border-image:url(gambar/kit_btn_kayu.webp?v=1) 14 16 14 16 fill/7px 8px 7px 8px stretch;background:none;box-shadow:none;text-shadow:0 1px 2px rgba(20,8,2,.7)}.btn:active:not(:disabled){border-image-source:url(gambar/kit_btn_kayu_tekan.webp?v=1);filter:none}
+.btn.u,.segera .btn.u,.surat.segera .btn.u{border-image-source:url(gambar/kit_btn_saga.webp?v=1);background:none;box-shadow:none;color:#fff1d8}.btn.u:active:not(:disabled){border-image-source:url(gambar/kit_btn_saga_tekan.webp?v=1)}
+.btn.m,.pandu .btn:not(.u){border-image:none;text-shadow:none}
+/* buku akaun: jahitan di kiri kekal semasa isi ditatal */
+#panel:is([data-p=dagang],[data-p=dasar],[data-p=khazanah],[data-p=lancar]) .isi{border:0 solid transparent;border-image:url(gambar/kit_lejar.webp?v=1) 28 24 28 36 fill/14px 12px 14px 18px stretch;background:none;padding-left:26px}
+.surat{border:0 solid transparent;border-image:url(gambar/kit_warkah_lipat.webp?v=1) 24 fill/12px stretch;background:none;box-shadow:none;padding:13px 14px;filter:drop-shadow(0 1px 3px rgba(60,36,10,.35))}.surat.segera{border-left:0;padding-left:18px}.surat.segera:before{content:"";width:34px;height:34px;flex:none;background:url(gambar/kit_meterai_lilin.webp?v=1) center/contain no-repeat}
+.surat.petisyen{border-top:0;border-image:url(gambar/kit_petisyen.webp?v=1) 28 24 20 24 fill/14px 12px 10px 12px stretch;position:relative;padding-top:20px;margin-top:16px}.surat.petisyen:before{content:"";position:absolute;left:50%;top:-10px;width:30px;height:25px;margin-left:-15px;background:url(gambar/kit_simpul.webp?v=1) center/contain no-repeat}
+.surat.diraja{border-image:url(gambar/kit_warkah_diraja.webp?v=1) 36 fill/18px round;padding:22px 20px}
+.khabar,.toast{border:0 solid transparent;border-image:url(gambar/kit_khabar.webp?v=1) 18 24 fill/9px 12px/3px stretch;background:none;box-shadow:none;filter:drop-shadow(0 2px 4px rgba(20,12,4,.4))}
+.segera:not(.surat){border:0 solid transparent;border-image:url(gambar/kit_rel_diraja.webp?v=1) 16 22 14 22 fill/8px 11px 7px 11px/2px stretch;background:none;box-shadow:none;filter:drop-shadow(0 5px 9px rgba(20,8,2,.5))}
+/* muka pintu: lukisan subuh U01 */
+#utama{background:linear-gradient(rgba(40,24,40,.5),rgba(40,24,40,.05) 34%,rgba(14,18,24,0) 62%,rgba(14,18,24,.5)),url(gambar/subuh.webp?v=1) 52% 50%/cover #2c3a4a}
+.papanM{padding:18px 18px 10px}

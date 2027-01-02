@@ -15,16 +15,69 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
-## DAULAT batch U01: interface kit "Alam Melaka" (approved 2027-01-02)
-
-Paint this batch **after D16 is finished**. Version 3.0.0 already works with plain woven, timber and paper textures, so nothing is blocked.
+## DAULAT batch D17: work around town (approved 2027-01-03)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-074 | `U01_kayu.png` | `guides/U01_kayu_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-075 | `U01_lejar.png` | `guides/U01_lejar_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-076 | `U01_ikon.png` | `guides/U01_ikon_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-077 | `U01_subuh.png` | `guides/U01_subuh_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-078 | `D17_kerja_a.png` | `guides/D17_kerja_a_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-079 | `D17_kerja_b.png` | `guides/D17_kerja_b_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-080 | `D17_kerja_c.png` | `guides/D17_kerja_c_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-081 | `D17_kerja_d.png` | `guides/D17_kerja_d_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-082 | `D17_prop.png` | `guides/D17_prop_guide.png` | APPROVED_FOR_CHATGPT |
+
+All general rules, the row and column table and the mirroring rule of batch D14 apply. Lessons from D16:
+
+1. **Skin and cloth came out redder than D14 and D15.** Claude corrected it in the packer. Match the warm olive-brown skin of `D15_jual_a.png` and keep rust and brown cloth less red.
+2. **No double objects.** Ujang still had a bundle on his back while setting another down. A tool or load appears once in each cell.
+3. **Nets, racks and gaps between tool and body must show pure #FF00FF**, not a pink blend.
+4. Cells 7 and 8 are two ends of the same movement. Feet or seat stay in exactly the same place, and only the torso, arms and tool move.
+
+### DLT-078: `D17_kerja_a.png`, field and forge
+
+1. `jamilah`, rice planter about 32, sturdy, woven cone hat over a faded blue headcloth, long-sleeved ochre blouse, dark sarong tucked to the knee, bare muddy feet. 7: bent at the waist, pushing a green seedling down, a small bunch in the far hand. 8: lower, the seedling touching the ground.
+2. `hamid`, reaper about 48, lean, grey stubble, checked headcloth, sleeveless brown-grey shirt, rolled trousers. 7: reaching forward with a small sickle. 8: pulling the sickle toward him, cut stalks in the far hand.
+3. `tukdin`, smith about 55, very broad forearms, bald with a short white beard, long leather apron over bare chest, dark trousers. 7: hammer raised above his head, tongs in the far hand. 8: hammer down at anvil height, tongs in the same place. No anvil in the cell.
+4. `ali`, smith's apprentice about 15, thin, soot on his cheek, tied-up hair, oversized dark tunic, rope belt. 7 and 8: working a vertical bamboo piston bellows, handle high, then low. Paint only the handle rod, not the bellows.
+
+### DLT-079: `D17_kerja_b.png`, timber
+
+1. `musa`, sawyer about 40, heavy shoulders, thick black moustache, plain white headcloth, bare chest, short brown sarong. 7: arms forward, pushing a long saw handle. 8: leaning back, pulling it.
+2. `ismail`, sawyer about 26, slim, long hair tied back, mustard sleeveless shirt, grey trousers. Same two ends of the stroke. In the game he faces Musa, mirrored, so their handles must be at the same height: 0.54 of Musa's height above the ground.
+3. `tahir`, carpenter about 50, a little stooped, chisel behind his ear, faded green shirt, dark apron. 7 and 8: pushing a small wooden plane, near, then far.
+4. `wahab`, shipwright about 36, tall, strong neck, red-brown headband, open tan vest, tar-stained trousers. 7 and 8: kneeling on one knee, mallet up, then down on a caulking chisel.
+
+Saw: paint only the handle and a hand's width of blade, ending at the edge of the red line. The game draws the log and the long blade.
+
+### DLT-080: `D17_kerja_c.png`, craft, garden and teaching
+
+1. `yam`, potter about 45, round arms, grey streak in her bun, clay-stained terracotta blouse, dark sarong. 7 and 8: sitting, both hands shaping a small wet pot in front of her, pot low and wide, then a little taller.
+2. `tijah`, weaver about 24, graceful, jasmine in her hair, deep indigo blouse, patterned maroon sarong. 7 and 8: sitting, passing a shuttle to the right, then to the left. No loom in the cell.
+3. `uda`, gardener about 58, bow-legged, big palm-leaf sun hat, patched cream shirt, short checked sarong. 7 and 8: pouring from a coconut-shell dipper, upright, then tipped. Water is two or three short strokes.
+4. `lebai`, teacher about 60, kind face, neat grey beard, white folded headcloth, long pale grey tunic, dark checked sarong. 7: standing, explaining with one raised hand, palm-leaf book in the other. 8: sitting cross-legged, reading the book.
+
+### DLT-081: `D17_kerja_d.png`, pupils and silat
+
+1. `aman`, boy pupil about 10, neat hair, pale blue shirt, brown short sarong. 7: sitting, reading from a small wooden writing board. 8: sitting, writing on it with a reed pen.
+2. `hawa`, girl pupil about 9, long plait, apricot blouse, olive sarong. Same two actions, slightly different tilt of the head.
+3. `ranggi`, silat student about 20, tall and light, dark headcloth, black tunic tied with a red sash, loose trousers. 7: low stance, near arm forward and open, far arm back. 8: risen guard, near hand raised, far hand at the chest.
+4. `sabri`, silat student about 23, stocky, shaved head, undyed cream tunic with a green sash. Same two stances.
+
+No weapons, belts with ranks or modern uniforms. Writing is never readable.
+
+### DLT-082: `D17_prop.png` (6 x 4, cells 256 x 256)
+
+Rules of DLT-061. Order, left to right, top to bottom: 1 `pr_semaian` tray of green rice seedlings. 2 `pr_ikatpadi` one tied sheaf of ripe rice. 3 `pr_landasan_0` small iron anvil on a stump, cold. 4 `pr_landasan_1` same anvil with a glowing blade and four short sparks. 5 to 7 `pr_relau_0..2` low clay forge: dark, glowing, glowing brighter (same outline, only the fire changes). 8 `pr_embusan` pair of upright bamboo bellows without the handle rods. 9 `pr_kuda_balak` log on two trestles with a long saw lying through the cut, **no people**. 10 `pr_kuda_ketam` carpenter's bench with one plank. 11 `pr_tatal` heap of wood shavings. 12 `pr_rangka` short section of a wooden hull with five ribs on blocks. 13 `pr_roda_tanah` low turntable with a lump of clay. 14 `pr_periukjemur` row of four unfired pots drying. 15 `pr_tenun` low floor loom with half-woven cloth. 16 `pr_kainjadi` stack of finished folded cloth. 17 `pr_tempayan` glazed water jar with a dipper. 18 `pr_pasu` young plant in an earthen pot. 19 `pr_rehal` folding wooden book stand with a closed palm-leaf book. 20 `pr_tikarbelajar` woven mat seen in 2:1 isometric view. 21 `pr_papantulis` two small writing boards leaning together. 22 `pr_gendangsilat` pair of small barrel drums. 23 `pr_obor` standing bamboo torch, **unlit**. 24 `pr_bakulalat` basket of hand tools.
+
+## DAULAT batch U01: interface kit "Alam Melaka" (approved 2027-01-02)
+
+Received and in the game. `lontar` is kept as a source only: its stripes are too strong behind small text, so the quieter generated palm-leaf paper stays. `bingkai`, the four strips and `meterai_tembaga` are packed when a screen needs them.
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-074 | `U01_kayu.png` | `guides/U01_kayu_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
+| DLT-075 | `U01_lejar.png` | `guides/U01_lejar_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
+| DLT-076 | `U01_ikon.png` | `guides/U01_ikon_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
+| DLT-077 | `U01_subuh.png` | `guides/U01_subuh_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
 
 ### Rules for the whole kit
 
@@ -57,13 +110,13 @@ Blue rectangle: what a portrait phone shows, so landing and houses sit inside it
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-067 | `D16_pikul_a.png` | `guides/D16_pikul_a_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-068 | `D16_pikul_b.png` | `guides/D16_pikul_b_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-069 | `D16_dek_a.png` | `guides/D16_dek_a_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-070 | `D16_dek_b.png` | `guides/D16_dek_b_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-071 | `D16_dek_c.png` | `guides/D16_dek_c_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-072 | `D16_pedati.png` | `guides/D16_pedati_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-073 | `D16_prop.png` | `guides/D16_prop_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-067 | `D16_pikul_a.png` | `guides/D16_pikul_a_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
+| DLT-068 | `D16_pikul_b.png` | `guides/D16_pikul_b_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
+| DLT-069 | `D16_dek_a.png` | `guides/D16_dek_a_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
+| DLT-070 | `D16_dek_b.png` | `guides/D16_dek_b_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
+| DLT-071 | `D16_dek_c.png` | `guides/D16_dek_c_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
+| DLT-072 | `D16_pedati.png` | `guides/D16_pedati_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
+| DLT-073 | `D16_prop.png` | `guides/D16_prop_guide.png` | INTEGRATED (2027-01-03, version 3.2.0) |
 
 All general rules, the row and column table and the mirroring rule of batch D14 apply. Lessons from D15:
 
