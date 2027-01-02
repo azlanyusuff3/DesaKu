@@ -15,15 +15,75 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D11: stone walls, western ships and families (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-041 | `D11_tembok.png` | `guides/D11_tembok_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-042 | `D11_galeon.png` | `guides/D11_galeon_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-043 | `D11_tokoh.png` | `guides/D11_tokoh_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-044 | `D11_ikon.png` | `guides/D11_ikon_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-045 | `D11_adegan.png` | `guides/D11_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+
+DLT-036 to DLT-040 passed every check and are in the game. No revision needed.
+
+Draw in this order. All sheets: exactly 1536 x 1024, opaque, no readable text, no flags, no crosses, crescents, coats of arms or other religious or national symbols. All people are fictional, dignified, covered and modest, never caricature. Every sheet except DLT-045 uses a flat #FF00FF background with clean edges and no magenta, pink or purple on any object.
+
+### DLT-041: `D11_tembok.png`, stone walls, gates and fort (3 x 2, cells 512 x 512)
+
+**Precision sheet, same rules as DLT-004.** Wall ends must stay within 4 px of the red dots and of the object bounds in cells 1 to 5, because the game joins and splits these pieces tile by tile. Coursed warm-grey laterite and stone blocks, darker footing, pale coping, square battlements. The stone texture must run off both cut ends of the wall **without a dark outline or an end cap**, so neighbouring tiles join without a visible seam. No ground, grass, moss hanging outside the wall, or shadow.
+
+1. `d_batu_x` and 2. `d_batu_y`: one straight wall segment in each direction. 3. `d_batub`: corner and end pillar, a little taller, four small corner blocks. 4. `d_pintub_x` and 5. `d_pintub_y`: gate with two thick stone posts, stone lintel and closed iron-strapped timber doors. The doors sit exactly between the posts, because the packer cuts them out for the open gate. 6. `d_kububatu`: square stone bastion, timber door and steps on the front-left, three bronze cannon on the roof pointing outward, a small red-tiled lookout roof at the back. Cell 6 may differ from the guide by up to 20 px.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_batu_x` | 0, 0, 512, 512 | 1 x 1 | 5 | (256, 330) | (96, 330), (256, 250), (416, 330), (256, 410) | 138, 67, 374, 389 | wall ends (176, 290) and (336, 370) |
+| 2 | `d_batu_y` | 512, 0, 1024, 512 | 1 x 1 | 5 | (768, 330) | (608, 330), (768, 250), (928, 330), (768, 410) | 650, 67, 886, 389 | wall ends (848, 290) and (688, 370) |
+| 3 | `d_batub` | 1024, 0, 1536, 512 | 1 x 1 | 5 | (1280, 330) | (1120, 330), (1280, 250), (1440, 330), (1280, 410) | 1183, 31, 1377, 372 | none |
+| 4 | `d_pintub_x` | 0, 512, 512, 1024 | 3 x 1 | 3.2 | (256, 842) | (51, 791), (154, 740), (461, 893), (358, 944) | 78, 590, 434, 930 | wall ends (102, 765) and (410, 919) |
+| 5 | `d_pintub_y` | 512, 512, 1024, 1024 | 1 x 3 | 3.2 | (768, 842) | (563, 893), (870, 740), (973, 791), (666, 944) | 590, 590, 946, 930 | wall ends (922, 765) and (614, 919) |
+| 6 | `d_kububatu` | 1024, 512, 1536, 1024 | 3 x 3 | 2.3 | (1280, 862) | (1059, 862), (1280, 752), (1501, 862), (1280, 972) | 1084, 617, 1476, 960 | entrance (1133, 899) |
+
+### DLT-042: `D11_galeon.png`, western armed merchant ship (3 x 2, cells 512 x 512)
+
+Same rules, cell order and mirroring as DLT-026 (`D08_nau.png`): 1 bow down-right, 2 toward the viewer, 3 right, 4 up-right, 5 away, 6 as cell 1 with all sails furled. Hull, three masts, sails and waterline within 4 px of the guide in every cell. No water, wake, shadow or people.
+
+It must read apart from the nau: longer and lower at the bow, warm mid-brown hull with a **pale yellow strake**, narrow stern with three small windows, five closed gun ports a side with small bronze muzzles, **three masts with two square cream sails each**, a bowsprit. Sails completely plain.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_galeon_0` | 0, 0, 512, 512 | 4 x 1 | 2.2 | (256, 385) | (80, 332), (150, 297), (432, 438), (362, 473) | 95, 169, 410, 451 | none |
+| 2 | `d_galeon_1` | 512, 0, 1024, 512 | 4 x 1 | 2.2 | (768, 385) | (592, 332), (662, 297), (944, 438), (874, 473) | 704, 161, 832, 478 | none |
+| 3 | `d_galeon_7` | 1024, 0, 1536, 512 | 4 x 1 | 2.2 | (1280, 385) | (1104, 332), (1174, 297), (1456, 438), (1386, 473) | 1092, 165, 1495, 402 | none |
+| 4 | `d_galeon_6` | 0, 512, 512, 1024 | 4 x 1 | 2.2 | (256, 897) | (80, 844), (150, 809), (432, 950), (362, 985) | 95, 659, 410, 963 | none |
+| 5 | `d_galeon_5` | 512, 512, 1024, 1024 | 4 x 1 | 2.2 | (768, 897) | (592, 844), (662, 809), (944, 950), (874, 985) | 704, 644, 832, 990 | none |
+| 6 | `d_galeon_gulung` | 1024, 512, 1536, 1024 | 4 x 1 | 2.2 | (1280, 897) | (1104, 844), (1174, 809), (1456, 950), (1386, 985) | 1119, 681, 1434, 963 | none |
+
+### DLT-043: `D11_tokoh.png`, eight portraits (4 x 2, cells 384 x 512)
+
+Portrait rules, painter, light and framing exactly as DLT-012 and DLT-027. At least 12 px of magenta above every headdress. Period clothing, not caricature.
+
+1. `utus_uthman`: Ottoman envoy about 50, large white turban over a small red cap, full grey-brown beard, deep green robe with a plain fur edge. 2. `utus_sepanyol`: Spanish captain about 42, short dark beard, black doublet, small white ruff, flat dark cap. 3. `utus_belanda`: Dutch company merchant about 45, sandy moustache and small beard, tall dark brimmed hat, black coat, flat white collar, closed ledger in hand. 4. `utus_inggeris`: English merchant about 38, clean-shaven, brown wavy hair, brown wool coat, plain linen collar, a folded sample of wool cloth in hand. 5. `pj_diraja`: royal guard about 30, black headcloth with a gold edge, dark green jacket, upright spear with the blade fully inside the cell. 6. `kp_perisik`: spy about 32, plain dark brown hooded shoulder cloth, calm watchful eyes, a small folded letter in hand. 7. `kp_ketuarumah`: head of a village family, about 45, simple checked headcloth, faded blue shirt, warm smile. 8. `kp_warisrumah`: his grown daughter who now leads the house, about 27, plain cream headscarf, rust-brown blouse, confident.
+
+### DLT-044: `D11_ikon.png`, six icons (3 x 2, cells 512 x 512)
+
+Exactly the style, outline and scale of `D10_ikon.png`. Readable at 40 px. 1. `ikon_perisik`: folded letter with a dark hooded cloth and a small lantern. 2. `ikon_keluarga`: small stilt house with two large and two small clay cups in front. 3. `ikon_mahir`: crossed adze and chisel over a wood shaving. 4. `ikon_besi`: iron hoe blade, axe head and two iron bars. 5. `ikon_perak`: pile of plain silver coins with a small open chest. 6. `ikon_kontrak`: rolled paper with a plain red wax seal and a small sack of peppercorns.
+
+### DLT-045: `D11_adegan.png`, four scenes (2 x 2, cells 768 x 512)
+
+**Opaque full scenes, no magenta**, same hand as `D10_adegan.png`. Each cell is a complete picture, no border or gap line, important parts inside the blue frame.
+
+1. `adegan_uthman`: a long galley with plain sails at the Melaka quay, an envoy in a white turban presenting a gunsmith and an open crate of bronze tools. 2. `adegan_barat`: two galleons of the DLT-042 type anchored off the river mouth at dawn, seen from a timber quay with crates. 3. `adegan_perisik`: moonlit lane between stilt houses, a hooded figure passing a folded letter to a boatman. Tense but not violent. 4. `adegan_keluarga`: late afternoon on a stilt-house veranda, grandparents, parents and three children mending a net, sorting rice and laughing.
+
 ## DAULAT batch D10: people of the port (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-036 | `D10_bandar.png` | `guides/D10_bandar_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-037 | `D10_orang.png` | `guides/D10_orang_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-038 | `D10_tokoh.png` | `guides/D10_tokoh_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-039 | `D10_ikon.png` | `guides/D10_ikon_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-040 | `D10_adegan.png` | `guides/D10_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-036 | `D10_bandar.png` | `guides/D10_bandar_guide.png` | INTEGRATED (2027-01-02, version 2.0.0) |
+| DLT-037 | `D10_orang.png` | `guides/D10_orang_guide.png` | INTEGRATED (2027-01-02, version 2.0.0) |
+| DLT-038 | `D10_tokoh.png` | `guides/D10_tokoh_guide.png` | INTEGRATED (2027-01-02, version 2.0.0) |
+| DLT-039 | `D10_ikon.png` | `guides/D10_ikon_guide.png` | INTEGRATED (2027-01-02, version 2.0.0) |
+| DLT-040 | `D10_adegan.png` | `guides/D10_adegan_guide.png` | INTEGRATED (2027-01-02, version 2.0.0) |
 
 DLT-031 to DLT-035 passed every check and are in the game. No revision needed.
 

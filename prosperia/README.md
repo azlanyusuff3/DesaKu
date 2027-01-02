@@ -16,6 +16,9 @@ Game bina bandar dan empayar maritim Melayu, latar sekitar 1400. Dibina atas enj
 | `jauh.js` | Fasa 7: jong, barang mewah, pangkalan dagang, pengaruh dan Feringgi (`S.jauh`). Barang mewah berasingan daripada stor bandar |
 | `hidup.js` | Fasa 8: siang dan malam, hujan, ribut, banjir, kemarau, kebakaran, demam, kerosakan dan perigi (`S.hdp`). Hiasan kampung dalam `lukis.js` tak disimpan |
 | `rakyat.js` | Fasa 4 sambungan: kampung saudagar, jenayah dan kes, madrasah dan ilmu, keramaian (`S.rky`) |
+| `keluarga.js` | Keluarga menua, waris, simpanan, kemahiran dan tukar kerja (`S.klg`) |
+| `risik.js` | Perisik kita dan perisik asing (`S.rsk`) |
+| `barat.js` | Uthmaniyah, Sepanyol, Belanda, Inggeris dan kontrak lada (`S.brt`) |
 | `alam.js`, `carta.js` | Fasa 3: lapan kuasa, hubungan, utusan, tuntutan (`S.alam`), dan carta dunia. `alam.js` mengubah pelabuhan hanya melalui `pel.luar` |
 | `sembang.js`, `sembang_daulat.js` | Enjin suara rakyat, dan ayat DAULAT. Topik baru masuk `T` dalam `sembang_daulat.js`. Jangan guna benda yang belum wujud sekitar 1400 |
 | `lukis.js` | Kamera dan lukisan. `SPRD` pilih sprite DAULAT, `rupaDaulat` pilih pokok |
