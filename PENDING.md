@@ -1,6 +1,6 @@
 # DAULAT: apa yang belum ada
 
-Dikemas kini 2027-01-03, versi 3.2.0. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
+Dikemas kini 2027-01-03, versi 3.2.1. Claude kemas kini fail ini setiap pusingan. Pelan asal ada dalam `DAULAT.md`. Nombor dikekalkan supaya senang dirujuk.
 
 ## Siap dalam 2.4.0
 - [x] 17. Muzik latar dan bunyi alam

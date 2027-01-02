@@ -246,7 +246,7 @@ let terbang = null; function fokus(x, y, z) { terbang = { x: L.kx(x, y), y: L.ky
 function fokusJika(x, y) { const [px, py] = L.keSkrin(x, y); if (px < 90 || py < 90 || px > innerWidth - 90 || py > innerHeight - 130) fokus(x, y); }
 
 // ikut satu pedati dari sawah sampai pasar. Sentuh peta untuk berhenti
-let ikut = null; const pilihPedati = () => { const L0 = S.k.filter(k => k.n && k.f != 'balik' && k.f != 'punggah'), sb = k => k.jl.some(i => M.T[i] == PETA.SUNGAI); return L0.find(k => (k.g == 'padi' || k.g == 'beras') && sb(k) && k.i < k.jl.length * .6) || null; };
+let ikut = null; const pilihPedati = () => { const L0 = L.pedati.filter(k => k.n && k.f != 'balik' && k.f != 'punggah'), sb = k => k.jl.some(i => M.T[i] == PETA.SUNGAI); return L0.find(k => (k.g == 'padi' || k.g == 'beras') && sb(k) && k.i < k.jl.length * .6) || null; };
 function mulaIkut(id) { tutupP(); luncur = terbang = null; if (!S.laju) laju(1); ikut = { id: id || 0, t: 0 }; if (!id) { const k = pilihPedati(); if (k) ikut.id = k.id; else { toast('Menunggu pedati seterusnya dari sawah'); fokus(28, 33.5); } } }
 function gerakIkut(dt) { if (!ikut) return; if (!ikut.id) { const k = pilihPedati(); if (k) { ikut.id = k.id; ikut.t = 0; } else if ((ikut.t += dt) > 90) ikut = null; return; } const p = L.posPedati(ikut.id); if (!p) { ikut = null; return; } terbang = null; const u = 1 - Math.exp(-dt * 4); cam.x += (L.kx(p.x, p.y) - cam.x) * u; cam.y += (L.ky(p.x, p.y) - cam.y) * u; cam.z += (Math.max(1, Math.min(1.5, cam.z)) - cam.z) * u * .5; L.kunciKam(); sentuh = performance.now(); }
 
@@ -329,7 +329,7 @@ document.addEventListener('change', e => { const d = e.target.dataset; if (e.tar
 document.addEventListener('pointerdown', e => { if (e.target.id == 'carta' && S.alam) { const c = e.target, r = c.getBoundingClientRect(), P = CARTA.unjur(papar, r.width, r.height), x = e.clientX - r.left, y = e.clientY - r.top; let b = null, d = 34; for (const [k, q] of Object.entries(M.alam.KUASA)) { if (!M.alam.hadir(k)) continue; const p = P(q.pos), n = Math.hypot(p[0] - x, p[1] - y); if (n < d) { d = n; b = k; } } if (b) { kuasaP = b; bunyi.ketik(); setTimeout(() => bukaP('negeri'), 60); } return; } if (e.target.id == 'mini') { const r = e.target.getBoundingClientRect(), R = PETA.RANTAU; terbang = { x: R.x0 + (e.clientX - r.left) / r.width * (R.x1 - R.x0), y: R.y0 + (e.clientY - r.top) / r.height * (R.y1 - R.y0), z: cam.z, t: 0, a: { x: cam.x, y: cam.y, z: cam.z } }; } });
 let yaF = null; function tanya(t, m, y, f) { const d = $('dlg'); yaF = f; d.innerHTML = `<h2>${esc(t)}</h2><p>${esc(m)}</p><div class="btns"><button class="btn" data-act="tutup">Batal</button><button class="btn m" id="ya">${y}</button></div>`; d.showModal(); $('ya').onclick = () => { d.close(); yaF && yaF(); yaF = null; }; }
 // Versi yang dimuat kekal sama walaupun worker baharu sudah mengambil alih.
-const versiMain = '3.2.0', utama = $('utama');
+const versiMain = '3.2.1', utama = $('utama');
 let pertama = false, sibukVer = false;
 $('versi').textContent = 'Versi ' + versiMain;
 function menuUtama() {
@@ -522,7 +522,7 @@ function gelung(t) { rafId = requestAnimationFrame(gelung); const dt = Math.min(
   gerakIkut(dt);
   if (luncur) { cam.x -= luncur[0] * dt * 1000 / cam.z; cam.y -= luncur[1] * dt * 1000 / cam.z; L.kunciKam(); const f = Math.exp(-dt * 5); luncur = [luncur[0] * f, luncur[1] * f]; sentuh = t; if (Math.hypot(...luncur) < .02) luncur = null; }
   if (t - hudT > 250) { const u = Math.min(.5, (t - hudT) / 1000); hudT = t; acara(); hud(); paparSegera(); suasanaMZ(); semakPandu(); if (laj) bualan(u); } if (t - simpanT > 10000) { simpanT = t; simpan(); }
-  const aktif = t - sentuh < 160 || jari.size, jeda = aktif ? 0 : tet.jimat ? 95 : 31; if (t - lukisT < jeda) return; const d = Math.min(.12, (t - lukisT) / 1000); lukisT = t; const q = performance.now(); L.hidup(laj ? d * Math.min(2, laj) : d * .5, laj > 0); L.lukis(ui); letakG(); ukur.n++; ukur.ms += performance.now() - q; }
+  const aktif = t - sentuh < 160 || jari.size, jeda = aktif ? 0 : tet.jimat ? 95 : 31; if (t - lukisT < jeda) return; const d = Math.min(.12, (t - lukisT) / 1000); lukisT = t; const q = performance.now(); L.hidup(laj ? d * ({ 1: 1, 2: 1.2, 5: 1.45 }[laj] || 1) : d * .5, laj > 0); L.lukis(ui); letakG(); ukur.n++; ukur.ms += performance.now() - q; }
 const mulaG = () => { if (!rafId) { akhir = lukisT = performance.now(); rafId = requestAnimationFrame(gelung); } }, hentiG = () => { cancelAnimationFrame(rafId); rafId = 0; };
 document.addEventListener('visibilitychange', () => { if (!S) return; if (document.hidden) { simpan(); hentiG(); if (AC) AC.suspend(); } else { mulaG(); if (mahuMZ() && AC) AC.resume().catch(() => {}); } });
 addEventListener('pagehide', simpan); addEventListener('resize', () => { if (S) { L.saiz(); sentuh = performance.now(); } });
