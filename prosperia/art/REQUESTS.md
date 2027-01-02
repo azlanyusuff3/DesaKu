@@ -15,16 +15,72 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D15: market and food stall (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-058 | `D14_isi_a.png` (revision) | `guides/D14_isi_a_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-062 | `D15_jual_a.png` | `guides/D15_jual_a_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-063 | `D15_jual_b.png` | `guides/D15_jual_b_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-064 | `D15_beli_a.png` | `guides/D15_beli_a_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-065 | `D15_beli_b.png` | `guides/D15_beli_b_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-066 | `D15_prop.png` | `guides/D15_prop_guide.png` | APPROVED_FOR_CHATGPT |
+
+All general rules, the row and column table and the mirroring rule of batch D14 apply unchanged. Two points from the D14 review matter most:
+
+1. **Cell 3 must be the same body as cells 1 and 2.** Same width, same three-quarter angle toward the lower right, same scale. Only the legs and arms swap. Do not turn the person toward the viewer and do not slim them.
+2. **Cells 7 and 8 keep the size of the standing figure.** The head is exactly as large as in cell 1, also when bending or kneeling.
+
+### DLT-058 revision: `D14_isi_a.png`, cell 3 of all four rows
+
+Repaint only the third cell of each row (x 384 to 576). In the current file Mak Su, Kak Mas, Pak Ngah and Mak Teh become thinner and turn to face the viewer there, and the basket of Mak Teh jumps to her other hip. Match cell 2 in width, angle and clothing, with the near leg forward and the arms swapped. The basket stays on the same hip as in cells 1 and 2. Leave the other 28 cells pixel for pixel as they are.
+
+### DLT-062: `D15_jual_a.png`, four market sellers
+
+1. `daud`, fish seller about 40, stocky, short curly hair, yellow-brown headcloth, bare forearms, wet dark apron over a checked sarong. 7: holding up one fish by the tail. 8: laying the fish down flat, both hands low.
+2. `halimah`, spice trader about 50, rust-orange headscarf, long dark green blouse, several plain bangles. 7: holding a small brass hand scale at arm's length, two pans level. 8: scooping with a coconut-shell spoon.
+3. `saad`, fruit seller about 25, very slim and tall, wide flat straw hat, light shirt with rolled sleeves, short brown trousers. 7: offering one mango on the open near hand. 8: both hands low, arranging fruit (fruit not painted).
+4. `zainab`, cloth seller about 35, teal headscarf with a gold edge, fitted ochre blouse, dark patterned sarong. 7: arms wide, showing one rectangle of blue and cream batik filling the red rectangle. 8: folding the same cloth against the waist.
+
+### DLT-063: `D15_jual_b.png`, rice, sweets and the food stall
+
+1. `osman`, rice merchant about 55, large belly, trimmed grey beard, white headcloth, long cream shirt, maroon sash. 7: pouring rice from a wooden measure, a short stream of grain. 8: both hands low, levelling a sack (sack not painted).
+2. `minah`, sweets hawker about 30, **a round woven tray of wrapped leaf parcels balanced on her head in cells 1 to 6**, rolled cloth ring under it, bright leaf-green blouse, short brown sarong. 7: taking the tray down with both hands beside the head. 8: holding the same tray forward at waist height.
+3. `kassim`, stall cook about 42, heavy arms, shaved head with a folded cloth band, sleeveless tunic, long dark apron. 7: stirring with a long ladle. 8: pouring from the raised ladle.
+4. `lela`, server about 20, light build, long black braid over one shoulder, simple red-brown blouse, ochre sarong tucked high. 7: serving from a small tray with two bowls. 8: bending a little, wiping with a cloth.
+
+### DLT-064: `D15_beli_a.png`, regular buyers
+
+1. `rokiah`, young mother about 27, light blue headscarf, a sleeping baby in a brown cloth sling on her front **in all eight cells**, plain tunic. 7: patting the baby, looking down. 8: pointing at goods with the near hand.
+2. `timah`, woman about 60, small and straight, **an empty round basket on her head in all eight cells**, dark headscarf under it, faded red blouse. 7: bargaining, near palm out. 8: leaning to examine goods, both hands forward and low.
+3. `deris`, regular about 48, the tallest man in the village, very thin, long neck, dark green headcloth, long grey tunic. 7: bargaining. 8: arms crossed, unconvinced.
+4. `bakar`, regular about 38, wide and short, round face, moustache, tight mustard shirt, blue checked sarong, a small cloth purse at the belt. 7: counting coins in the palm. 8: laughing, one hand near the mouth.
+
+### DLT-065: `D15_beli_b.png`, more buyers and visitors
+
+1. `tokki`, man about 70, bow-legged, long white moustache, faded red headcloth, patched brown jacket. 7: bargaining with one finger up. 8: stroking the moustache, thinking.
+2. `amat`, helper boy about 14, big grin, ragged short hair, sleeveless grey shirt, rolled trousers. 7: lifting one small wooden crate. 8: waving high.
+3. `karim`, cloth buyer from Gujarat about 45, full dark beard, large cream turban, long white robe, brown waistcoat, red sash. 7: feeling cloth between both hands (cloth not painted). 8: counting coins.
+4. `ahsin`, merchant from Guangzhou about 50, thin beard, black cloth cap, long dark blue robe with a wide tan belt, straw shoes. 7: examining goods, hands forward. 8: bargaining politely, near palm up.
+
+Foreign merchants are respected guests: natural features, no exaggeration, no costume jokes.
+
+### DLT-066: `D15_prop.png`, market objects (6 x 4, cells 256 x 256)
+
+Rules of DLT-061. Order, left to right, top to bottom: 1 `pr_ikan_penuh` shallow basket full of fish. 2 `pr_ikan_sikit` same basket, three fish left. 3 `pr_rempah` row of four clay bowls with turmeric, chilli, pepper, cloves. 4 `pr_dacing` standing wooden balance scale with brass pans. 5 `pr_buah` basket of mangoes and limes. 6 `pr_pisang` banana bunch leaning on a stand. 7 `pr_sayur` basket of leafy greens and gourds. 8 `pr_kaingulung` stack of five rolled cloths. 9 `pr_guni` closed rice sack. 10 `pr_guni_buka` open sack showing white rice. 11 `pr_bakulkosong` empty basket. 12 `pr_bungkus` small parcel wrapped in a leaf, tied with string. 13 `pr_dulang` small wooden tray with two bowls. 14 to 16 `pr_kuali_0..2` iron wok on a clay stove: cold, then two flame shapes. 17 `pr_meja` low stall table with a jug and bowls. 18 `pr_pangkin` bamboo platform for sitting. 19, 20 `pr_pelitagerai_0..1` standing oil lamp: unlit, lit. 21 `pr_bakulikan` tall fish trap basket. 22 `pr_telur` tray of eggs. 23 `pr_kelapa` heap of green and brown coconuts. 24 `pr_tikarjual` mat on the ground with small pots for sale.
+
+Pairs 1 and 2, 14 to 16, 19 and 20 keep the same outline box and base position.
+
 ## DAULAT batch D14: life around the home (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-056 | `D14_anak_a.png` | `guides/D14_anak_a_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-057 | `D14_anak_b.png` | `guides/D14_anak_b_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-058 | `D14_isi_a.png` | `guides/D14_isi_a_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-059 | `D14_isi_b.png` | `guides/D14_isi_b_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-060 | `D14_haiwan.png` | `guides/D14_haiwan_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-061 | `D14_prop.png` | `guides/D14_prop_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-056 | `D14_anak_a.png` | `guides/D14_anak_a_guide.png` | INTEGRATED (2027-01-02, version 2.6.0) |
+| DLT-057 | `D14_anak_b.png` | `guides/D14_anak_b_guide.png` | INTEGRATED (2027-01-02, version 2.6.0) |
+| DLT-058 | `D14_isi_a.png` | `guides/D14_isi_a_guide.png` | REVISION_NEEDED, cell 3 of every row. In use without cell 3. See batch D15 |
+| DLT-059 | `D14_isi_b.png` | `guides/D14_isi_b_guide.png` | INTEGRATED (2027-01-02, version 2.6.0) |
+| DLT-060 | `D14_haiwan.png` | `guides/D14_haiwan_guide.png` | INTEGRATED (2027-01-02, version 2.6.0) |
+| DLT-061 | `D14_prop.png` | `guides/D14_prop_guide.png` | INTEGRATED (2027-01-02, version 2.6.0) |
 
 Sixteen new people, four kinds of animal and the objects they use. The wider cast is planned in `WATAK.md`. Exact cell rectangles, anchors and object boxes are in the matching JSON.
 
