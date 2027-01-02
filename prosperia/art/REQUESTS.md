@@ -15,15 +15,72 @@ Statuses: `DRAFT`, `APPROVED_FOR_CHATGPT`, `RECEIVED`, `INTEGRATED`, `REVISION_N
 DLT-001 to DLT-004 passed every check and are in the game. No revision needed.
 H4, H5 and H6 stay archived and are never used in DAULAT.
 
+## DAULAT batch D09: the living town (approved 2027-01-02)
+
+| ID | File to save in `prosperia/art/sumber/` | Guide | Status |
+| --- | --- | --- | --- |
+| DLT-031 | `D09_hidup.png` | `guides/D09_hidup_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-032 | `D09_orang.png` | `guides/D09_orang_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-033 | `D09_haiwan.png` | `guides/D09_haiwan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-034 | `D09_ikon.png` | `guides/D09_ikon_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-035 | `D09_adegan.png` | `guides/D09_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+
+DLT-026 to DLT-030 passed every check and are in the game. No revision needed.
+
+Draw in this order. All sheets: exactly 1536 x 1024, opaque, no text, no flags, no religious or national symbols. All people are fictional, covered and modest. Every sheet except DLT-035 uses a flat #FF00FF background with clean edges and no magenta, pink or purple on any object.
+
+### DLT-031: `D09_hidup.png`, small village objects (3 x 2, cells 512 x 512)
+
+"Rules for all DLT sheets" apply: same painter, thatch and timber as `D01_rumah.png` and `D01_kerja.png`, true 2:1 isometric, sun from the upper left, no ground, grass, water or shadow. Keep position, size and ground contact within 20 px of the object bounds. In the game they are only 30 to 60 px tall, so use strong shapes and few thin lines. Nothing thinner than 5 px.
+
+1. `d_perigi`: round stone village well, two posts, small thatched roof, rope and bucket, one wooden pail in front. 2. `d_ampaian`: bamboo laundry line, four plain cloths in cream, brick red and ochre, one basket. 3. `d_jala`: fishing net hung to dry on a bamboo frame, two fish baskets. Magenta shows cleanly through the large mesh holes. 4. `d_wakaf`: small open rest shelter, low raised plank floor, one bench, thatched roof. 5. `d_pelita`: bamboo torch post, small clay oil bowl with a small orange flame, stone foot. No glow or light halo, the game adds the light. 6. `d_rosak`: low heap of fallen thatch, broken bamboo and two planks, drawn in front of a damaged building. No fire, no smoke.
+
+| Cell | Sprite | Cell bounds x0,y0,x1,y1 | Footprint | px per unit | Anchor | Footprint corners: left, back, right, front | Object bounds | Marks |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `d_perigi` | 0, 0, 512, 512 | 1 x 1 | 5 | (256, 390) | (96, 390), (256, 310), (416, 390), (256, 470) | 124, 133, 388, 459 | none |
+| 2 | `d_ampaian` | 512, 0, 1024, 512 | 1 x 1 | 5 | (768, 390) | (608, 390), (768, 310), (928, 390), (768, 470) | 677, 229, 850, 449 | none |
+| 3 | `d_jala` | 1024, 0, 1536, 512 | 1 x 1 | 5 | (1280, 390) | (1120, 390), (1280, 310), (1440, 390), (1280, 470) | 1172, 206, 1359, 438 | none |
+| 4 | `d_wakaf` | 0, 512, 512, 1024 | 1 x 1 | 5 | (256, 902) | (96, 902), (256, 822), (416, 902), (256, 982) | 101, 653, 411, 959 | none |
+| 5 | `d_pelita` | 512, 512, 1024, 1024 | 1 x 1 | 5 | (768, 902) | (608, 902), (768, 822), (928, 902), (768, 982) | 739, 710, 799, 916 | none |
+| 6 | `d_rosak` | 1024, 512, 1536, 1024 | 1 x 1 | 5 | (1280, 902) | (1120, 902), (1280, 822), (1440, 902), (1280, 982) | 1161, 825, 1361, 942 | none |
+
+### DLT-032: `D09_orang.png`, townspeople (6 columns x 4 rows, cells 256 x 256)
+
+Same style, directions, frame logic and cell order as DLT-021 (`D06_pasukan.png`). Feet on the blue anchor. Head and body height within 10% of the mannequin. Simple silhouettes that read at 30 px.
+
+Columns: 1 `budak` boy about 8, short brown trousers, cream shirt, running happily. 2 `dara` girl about 8, hair tied in a bun, green shirt and long ochre skirt, running happily. Columns 1 and 2 are smaller, follow their smaller mannequin. 3 `kuli` porter, brown headcloth, a carrying pole over one shoulder with a basket at each end. 4 `payung` woman in a long indigo skirt and cream top, holding one large banana leaf over her head against rain. The leaf may rise up to 35 px above the mannequin. 5 `baldi` man in rolled-up brown trousers and grey shirt, carrying a wooden water bucket with both hands. 6 `tabib` healer, white headcloth, cream robe, small herb basket on one arm.
+
+Rows: 1 toward the **lower right**, seen from the front, feet together. 2 same, mid-step. 3 toward the **upper right**, seen from behind, feet together. 4 same, mid-step. Rows 1 and 2 are the same person with only legs and arms moving, and so are rows 3 and 4. Everything stays at least 6 px inside its cell.
+
+Cell for column c and row r (both from 0): x = 256c to 256c + 256, y = 256r to 256r + 256. Sprite order is in `guides/D09_orang.json`.
+
+### DLT-033: `D09_haiwan.png`, working animals (4 x 2, cells 384 x 512)
+
+Same directions and frame logic as DLT-022 (`D06_berat.png`): in each row, cells 1 and 2 face the lower right (still, then mid-step), cells 3 and 4 face the upper right from behind (still, then mid-step). Hooves and feet on the blue anchor.
+
+Row 1, `kerbau`: dark grey-brown water buffalo with wide curved horns, a simple wooden yoke and a rope, calm, no cart, no rider. Row 2, `gajahkayu`: Asian elephant for timber work, short tusks, plain brown blanket, holding **one** log in the trunk, a handler in a cream shirt and brown headcloth sitting behind the head. It must look different from the red-cloth war elephant. Healthy animals, no wounds, no chains.
+
+### DLT-034: `D09_ikon.png`, six weather icons (3 x 2, cells 512 x 512)
+
+Exactly the style, outline and scale of `D02_ikon.png` and `D08_ikon.png`. Readable at 40 px. Solid painted shapes, no soft glow.
+
+1. `ikon_hujan`: rain cloud with five large drops. 2. `ikon_ribut`: dark cloud, curled wind and one bent palm. 3. `ikon_banjir`: stilt house standing in brown water. 4. `ikon_kemarau`: hot sun above cracked earth with one dry rice stalk. 5. `ikon_api`: thatched roof with a strong orange flame. 6. `ikon_demam`: clay medicine bowl with steam, mortar and green herbs. No modern medical signs, crosses or crescents.
+
+### DLT-035: `D09_adegan.png`, four event scenes (2 x 2, cells 768 x 512)
+
+**Opaque full scenes, no magenta**, same hand as `D07_adegan.png` and `D08_adegan.png`. Each cell is a complete picture with its own edges, no border or gap line. Keep everything important inside the blue frame. The buildings match the thatched town in `D01_rumah.png`. Nobody is hurt or dead, no panic faces in close-up.
+
+1. `adegan_banjir`: brown river water around stilt houses, heavy clouds, a family moving rice sacks on a bamboo raft. 2. `adegan_api`: dusk, one thatched roof burning, a line of townspeople passing wooden buckets from a stone well. 3. `adegan_kemarau`: cracked pale rice field under a hot hazy sky, farmers digging a narrow water channel, dry palms. 4. `adegan_demam`: shaded house veranda in soft morning light, a healer in a white headcloth preparing herbs beside two resting people under blankets, a relative bringing water.
+
 ## DAULAT batch D08: across the ocean (approved 2027-01-02)
 
 | ID | File to save in `prosperia/art/sumber/` | Guide | Status |
 | --- | --- | --- | --- |
-| DLT-026 | `D08_nau.png` | `guides/D08_nau_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-027 | `D08_utusan.png` | `guides/D08_utusan_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-028 | `D08_bandar.png` | `guides/D08_bandar_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-029 | `D08_ikon.png` | `guides/D08_ikon_guide.png` | APPROVED_FOR_CHATGPT |
-| DLT-030 | `D08_adegan.png` | `guides/D08_adegan_guide.png` | APPROVED_FOR_CHATGPT |
+| DLT-026 | `D08_nau.png` | `guides/D08_nau_guide.png` | INTEGRATED (2027-01-02, version 1.8.0) |
+| DLT-027 | `D08_utusan.png` | `guides/D08_utusan_guide.png` | INTEGRATED (2027-01-02, version 1.8.0) |
+| DLT-028 | `D08_bandar.png` | `guides/D08_bandar_guide.png` | INTEGRATED (2027-01-02, version 1.8.0) |
+| DLT-029 | `D08_ikon.png` | `guides/D08_ikon_guide.png` | INTEGRATED (2027-01-02, version 1.8.0) |
+| DLT-030 | `D08_adegan.png` | `guides/D08_adegan_guide.png` | INTEGRATED (2027-01-02, version 1.8.0) |
 
 Draw in this order. All sheets: exactly 1536 x 1024, opaque, no text, no flags, no crosses, crescents, coats of arms or other religious or national symbols. All people are fictional. Every sheet except DLT-030 uses a flat #FF00FF background with clean edges and no pink or purple.
 

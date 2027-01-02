@@ -32,6 +32,7 @@ const DAULAT = {
     berek: { nama: 'Berek Hulubalang', s: 3, kos: 1200, papan: 24, batu: 6, had: 1, kat: 'kubu', perlu: { tahap: 2 }, d: 'Latih dan rawat pasukan. Di sini mereka berkumpul bila loceng berbunyi.' },
     gelanggang: { nama: 'Gelanggang Silat', s: 3, kos: 900, papan: 8, batu: 6, had: 1, kat: 'kubu', perlu: { tahap: 2 }, d: 'Semua pasukan 15% lebih kuat.' },
     kandang: { nama: 'Kandang Gajah', s: 3, kos: 1800, papan: 30, had: 1, kat: 'kubu', perlu: { tahap: 3 }, d: 'Membolehkan satu pasukan gajah perang.' },
+    perigi: { nama: 'Perigi', s: 1, kos: 160, papan: 3, batu: 4, kat: 'awam', jejari: 8, perlu: { tahap: 1 }, d: 'Api dalam 8 petak dipadamkan terus. Rumah yang dekat kurang kena demam.' },
     kawal: { nama: 'Menara Kawal', s: 2, kos: 700, papan: 10, kerja: 1, kat: 'kubu', perlu: { tahap: 1 }, d: 'Jaga kuala. Dalam 17 petak dari pengkalan, ia kurangkan bahaya selat.' },
     pagar: { nama: 'Pagar Kayu', s: 1, kos: 20, papan: 1, kat: 'kubu', perlu: { tahap: 1 }, d: 'Seret untuk bina. Atas jalan jadi pintu gerbang.' },
     istana: { nama: 'Istana Kayu', s: 4, kos: 4500, papan: 45, batu: 20, had: 1, kat: 'istana', tempat: 'bukit', perlu: { tahap: 2, balai: 1 }, d: 'Tempat baginda, keluarga dan pembesar.' },
